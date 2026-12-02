@@ -17,6 +17,7 @@ from twilio.jwt.access_token.grants import VoiceGrant
 from live_voice_bridge import (
     ACTIVE_BRIDGES,
     PLAN_LIMITS,
+    RECENT_BRIDGE_SUMMARIES,
     add_topup_minutes,
     create_bridge,
     get_account_usage,
@@ -801,6 +802,16 @@ async def api_bridge_status(bridge_id: str):
         "elapsed_seconds": round(time.time() - bridge.connected_at, 1) if bridge.connected_at else 0.0,
         "transcript": bridge.transcript_log[-20:],
     }
+
+
+@app.get("/api/voice/bridges/recent")
+async def api_recent_bridges():
+    return {"recent": RECENT_BRIDGE_SUMMARIES}
+
+
+@app.api_route("/telnyx/status", methods=["GET", "POST"])
+async def telnyx_status_callback(request: Request):
+    return {"ok": True}
 
 
 @app.api_route("/voice/inbound", methods=["GET", "POST"])

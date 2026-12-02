@@ -98,14 +98,14 @@ def _linear_to_ulaw_sample(sample: int) -> int:
     return (~(sign | (exponent << 4) | mantissa)) & 0xFF
 
 
-def pcmu_8k_to_pcm16_16k(pcmu_bytes: bytes) -> bytes:
-    """Decode 8kHz G.711 u-law bytes -> 16kHz 16-bit signed little-endian PCM."""
+def pcmu_8k_to_pcm16_16k(pcmu_bytes: bytes, state=None) -> Tuple[bytes, object]:
+    """Decode 8kHz G.711 u-law bytes -> 16kHz 16-bit signed little-endian PCM, preserving ratecv state."""
     if not pcmu_bytes:
-        return b""
+        return b"", state
     if audioop is not None:
         pcm8 = audioop.ulaw2lin(pcmu_bytes, 2)
-        pcm16, _ = audioop.ratecv(pcm8, 2, 1, 8000, 16000, None)
-        return pcm16
+        pcm16, new_state = audioop.ratecv(pcm8, 2, 1, 8000, 16000, state)
+        return pcm16, new_state
 
     # Pure-Python linear interpolation 2x upsample (8kHz -> 16kHz)
     samples = [_ULAW_DECODE_TABLE[b] for b in pcmu_bytes]
@@ -116,22 +116,22 @@ def pcmu_8k_to_pcm16_16k(pcmu_bytes: bytes) -> bytes:
         s1 = samples[i + 1] if i + 1 < n else s0
         out[2 * i] = s0
         out[2 * i + 1] = (s0 + s1) >> 1
-    return struct.pack(f"<{len(out)}h", *out)
+    return struct.pack(f"<{len(out)}h", *out), state
 
 
-def pcm16_24k_to_pcmu_8k(pcm24_bytes: bytes) -> bytes:
-    """Downsample 24kHz 16-bit PCM -> 8kHz G.711 u-law bytes for Telnyx RTP."""
+def pcm16_24k_to_pcmu_8k(pcm24_bytes: bytes, state=None) -> Tuple[bytes, object]:
+    """Downsample 24kHz 16-bit PCM -> 8kHz G.711 u-law bytes for Telnyx RTP, preserving ratecv state."""
     if not pcm24_bytes:
-        return b""
+        return b"", state
     # Ensure even byte count (16-bit samples)
     if len(pcm24_bytes) % 2 == 1:
         pcm24_bytes = pcm24_bytes[:-1]
     if not pcm24_bytes:
-        return b""
+        return b"", state
 
     if audioop is not None:
-        pcm8, _ = audioop.ratecv(pcm24_bytes, 2, 1, 24000, 8000, None)
-        return audioop.lin2ulaw(pcm8, 2)
+        pcm8, new_state = audioop.ratecv(pcm24_bytes, 2, 1, 24000, 8000, state)
+        return audioop.lin2ulaw(pcm8, 2), new_state
 
     # Pure-Python 3x box-filter downsample (24kHz -> 8kHz) + u-law encode
     count = len(pcm24_bytes) // 2
@@ -140,7 +140,7 @@ def pcm16_24k_to_pcmu_8k(pcm24_bytes: bytes) -> bytes:
     for i in range(0, count - 2, 3):
         avg = (samples[i] + samples[i + 1] + samples[i + 2]) // 3
         out.append(_linear_to_ulaw_sample(avg))
-    return bytes(out)
+    return bytes(out), state
 
 
 # ============================================================
@@ -349,9 +349,16 @@ class CallBridge:
     closed: bool = False
     metered: bool = False
     transcript_log: List[dict] = field(default_factory=list)
+    pending_for_a: List[bytes] = field(default_factory=list)
+    pending_for_b: List[bytes] = field(default_factory=list)
+    a_frames_in: int = 0
+    b_frames_in: int = 0
+    a_frames_out: int = 0
+    b_frames_out: int = 0
 
 
 ACTIVE_BRIDGES: Dict[str, CallBridge] = {}
+RECENT_BRIDGE_SUMMARIES: List[dict] = []
 
 
 def create_bridge(
@@ -468,11 +475,45 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
     gemini_uri = f"{GEMINI_LIVE_WS_BASE}?key={gemini_key}"
     model_id = os.environ.get("GEMINI_LIVE_MODEL", DEFAULT_GEMINI_LIVE_MODEL)
 
-    audio_in_queue: asyncio.Queue = asyncio.Queue(maxsize=200)
+    audio_in_queue: asyncio.Queue = asyncio.Queue(maxsize=250)
     stop_event = asyncio.Event()
+    in_ratecv_state = None
+    out_ratecv_state = None
+
+    async def send_pcmu_to_peer(pcmu_bytes: bytes):
+        """Sends PCMU 8kHz audio cleanly in 800-byte (100ms) RTP frames to the peer leg, or buffers if peer is still answering."""
+        if not pcmu_bytes or bridge.closed:
+            return
+        peer_ws = bridge.leg_b_ws if leg == "a" else bridge.leg_a_ws
+        pending_buf = bridge.pending_for_b if leg == "a" else bridge.pending_for_a
+        if peer_ws is None:
+            if len(pending_buf) < 80:
+                pending_buf.append(pcmu_bytes)
+            return
+        try:
+            # Flush any buffered speech from before peer answered
+            while pending_buf:
+                old_chunk = pending_buf.pop(0)
+                for off in range(0, len(old_chunk), 800):
+                    part = old_chunk[off:off + 800]
+                    await peer_ws.send_text(
+                        json.dumps({"event": "media", "media": {"payload": base64.b64encode(part).decode("ascii")}})
+                    )
+            for off in range(0, len(pcmu_bytes), 800):
+                part = pcmu_bytes[off:off + 800]
+                await peer_ws.send_text(
+                    json.dumps({"event": "media", "media": {"payload": base64.b64encode(part).decode("ascii")}})
+                )
+                if leg == "a":
+                    bridge.b_frames_out += 1
+                else:
+                    bridge.a_frames_out += 1
+        except Exception as send_err:
+            logger.warning(f"[BRIDGE {bridge_id}] Peer send error: {send_err}")
 
     async def telnyx_reader():
-        """Reads PCMU frames from Telnyx WebSocket and queues 16kHz PCM for Gemini."""
+        """Reads PCMU frames from Telnyx WebSocket and queues smooth click-free 16kHz PCM for Gemini."""
+        nonlocal in_ratecv_state
         pcm_buffer = bytearray()
         try:
             while not stop_event.is_set():
@@ -487,9 +528,17 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                     else:
                         bridge.leg_b_stream_id = sid
                     logger.info(f"[BRIDGE {bridge_id}] Leg {leg.upper()} stream started (stream_id={sid})")
+                    # Flush any audio already waiting for this leg!
+                    my_buf = bridge.pending_for_a if leg == "a" else bridge.pending_for_b
+                    while my_buf:
+                        queued = my_buf.pop(0)
+                        for off in range(0, len(queued), 800):
+                            part = queued[off:off + 800]
+                            await websocket.send_text(
+                                json.dumps({"event": "media", "media": {"payload": base64.b64encode(part).decode("ascii")}})
+                            )
 
                 elif etype == "media":
-                    # Enforce live hard minute cutoff to protect wallet
                     if bridge.connected_at and (time.time() - bridge.connected_at) > bridge.max_ai_seconds:
                         logger.warning(f"[BRIDGE {bridge_id}] Hard AI minute cap reached ({bridge.max_ai_seconds}s). Ending call.")
                         stop_event.set()
@@ -498,8 +547,13 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                     payload_b64 = evt.get("media", {}).get("payload", "")
                     if not payload_b64:
                         continue
+                    if leg == "a":
+                        bridge.a_frames_in += 1
+                    else:
+                        bridge.b_frames_in += 1
+
                     pcmu = base64.b64decode(payload_b64)
-                    pcm16 = pcmu_8k_to_pcm16_16k(pcmu)
+                    pcm16, in_ratecv_state = pcmu_8k_to_pcm16_16k(pcmu, in_ratecv_state)
                     pcm_buffer.extend(pcm16)
 
                     # Flush every ~100ms (16000 samples/sec * 2 bytes * 0.1s = 3200 bytes)
@@ -524,7 +578,8 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
             stop_event.set()
 
     async def gemini_session_worker():
-        """Streams Leg's audio to Gemini Live Audio and relays translated speech to the PEER leg."""
+        """Streams Leg's audio to Gemini Live Audio (fast telephony VAD) and relays translated speech to the PEER leg."""
+        nonlocal out_ratecv_state
         try:
             async with aiohttp.ClientSession() as http_sess:
                 async with http_sess.ws_connect(gemini_uri, heartbeat=20, timeout=20) as gws:
@@ -538,6 +593,15 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                                         "prebuiltVoiceConfig": {"voiceName": voice_name}
                                     }
                                 },
+                            },
+                            "realtimeInputConfig": {
+                                "automaticActivityDetection": {
+                                    "disabled": False,
+                                    "startOfSpeechSensitivity": "START_SENSITIVITY_HIGH",
+                                    "endOfSpeechSensitivity": "END_SENSITIVITY_HIGH",
+                                    "prefixPaddingMs": 150,
+                                    "silenceDurationMs": 450,
+                                }
                             },
                             "inputAudioTranscription": {},
                             "outputAudioTranscription": {},
@@ -569,6 +633,7 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                             )
 
                     async def pull_from_gemini():
+                        nonlocal out_ratecv_state
                         async for gmsg in gws:
                             if stop_event.is_set():
                                 break
@@ -578,7 +643,6 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                             data = json.loads(raw_txt)
                             sc = data.get("serverContent", {})
 
-                            # Capture live captions for UI
                             if "inputTranscription" in sc and sc["inputTranscription"].get("text"):
                                 bridge.transcript_log.append(
                                     {"leg": leg, "kind": "heard", "text": sc["inputTranscription"]["text"], "ts": time.time()}
@@ -593,24 +657,8 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                                 inline = part.get("inlineData")
                                 if inline and "audio/pcm" in inline.get("mimeType", ""):
                                     pcm24 = base64.b64decode(inline["data"])
-                                    pcmu_8k = pcm16_24k_to_pcmu_8k(pcm24)
-                                    if not pcmu_8k:
-                                        continue
-                                    peer_ws = bridge.leg_b_ws if leg == "a" else bridge.leg_a_ws
-                                    if peer_ws is not None and not bridge.closed:
-                                        try:
-                                            await peer_ws.send_text(
-                                                json.dumps(
-                                                    {
-                                                        "event": "media",
-                                                        "media": {
-                                                            "payload": base64.b64encode(pcmu_8k).decode("ascii")
-                                                        },
-                                                    }
-                                                )
-                                            )
-                                        except Exception as send_err:
-                                            logger.warning(f"[BRIDGE {bridge_id}] Peer send error: {send_err}")
+                                    pcmu_8k, out_ratecv_state = pcm16_24k_to_pcmu_8k(pcm24, out_ratecv_state)
+                                    await send_pcmu_to_peer(pcmu_8k)
 
                     push_task = asyncio.create_task(push_to_gemini())
                     pull_task = asyncio.create_task(pull_from_gemini())
@@ -634,12 +682,30 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
             if not t.done():
                 t.cancel()
 
-        # Record exact AI translated call minutes once per bridge
+        # Record exact AI translated call minutes & save diagnostic summary once per bridge
         if not bridge.metered:
             bridge.metered = True
             elapsed = time.time() - (bridge.connected_at or bridge.created_at)
             if elapsed >= 2.0:
                 record_call_minutes(bridge.account_id, elapsed, is_ai=True)
+            RECENT_BRIDGE_SUMMARIES.insert(
+                0,
+                {
+                    "bridge_id": bridge.bridge_id,
+                    "account_id": bridge.account_id,
+                    "leg_a_phone": bridge.leg_a_phone,
+                    "leg_b_phone": bridge.leg_b_phone,
+                    "my_language": bridge.my_language,
+                    "elapsed_seconds": round(elapsed, 1),
+                    "a_frames_in": bridge.a_frames_in,
+                    "b_frames_in": bridge.b_frames_in,
+                    "a_frames_out": bridge.a_frames_out,
+                    "b_frames_out": bridge.b_frames_out,
+                    "transcript": bridge.transcript_log[-30:],
+                    "ended_at": datetime.now(timezone.utc).isoformat(),
+                },
+            )
+            del RECENT_BRIDGE_SUMMARIES[15:]
 
         # Mark bridge closed and close peer leg cleanly
         bridge.closed = True
