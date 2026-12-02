@@ -1,5 +1,6 @@
 import os
 import re
+import time
 import uuid
 import urllib.parse
 import urllib.request
@@ -8,11 +9,22 @@ import logging
 import datetime
 import base64
 from typing import Optional, Any, Tuple, List, Dict
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, WebSocket
 from fastapi.responses import Response as PlainResponse, FileResponse, HTMLResponse
 from fastapi.middleware.cors import CORSMiddleware
 from twilio.jwt.access_token import AccessToken
 from twilio.jwt.access_token.grants import VoiceGrant
+from live_voice_bridge import (
+    ACTIVE_BRIDGES,
+    PLAN_LIMITS,
+    add_topup_minutes,
+    create_bridge,
+    get_account_usage,
+    handle_telnyx_translate_ws,
+    initiate_telnyx_texml_call,
+    record_call_minutes,
+    set_account_plan,
+)
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("amestx_translator")
@@ -562,10 +574,11 @@ FORWARDING_FILE = os.path.join(os.path.dirname(__file__), "forwarding_settings.j
 def load_forwarding_settings():
     default_settings = {
         "enabled": True,
-        "phone": "+18323908863",
+        "phone": "+18328379801",
         "backup": "",
         "strategy": "always",  # simultaneous, always, sequential
         "ai": True,
+        "my_language": "auto",  # auto | en | es
         "sms": True
     }
     if os.path.exists(FORWARDING_FILE):
@@ -610,6 +623,10 @@ async def set_forwarding(request: Request):
         current["backup"] = data.get("backup") or data.get("backupPhone") or ""
     if "ai" in data or "aiTranslationEnabled" in data:
         current["ai"] = bool(data.get("ai") if "ai" in data else data.get("aiTranslationEnabled"))
+    if "my_language" in data or "myLanguage" in data:
+        lang_val = (data.get("my_language") or data.get("myLanguage") or "auto").lower()
+        if lang_val in ("auto", "en", "es"):
+            current["my_language"] = lang_val
     if "sms" in data or "forwardSms" in data:
         current["sms"] = bool(data.get("sms") if "sms" in data else data.get("forwardSms"))
 
@@ -617,11 +634,183 @@ async def set_forwarding(request: Request):
     logger.info(f"Updated global call forwarding settings: {current}")
     return {"success": True, "settings": current}
 
+# ==========================================
+# 1.2 LIVE 2-WAY GEMINI VOICE TRANSLATOR & METERING
+# ==========================================
+@app.get("/api/usage")
+async def api_get_usage(account_id: str = "default_owner", plan: str = "trial"):
+    return {"success": True, "usage": get_account_usage(account_id, plan=plan), "plans": PLAN_LIMITS}
+
+
+@app.post("/api/usage/topup")
+async def api_topup_minutes(request: Request):
+    data = await request.json()
+    account_id = (data.get("account_id") or "default_owner").strip()
+    if data.get("plan"):
+        usage = set_account_plan(account_id, str(data["plan"]).lower())
+        return {"success": True, "usage": usage}
+    extra_mins = float(data.get("minutes") or 200.0)
+    usage = add_topup_minutes(account_id, extra_mins)
+    return {"success": True, "usage": usage}
+
+
+@app.post("/api/voice/call/start")
+async def api_start_telnyx_call(request: Request):
+    """
+    Initiates a 2-phone business call via Telnyx TeXML:
+    - translate_enabled=False -> Direct Real Voice (unlimited* fair use, zero AI cost)
+    - translate_enabled=True  -> Live 2-way Gemini Live Audio English <-> Spanish interpreter
+    """
+    data = await request.json()
+    account_id = (data.get("account_id") or "default_owner").strip()
+    plan = (data.get("plan") or "pro_bilingual").strip().lower()
+    translate_enabled = bool(data.get("translate_enabled", True))
+    my_language = (data.get("my_language") or "auto").strip().lower()
+
+    raw_from = (data.get("from_line") or TELNYX_DEFAULT_NUMBER).strip()
+    raw_my_phone = (data.get("my_phone") or "").strip()
+    raw_target = (data.get("target_phone") or "").strip()
+
+    def _to_e164(p: str) -> str:
+        d = re.sub(r"[^0-9]", "", p or "")
+        if len(d) == 10:
+            return f"+1{d}"
+        if len(d) == 11 and d.startswith("1"):
+            return f"+{d}"
+        return f"+{d}" if d else ""
+
+    from_line = _to_e164(raw_from) or TELNYX_DEFAULT_NUMBER
+    my_phone = _to_e164(raw_my_phone)
+    target_phone = _to_e164(raw_target)
+
+    if not target_phone or not my_phone:
+        return {
+            "success": False,
+            "error": "Both your mobile phone (Forwarding Cell) and the destination number are required.",
+        }
+
+    # Block emergency dialing
+    if re.sub(r"[^0-9]", "", target_phone)[-3:] in ("911", "933"):
+        return {"success": False, "error": "Emergency 911 calls are not supported."}
+
+    if not translate_enabled:
+        # DIRECT REAL VOICE MODE (No AI translation, zero AI cost)
+        direct_url = (
+            f"{PUBLIC_BASE_URL}/voice/direct-texml?"
+            f"to={urllib.parse.quote(target_phone)}&from_line={urllib.parse.quote(from_line)}"
+        )
+        ok, res = initiate_telnyx_texml_call(
+            TELNYX_API_KEY, TELNYX_TEXML_APP_ID, my_phone, from_line, direct_url
+        )
+        if not ok:
+            return {"success": False, "error": f"Telnyx call failed: {res}"}
+        return {
+            "success": True,
+            "mode": "direct_voice",
+            "from_line": from_line,
+            "my_phone": my_phone,
+            "target_phone": target_phone,
+            "message": f"Direct Real Voice call ringing your cell {my_phone}, then connecting {target_phone}.",
+        }
+
+    # LIVE AI TRANSLATED CALL MODE (Gemini Live Audio)
+    if not os.environ.get("GEMINI_API_KEY", "").strip():
+        return {"success": False, "error": "GEMINI_API_KEY is not configured on the backend server."}
+
+    bridge, usage = create_bridge(
+        account_id=account_id,
+        from_line=from_line,
+        leg_a_phone=my_phone,
+        leg_b_phone=target_phone,
+        my_language=my_language,
+        plan=plan,
+    )
+    if bridge is None:
+        return {
+            "success": False,
+            "quota_exceeded": True,
+            "usage": usage,
+            "error": "Your AI translation minutes are used up. Top up (+200 mins for $20) or switch toggle to Direct Real Voice.",
+        }
+
+    url_a = f"{PUBLIC_BASE_URL}/voice/bridge-texml/{bridge.bridge_id}/a"
+    url_b = f"{PUBLIC_BASE_URL}/voice/bridge-texml/{bridge.bridge_id}/b"
+
+    ok_a, res_a = initiate_telnyx_texml_call(TELNYX_API_KEY, TELNYX_TEXML_APP_ID, my_phone, from_line, url_a)
+    ok_b, res_b = initiate_telnyx_texml_call(TELNYX_API_KEY, TELNYX_TEXML_APP_ID, target_phone, from_line, url_b)
+
+    if not ok_a or not ok_b:
+        ACTIVE_BRIDGES.pop(bridge.bridge_id, None)
+        return {"success": False, "error": f"Telnyx bridge dial failed (Leg A: {ok_a}, Leg B: {ok_b})", "details": {"a": res_a, "b": res_b}}
+
+    return {
+        "success": True,
+        "mode": "live_ai_translator",
+        "bridge_id": bridge.bridge_id,
+        "from_line": from_line,
+        "my_phone": my_phone,
+        "target_phone": target_phone,
+        "my_language": bridge.my_language,
+        "usage": usage,
+        "message": f"Live AI Translator call started! Ringing {my_phone} and {target_phone} from {from_line}.",
+    }
+
+
+@app.api_route("/voice/direct-texml", methods=["GET", "POST"])
+async def voice_direct_texml(to: str = "", from_line: str = ""):
+    caller = from_line or TELNYX_DEFAULT_NUMBER
+    twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Dial callerId="{caller}">
+        <Number>{to}</Number>
+    </Dial>
+</Response>"""
+    return PlainResponse(content=twiml, media_type="application/xml")
+
+
+@app.api_route("/voice/bridge-texml/{bridge_id}/{leg}", methods=["GET", "POST"])
+async def voice_bridge_texml(bridge_id: str, leg: str):
+    ws_base = PUBLIC_BASE_URL.replace("https://", "wss://").replace("http://", "ws://")
+    ws_url = f"{ws_base}/ws/translate/{bridge_id}/{leg.lower()}"
+    twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Say voice="Polly.Joanna">Amestx live translator connected.</Say>
+    <Connect>
+        <Stream url="{ws_url}" track="inbound_track" bidirectionalMode="rtp" bidirectionalCodec="PCMU" bidirectionalSamplingRate="8000" />
+    </Connect>
+</Response>"""
+    return PlainResponse(content=twiml, media_type="application/xml")
+
+
+@app.websocket("/ws/translate/{bridge_id}/{leg}")
+async def ws_translate_endpoint(websocket: WebSocket, bridge_id: str, leg: str):
+    await handle_telnyx_translate_ws(websocket, bridge_id, leg)
+
+
+@app.get("/api/voice/bridge/{bridge_id}/status")
+async def api_bridge_status(bridge_id: str):
+    bridge = ACTIVE_BRIDGES.get(bridge_id)
+    if not bridge:
+        return {"active": False, "bridge_id": bridge_id}
+    return {
+        "active": not bridge.closed,
+        "bridge_id": bridge.bridge_id,
+        "leg_a_connected": bridge.leg_a_ws is not None,
+        "leg_b_connected": bridge.leg_b_ws is not None,
+        "my_language": bridge.my_language,
+        "elapsed_seconds": round(time.time() - bridge.connected_at, 1) if bridge.connected_at else 0.0,
+        "transcript": bridge.transcript_log[-20:],
+    }
+
+
 @app.api_route("/voice/inbound", methods=["GET", "POST"])
 async def voice_inbound(request: Request):
     """
-    Handles inbound phone calls dialed to any Amestx Voice number (e.g. +18322407667, +18448263789, or Telnyx +13466880017).
-    Rings the Amestx Web Dialer client and simultaneously forwards to client cell phone if configured.
+    Handles inbound phone calls dialed to any Amestx Voice number.
+    - If AI Translator toggle is ON + Gemini key set + quota available:
+      Opens a 2-way Telnyx Media Stream <-> Gemini Live Audio bridge to the owner's forwarding cell!
+    - If AI Translator toggle is OFF (Direct Real Voice):
+      Forwards directly to the owner's cell phone with zero AI cost.
     """
     if request.method == "POST":
         body_bytes = await request.body()
@@ -635,22 +824,15 @@ async def voice_inbound(request: Request):
 
     to_digits = re.sub(r'[^0-9]', '', to_number)
 
-    # Special routing for Telnyx incoming call (+13466880017):
-    # Telnyx TeXML bridges to the active Twilio line (+18322407667), which rings the browser Web Dialer amestx_agent.
-    if "3466880017" in to_digits:
-        logger.info("Inbound call to Telnyx line +13466880017. Bridging to Web Dialer line +18322407667.")
-        twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<Response>
-    <Dial callerId="{from_number or to_number}">
-        <Number>+18322407667</Number>
-    </Dial>
-</Response>"""
-        return PlainResponse(content=twiml, media_type="application/xml")
-
     # Load active global forwarding settings
     fwd_cfg = load_forwarding_settings()
     forwarding_target = ""
-    fwd_strategy = fwd_cfg.get("strategy", "simultaneous")
+    fwd_strategy = fwd_cfg.get("strategy", "always")
+    ai_enabled = bool(fwd_cfg.get("ai", True))
+    my_language = fwd_cfg.get("my_language", "auto")
+    matched_account_id = "owner"
+    matched_plan = "pro_bilingual"
+
     if fwd_cfg.get("enabled", True):
         raw_fwd = fwd_cfg.get("phone", "")
         if raw_fwd:
@@ -660,12 +842,14 @@ async def voice_inbound(request: Request):
             elif len(fwd_digits) > 10:
                 forwarding_target = f"+{fwd_digits}"
 
-    # Also check trials for customer-specific override
+    # Check customer accounts / trials for line-specific forwarding override
     try:
         trials = load_trials()
         for t in trials:
             t_num = re.sub(r'[^0-9]', '', t.get("phone_number", ""))
             if t_num and (t_num == to_digits or to_digits.endswith(t_num) or t_num.endswith(to_digits)):
+                matched_account_id = t.get("account_id") or matched_account_id
+                matched_plan = t.get("plan") or "trial"
                 fwd = t.get("forwarding_phone", "")
                 if fwd:
                     fwd_digits = re.sub(r'[^0-9]', '', fwd)
@@ -674,16 +858,53 @@ async def voice_inbound(request: Request):
     except Exception as e:
         logger.warning(f"Notice looking up trial forwarding: {e}")
 
-    # Prevent loop if caller is the forwarding phone itself (e.g. owner testing from their own cell)
+    # Prevent loop if caller is the forwarding phone itself
     clean_from_digits = re.sub(r'[^0-9]', '', from_number)
     clean_fwd_digits = re.sub(r'[^0-9]', '', forwarding_target)
     if clean_from_digits and clean_fwd_digits and (clean_from_digits == clean_fwd_digits or clean_from_digits.endswith(clean_fwd_digits) or clean_fwd_digits.endswith(clean_from_digits)):
         logger.info(f"Caller {from_number} is the forwarding target itself ({forwarding_target}). Ringing web client only to avoid busy loop.")
         forwarding_target = ""
 
+    # LIVE 2-WAY GEMINI VOICE TRANSLATION BRIDGE FOR INBOUND TELNYX CALLS
+    is_telnyx_line = any(
+        d in to_digits
+        for d in ("3466880017", "8445438844", "8329407003", "7132508692", "3467608647", "4698980915", "5129578724")
+    )
+    if is_telnyx_line and forwarding_target and ai_enabled and os.environ.get("GEMINI_API_KEY", "").strip():
+        clean_to_e164 = f"+1{to_digits[-10:]}" if len(to_digits) >= 10 else TELNYX_DEFAULT_NUMBER
+        bridge, usage = create_bridge(
+            account_id=matched_account_id,
+            from_line=clean_to_e164,
+            leg_a_phone=forwarding_target,
+            leg_b_phone=from_number or "inbound_caller",
+            my_language=my_language,
+            plan=matched_plan,
+        )
+        if bridge is not None:
+            # Dial the business owner's cell (Leg A) and stream the incoming caller (Leg B)
+            url_owner = f"{PUBLIC_BASE_URL}/voice/bridge-texml/{bridge.bridge_id}/a"
+            ok_dial, dial_res = initiate_telnyx_texml_call(
+                TELNYX_API_KEY, TELNYX_TEXML_APP_ID, forwarding_target, clean_to_e164, url_owner
+            )
+            if ok_dial:
+                ws_base = PUBLIC_BASE_URL.replace("https://", "wss://").replace("http://", "ws://")
+                ws_caller_url = f"{ws_base}/ws/translate/{bridge.bridge_id}/b"
+                logger.info(f"[BRIDGE {bridge.bridge_id}] Inbound translated call: Caller {from_number} <-> Owner {forwarding_target}")
+                twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Say voice="Polly.Joanna">Connecting your Amestx bilingual call, please hold.</Say>
+    <Connect>
+        <Stream url="{ws_caller_url}" track="inbound_track" bidirectionalMode="rtp" bidirectionalCodec="PCMU" bidirectionalSamplingRate="8000" />
+    </Connect>
+</Response>"""
+                return PlainResponse(content=twiml, media_type="application/xml")
+            else:
+                logger.warning(f"Live bridge dial to owner failed ({dial_res}); falling back to direct voice forward.")
+                ACTIVE_BRIDGES.pop(bridge.bridge_id, None)
+
     if forwarding_target:
-        if fwd_strategy == "always":
-            logger.info(f"Inbound call: Always Forwarding directly to Cell {forwarding_target}")
+        if fwd_strategy == "always" or is_telnyx_line:
+            logger.info(f"Inbound call: Direct Real Voice forwarding to Cell {forwarding_target}")
             twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
     <Dial callerId="{to_number}">
@@ -1475,8 +1696,12 @@ async def provision_customer_line(request: Request):
                 purchase_mode = "assigned_existing"
 
     now = datetime.datetime.now(datetime.timezone.utc)
-    expires_at = now + datetime.timedelta(days=15)
+    trial_days = 3 if is_trial else 30
+    expires_at = now + datetime.timedelta(days=trial_days)
     account_id = f"act_{uuid.uuid4().hex[:8]}"
+
+    plan_key = "trial" if is_trial else ("standard" if ("standard" in plan or "19" in plan) else "pro_bilingual")
+    usage_info = set_account_plan(account_id, plan_key)
 
     customer_record = {
         "account_id": account_id,
@@ -1486,11 +1711,11 @@ async def provision_customer_line(request: Request):
         "phone_number": selected_number,
         "phone_sid": purchased_sid,
         "forwarding_phone": normalize_phone(forwarding_phone) if forwarding_phone else "",
-        "plan": plan,
+        "plan": plan_key,
         "paypal_order_id": paypal_order_id,
         "started_at": now.isoformat(),
         "expires_at": expires_at.isoformat(),
-        "days_left": 15,
+        "days_left": trial_days,
         "mode": purchase_mode,
         "status": "active"
     }
@@ -1506,7 +1731,8 @@ async def provision_customer_line(request: Request):
         "name": name,
         "email": email,
         "phone_number": selected_number,
-        "plan": plan,
+        "plan": plan_key,
+        "usage": usage_info,
         "forwarding_phone": customer_record["forwarding_phone"],
         "purchase_mode": purchase_mode,
         "redirect_url": f"voice-app.html?account={account_id}&phone={urllib.parse.quote(selected_number)}&company={urllib.parse.quote(company_name)}"

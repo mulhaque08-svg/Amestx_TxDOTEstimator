@@ -95,7 +95,7 @@
             <!-- Customer User Pill -->
             <div class="hidden md:flex items-center space-x-1.5 text-slate-300 text-xs flex-shrink-0">
                 <span id="topUserDisplay" class="font-bold text-white">My Account</span>
-                <span class="text-[9px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.2 rounded font-black uppercase">15d Trial</span>
+                <span id="topPlanBadge" class="text-[9px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.2 rounded font-black uppercase">3d Trial</span>
             </div>
 
             <!-- Install on Phone Button (Visible on both Mobile & Desktop) -->
@@ -254,6 +254,33 @@
                         <option value="__ADD_NEW__" class="text-blue-600 font-bold">+ Purchase &amp; Add New Line ($29/mo)...</option>
                     </select>
                     
+                </div>
+            </div>
+
+            <!-- LIVE AI VOICE TRANSLATOR TOGGLE & MINUTE METER -->
+            <div class="mx-4 mt-2 p-2.5 rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 text-white border border-blue-500/30 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                        <span id="voiceModeDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span id="voiceModeLabel" class="text-[11px] font-black tracking-tight text-white">AI Translator: ON</span>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer" title="Toggle between Live AI Translator (EN <-> ES) and Direct Real Voice (Same Language)">
+                        <input id="aiVoiceToggleSwitch" type="checkbox" checked onchange="toggleLiveVoiceTranslator(this.checked)" class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                </div>
+                <div id="voiceModeSubtext" class="text-[10px] text-cyan-200 mt-0.5 leading-snug">
+                    Gemini Live (~1s): Auto EN ↔ ES voice translation
+                </div>
+                <div class="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-white/10">
+                    <select id="myVoiceLanguageSelect" onchange="handleMyLanguageChange(this.value)" class="bg-white/10 text-[10px] font-bold text-white rounded-lg px-2 py-1 border border-white/20 outline-none cursor-pointer">
+                        <option value="auto" class="text-slate-900">🌐 Auto (EN ↔ ES)</option>
+                        <option value="en" class="text-slate-900">🇺🇸 My Lang: English</option>
+                        <option value="es" class="text-slate-900">🇲🇽 Mi Idioma: Español</option>
+                    </select>
+                    <span id="aiMinutesBadge" class="text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full whitespace-nowrap">
+                        ⚡ 20.0 AI mins left
+                    </span>
                 </div>
             </div>
 
@@ -1118,6 +1145,7 @@
                 r.checked = (r.value === fwdState.strategy);
             }
             syncActiveCallerIdUI();
+            if (typeof refreshAiMinuteUsage === 'function') refreshAiMinuteUsage();
         }
 
         function toggleForwarding(active) {
@@ -1296,7 +1324,88 @@
         }
 
         let activeCallTimerInterval = null;
+        let activeBridgePollInterval = null;
+        let currentBridgeId = null;
         let callSeconds = 0;
+        let liveTranslatorEnabled = true;
+        let myVoiceLanguage = 'auto';
+
+        function getCurrentAccountMeta() {
+            const urlParams = new URLSearchParams(window.location.search);
+            let accountId = urlParams.get('account') || '';
+            let plan = 'trial';
+            try {
+                const u = JSON.parse(localStorage.getItem('amestx_current_user') || '{}');
+                if (!accountId && u.account_id) accountId = u.account_id;
+                if (u.plan) plan = u.plan;
+            } catch(e) {}
+            if (!accountId) accountId = 'owner';
+            return { accountId, plan };
+        }
+
+        async function refreshAiMinuteUsage() {
+            const { accountId, plan } = getCurrentAccountMeta();
+            try {
+                const res = await fetch(`https://amestx-translator-869440210153.us-central1.run.app/api/usage?account_id=${encodeURIComponent(accountId)}&plan=${encodeURIComponent(plan)}`);
+                const data = await res.json();
+                if (data && data.success && data.usage) {
+                    const u = data.usage;
+                    const badge = document.getElementById('aiMinutesBadge');
+                    const planBadge = document.getElementById('topPlanBadge');
+                    if (planBadge && u.plan_name) planBadge.textContent = u.plan === 'trial' ? '3d Trial' : u.plan_name;
+                    if (badge) {
+                        if (u.quota_exceeded) {
+                            badge.textContent = '⚠️ 0 AI mins — Top Up';
+                            badge.className = 'text-[10px] font-extrabold text-rose-200 bg-rose-500/30 border border-rose-400/50 px-2 py-0.5 rounded-full whitespace-nowrap';
+                        } else {
+                            badge.textContent = `⚡ ${u.ai_minutes_remaining} / ${u.ai_minutes_limit} AI mins`;
+                            badge.className = u.warning_80
+                                ? 'text-[10px] font-extrabold text-amber-200 bg-amber-500/30 border border-amber-400/50 px-2 py-0.5 rounded-full whitespace-nowrap'
+                                : 'text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full whitespace-nowrap';
+                        }
+                    }
+                }
+            } catch(e) {}
+        }
+
+        function toggleLiveVoiceTranslator(enabled) {
+            liveTranslatorEnabled = !!enabled;
+            fwdState.ai = liveTranslatorEnabled;
+            const lbl = document.getElementById('voiceModeLabel');
+            const sub = document.getElementById('voiceModeSubtext');
+            const dot = document.getElementById('voiceModeDot');
+            const aiTog = document.getElementById('aiBridgeToggle');
+            if (aiTog) aiTog.checked = liveTranslatorEnabled;
+
+            if (liveTranslatorEnabled) {
+                if (lbl) lbl.textContent = 'AI Translator: ON';
+                if (sub) sub.textContent = 'Gemini Live (~1s): Auto EN ↔ ES voice translation';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                showNotification('🌐 Live AI Voice Translator ON (Auto EN ↔ ES)');
+            } else {
+                if (lbl) lbl.textContent = 'Direct Real Voice (No AI)';
+                if (sub) sub.textContent = 'Same-language direct call • Unlimited* fair-use mins';
+                if (dot) dot.className = 'w-2 h-2 rounded-full bg-blue-400';
+                showNotification('📞 Direct Real Voice ON (Same Language — Zero AI Mins Used)');
+            }
+            syncVoiceModeToBackend();
+        }
+
+        function handleMyLanguageChange(lang) {
+            myVoiceLanguage = lang || 'auto';
+            showNotification(lang === 'en' ? '🇺🇸 Your Language: English' : (lang === 'es' ? '🇲🇽 Tu Idioma: Español' : '🌐 Language: Auto-Detect (EN ↔ ES)'));
+            syncVoiceModeToBackend();
+        }
+
+        function syncVoiceModeToBackend() {
+            try {
+                fetch('https://amestx-translator-869440210153.us-central1.run.app/api/forwarding', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ ai: liveTranslatorEnabled, my_language: myVoiceLanguage })
+                }).catch(() => {});
+            } catch(e) {}
+        }
 
         async function makeCallFromKeypad() {
             const inp = document.getElementById('keypadNumberInput');
@@ -1313,39 +1422,96 @@
             if (activeLine.phone !== '+13466880017' && !paidLinesRegistry.includes(activeLine.phone) && !paidLinesRegistry.includes(activeLine.phone.replace(/\D/g, ''))) {
                 const prim = localStorage.getItem('amestx_primary_line');
                 if (!prim || (prim !== activeLine.phone && !prim.includes(activeLine.phone.replace(/\D/g, '')))) {
-                    showNotification("⚠️ Payment required ($29/mo) to activate and place calls from this line");
+                    showNotification("⚠️ Payment required ($19–$29/mo) to activate and place calls from this line");
                     openPurchaseNumberModal();
                     return;
                 }
             }
 
-            // Check microphone permission before placing call
+            // Normalize target number
+            let cleanDigits = rawNum.replace(/\D/g, '');
+            if (cleanDigits.length === 10) cleanDigits = '1' + cleanDigits;
+            const dialableNumber = '+' + cleanDigits;
+
+            // TELNYX LIVE 2-WAY GEMINI TRANSLATOR OR DIRECT VOICE CALL BRIDGE
+            const myCell = (fwdState.phone || (document.getElementById('forwardPhoneInput') ? document.getElementById('forwardPhoneInput').value : '') || '').trim();
+            if (myCell) {
+                const { accountId, plan } = getCurrentAccountMeta();
+                startActiveCallScreen(rawNum);
+                const statusTxt = document.getElementById('activeCallStatusText');
+                if (statusTxt) {
+                    statusTxt.textContent = liveTranslatorEnabled
+                        ? `🌐 Starting Gemini Live Translator (${activeLine.friendly} → ${formatPhoneNumber(rawNum)})...`
+                        : `📞 Starting Direct Real Voice (${activeLine.friendly} → ${formatPhoneNumber(rawNum)})...`;
+                }
+                try {
+                    const res = await fetch('https://amestx-translator-869440210153.us-central1.run.app/api/voice/call/start', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            account_id: accountId,
+                            plan: plan,
+                            from_line: activeLine.phone,
+                            my_phone: myCell,
+                            target_phone: dialableNumber,
+                            translate_enabled: liveTranslatorEnabled,
+                            my_language: myVoiceLanguage
+                        })
+                    });
+                    const data = await res.json();
+                    if (!data.success) {
+                        showNotification(`⚠️ ${data.error || 'Call could not be started.'}`);
+                        if (data.quota_exceeded) {
+                            alert("⚠️ Your AI translation minutes are used up.\n\nSwitch the toggle to 'Direct Real Voice' for same-language calls, or upgrade / top up (+200 mins for $20)!");
+                        }
+                        endActiveCall();
+                        refreshAiMinuteUsage();
+                        return;
+                    }
+                    if (statusTxt) statusTxt.textContent = data.message || `Ringing your cell ${myCell} & ${formatPhoneNumber(rawNum)}...`;
+                    showNotification(liveTranslatorEnabled ? `🌐 Answer your cell (${myCell}) — Live EN ↔ ES Translator active!` : `📞 Answer your cell (${myCell}) — Direct Voice connecting!`);
+                    if (data.bridge_id) {
+                        currentBridgeId = data.bridge_id;
+                        if (activeBridgePollInterval) clearInterval(activeBridgePollInterval);
+                        activeBridgePollInterval = setInterval(async () => {
+                            try {
+                                const sr = await fetch(`https://amestx-translator-869440210153.us-central1.run.app/api/voice/bridge/${currentBridgeId}/status`);
+                                const st = await sr.json();
+                                if (st.active && st.leg_a_connected && st.leg_b_connected) {
+                                    const sEl = document.getElementById('activeCallStatusText');
+                                    if (sEl) sEl.textContent = `🌐 LIVE TRANSLATING (${Math.floor(st.elapsed_seconds)}s)`;
+                                } else if (!st.active) {
+                                    clearInterval(activeBridgePollInterval);
+                                    refreshAiMinuteUsage();
+                                }
+                            } catch(e) {}
+                        }, 2500);
+                    }
+                    refreshAiMinuteUsage();
+                    return;
+                } catch (err) {
+                    console.warn("Telnyx bridge call fallback:", err);
+                }
+            }
+
+            // Fallback: Browser WebRTC Call if no forwarding cell is configured
             try {
                 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
                     await navigator.mediaDevices.getUserMedia({ audio: true });
                 }
             } catch (micErr) {
                 console.warn("Mic permission warning:", micErr);
-                showNotification("⚠️ Please allow microphone access in your browser to speak");
+                showNotification("⚠️ Please set your Forwarding Cell Phone in Settings or allow microphone access");
             }
 
-            // Normalize phone number for real Twilio outbound dialing
-            let cleanDigits = rawNum.replace(/\D/g, '');
-            if (cleanDigits.length === 10) cleanDigits = '1' + cleanDigits;
-            const dialableNumber = '+' + cleanDigits;
-
-            // Show In-Call Screen with DIALING state (Timer stays at 00:00 until recipient answers!)
             startActiveCallScreen(rawNum);
-
-            // Ensure Twilio carrier voice device is initialized
             if (!twilioDevice) {
                 const statusTxt = document.getElementById('activeCallStatusText');
                 if (statusTxt) statusTxt.textContent = "Connecting to Amestx carrier network...";
                 await initTwilioVoice();
             }
-
             if (!twilioDevice) {
-                showNotification("⚠️ Carrier network connecting... Please try dialing again in a moment.");
+                showNotification("⚠️ Please enter your personal cell number under Call Forwarding to place Telnyx translated calls.");
                 endActiveCall();
                 return;
             }
