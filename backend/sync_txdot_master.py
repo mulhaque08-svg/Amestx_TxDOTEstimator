@@ -31,13 +31,25 @@ DOWNLOADS_DIRS = [
     os.path.join(r"C:\Users\fibrg\OneDrive\Documents\GitHub\Amestx_TxDOTEstimator", 'frontend', 'public', 'downloads'),
 ]
 
-MONTH_CONFIGS = [
-    ("2026-10", "2026-10-01", "2026-11-01"),
-    ("2026-11", "2026-11-01", "2026-12-01"),
-    ("2026-12", "2026-12-01", "2027-01-01"),
-    ("2027-01", "2027-01-01", "2027-02-01"),
-    ("2027-02", "2027-02-01", "2027-03-01"),
-]
+def build_rolling_month_configs(months_back=2, months_ahead=4):
+    """Dynamically builds a rolling window of (YYYY-MM, start_date, end_date) around today."""
+    now = datetime.now()
+    base_ym = now.year * 12 + (now.month - 1)
+    configs = []
+    for offset in range(-months_back, months_ahead + 1):
+        ym = base_ym + offset
+        yr, m0 = divmod(ym, 12)
+        mo = m0 + 1
+        nyr, nm0 = divmod(ym + 1, 12)
+        nmo = nm0 + 1
+        configs.append((
+            f"{yr:04d}-{mo:02d}",
+            f"{yr:04d}-{mo:02d}-01",
+            f"{nyr:04d}-{nmo:02d}-01",
+        ))
+    return configs
+
+MONTH_CONFIGS = build_rolling_month_configs(months_back=2, months_ahead=4)
 
 try:
     from sync_txdot_ftp_maps import sync_month_ftp_map
@@ -188,7 +200,8 @@ def process_month(month_code, start_date, end_date):
                 cat = ftp_map[ccsj].get('category')
 
         # Fallback direct URLs
-        prop_dir = f"{month_num_str}%20Proposal" if (cat == 'Local-Let-Maintenance' and month_idx < 12) else f"{month_num_str}%20Proposals"
+        use_singular_prop = (cat == 'Local-Let-Maintenance') and (year_val < 2026 or (year_val == 2026 and month_idx < 12))
+        prop_dir = f"{month_num_str}%20Proposal" if use_singular_prop else f"{month_num_str}%20Proposals"
         safe_c = urllib.parse.quote(county_name.strip())
         safe_csj = urllib.parse.quote(ccsj.strip())
 

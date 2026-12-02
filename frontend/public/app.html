@@ -2594,12 +2594,16 @@
             if (!container) return;
             container.innerHTML = '';
 
-            // 1. Year Dropdown Selector (2021 to 2026)
+            // 1. Dynamic Year Dropdown Selector (automatically rolls forward each year + next year, down to 2021)
             const yearSelect = document.createElement('select');
             yearSelect.id = 'yearSelectDropdown';
             yearSelect.className = "bg-slate-900 text-amber-300 font-extrabold px-2.5 py-1 rounded-md border border-amber-500/70 hover:border-amber-400 shadow text-[11px] cursor-pointer focus:outline-none focus:ring-1 focus:ring-amber-500 mr-2 whitespace-nowrap transition";
             
-            const years = ['2027', '2026', '2025', '2024', '2023', '2022', '2021'];
+            const maxYear = Math.max(new Date().getFullYear() + 1, parseInt(selectedYear, 10) || 2027);
+            const years = [];
+            for (let yr = maxYear; yr >= 2021; yr--) {
+                years.push(String(yr));
+            }
             years.forEach(y => {
                 const opt = document.createElement('option');
                 opt.value = y;
@@ -3737,14 +3741,14 @@
         }
 
         function getTxDOTFtpUrls(csj, county, letDate, projectType, letType, category) {
-            let year = "2026";
-            let monthNum = "09";
-            let monthName = "September";
-
+            const _dNow = new Date();
+            let year = String(_dNow.getFullYear());
+            let monthNum = String(_dNow.getMonth() + 1).padStart(2, '0');
             const monthNames = [
                 "January", "February", "March", "April", "May", "June",
                 "July", "August", "September", "October", "November", "December"
             ];
+            let monthName = monthNames[_dNow.getMonth()];
 
             // 1. Parse letDate e.g. "09/02/26" or "2026-09-02"
             if (letDate && letDate.includes('/')) {
@@ -3784,7 +3788,9 @@
                 const base = `https://ftp.txdot.gov/plans/${catName}/${year}/${monthFolder}`;
                 const plansFolder = `${base}/${monthNum}%20Plans/`;
                 const mNum = parseInt(monthNum, 10);
-                const propFolderDirName = (catName === 'Local-Let-Maintenance' && mNum < 12) ? `${monthNum}%20Proposal` : `${monthNum}%20Proposals`;
+                const yNum = parseInt(year, 10);
+                const useSingularProp = (catName === 'Local-Let-Maintenance') && (yNum < 2026 || (yNum === 2026 && mNum < 12));
+                const propFolderDirName = useSingularProp ? `${monthNum}%20Proposal` : `${monthNum}%20Proposals`;
                 const proposalsFolder = `${base}/${propFolderDirName}/`;
                 
                 let directPlan1 = plansFolder;
@@ -4015,7 +4021,7 @@
 
                 const ftpUrls = getTxDOTFtpUrls(csj, countyRef, letDateRef, pTypeRef, letTypeRef, catRef);
                 
-                let projectYear = 2026;
+                let projectYear = new Date().getFullYear();
                 if (m && typeof m === 'string' && m.includes('-')) {
                     const py = parseInt(m.split('-')[0], 10);
                     if (!isNaN(py)) projectYear = py;

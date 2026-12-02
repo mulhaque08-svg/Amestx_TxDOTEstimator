@@ -165,6 +165,10 @@ def sync_month_ftp_map(year=2026, month_num=11):
     return ftp_map, proposals_map
 
 if __name__ == '__main__':
-    # Sync October 2026, November 2026, and December 2026
-    for m in [10, 11, 12]:
-        sync_month_ftp_map(2026, m)
+    from datetime import datetime
+    now = datetime.now()
+    base_ym = now.year * 12 + (now.month - 1)
+    # Dynamically sync rolling window: past 2 months through next 4 months
+    for offset in range(-2, 5):
+        yr, m0 = divmod(base_ym + offset, 12)
+        sync_month_ftp_map(yr, m0 + 1)
