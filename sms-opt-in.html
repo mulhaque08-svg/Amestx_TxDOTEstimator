@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Opt-In &amp; Consent — Amestx Voice (USA Amtech Inc. DBA Amestx)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f8fafc;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+        .card {
+            max-width: 620px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+        }
+        .badge {
+            display: inline-block;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border: 1px solid #bfdbfe;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+        h1 { margin: 0 0 8px 0; font-size: 24px; color: #0f172a; }
+        .sub { margin: 0 0 20px 0; font-size: 14px; color: #475569; }
+        .field { margin-bottom: 16px; }
+        label.lbl { display: block; font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%;
+            padding: 11px 14px;
+            font-size: 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+        .consent-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            background: #f1f5f9;
+            border: 1px solid #94a3b8;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 18px 0;
+            font-size: 13px;
+            color: #1e293b;
+        }
+        .consent-box input[type="checkbox"] {
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .btn {
+            width: 100%;
+            padding: 13px 18px;
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn:hover { background: #1d4ed8; }
+        .status {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        a { color: #2563eb; font-weight: 600; }
+        .footer {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <div class="badge">USA Amtech Inc. (DBA: Amestx / Amestx Voice)</div>
+        <h1>Amestx Voice — SMS Notifications Opt-In</h1>
+        <p class="sub">
+            Sign up to receive two-way customer care and account notification SMS messages from
+            <strong>Amestx Voice</strong>, a service operated by <strong>USA Amtech Inc.</strong>
+        </p>
+
+        <form id="smsOptInForm" onsubmit="event.preventDefault(); document.getElementById('optInStatus').style.display='block';">
+            <div class="field">
+                <label class="lbl" for="fullName">Full Name *</label>
+                <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+            </div>
+
+            <div class="field">
+                <label class="lbl" for="email">Work Email *</label>
+                <input type="email" id="email" name="email" required placeholder="name@company.com">
+            </div>
+
+            <div class="field">
+                <label class="lbl" for="mobilePhone">Mobile Phone Number (Optional)</label>
+                <input type="tel" id="mobilePhone" name="mobilePhone" placeholder="(832) 555-0199">
+            </div>
+
+            <label class="consent-box" for="smsConsentCheckbox">
+                <input type="checkbox" id="smsConsentCheckbox" name="smsConsent">
+                <span>
+                    <strong>SMS Opt-In Consent (Optional):</strong>
+                    By checking this box and providing your mobile phone number, you agree to receive
+                    <strong>SMS customer care and account notification messages</strong> from
+                    <strong>USA Amtech Inc. DBA Amestx Voice</strong>.
+                    <strong>Message frequency varies.</strong>
+                    <strong>Message and data rates may apply.</strong>
+                    Reply <strong>STOP</strong> to opt out at any time or reply <strong>HELP</strong> for help.
+                    Consent is not a condition of purchase.
+                    No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.
+                    View our <a href="https://amestx.com/privacy.html" target="_blank">Privacy Policy</a> and
+                    <a href="https://amestx.com/terms.html" target="_blank">Terms of Service</a>.
+                </span>
+            </label>
+
+            <button type="submit" class="btn">Submit Registration &amp; Preferences</button>
+
+            <div id="optInStatus" class="status">
+                Thank you! Your registration and SMS notification preferences for Amestx Voice have been recorded.
+            </div>
+        </form>
+
+        <div class="footer">
+            <p>&copy; 2026 <strong>USA Amtech Inc.</strong> (DBA: <strong>Amestx</strong> / <strong>Amestx Voice</strong>). All rights reserved.</p>
+            <p>
+                6700 Woodlands Pkwy, The Woodlands, TX 77382 &bull;
+                Support: <a href="tel:13466880017">(346) 688-0017</a> &bull;
+                Email: <a href="mailto:info@amestx.com">info@amestx.com</a>
+            </p>
+            <p>
+                <a href="https://amestx.com/voice.html">Amestx Voice</a> &bull;
+                <a href="https://amestx.com/privacy.html">Privacy Policy</a> &bull;
+                <a href="https://amestx.com/terms.html">Terms of Service</a>
+            </p>
+        </div>
+    </main>
+</body>
+</html>
