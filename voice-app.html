@@ -2655,6 +2655,53 @@
             } catch(e) {}
         }
 
+        let outboundRingbackInterval = null;
+        let outboundRingbackAudio = null;
+        let outboundRingbackTimeout = null;
+
+        function startOutboundRingback() {
+            stopOutboundRingback();
+            if (!keypadTonesEnabled) return;
+            try {
+                setPlaybackAudioSession();
+                if (!outboundRingbackAudio) {
+                    const uri = buildToneWavDataUri([440, 480], 1.8, 0.28);
+                    outboundRingbackAudio = new Audio(uri);
+                    outboundRingbackAudio.preload = 'auto';
+                }
+                const playBurst = () => {
+                    try {
+                        if (outboundRingbackAudio) {
+                            outboundRingbackAudio.currentTime = 0;
+                            const p = outboundRingbackAudio.play();
+                            if (p && typeof p.catch === 'function') p.catch(() => {});
+                        }
+                    } catch (e) {}
+                };
+                playBurst();
+                outboundRingbackInterval = setInterval(playBurst, 5500);
+                // Safety auto-stop after 35s
+                outboundRingbackTimeout = setTimeout(stopOutboundRingback, 35000);
+            } catch (e) {}
+        }
+
+        function stopOutboundRingback() {
+            if (outboundRingbackInterval) {
+                clearInterval(outboundRingbackInterval);
+                outboundRingbackInterval = null;
+            }
+            if (outboundRingbackTimeout) {
+                clearTimeout(outboundRingbackTimeout);
+                outboundRingbackTimeout = null;
+            }
+            if (outboundRingbackAudio) {
+                try {
+                    outboundRingbackAudio.pause();
+                    outboundRingbackAudio.currentTime = 0;
+                } catch (e) {}
+            }
+        }
+
         async function makeCallFromKeypad() {
             const inp = document.getElementById('keypadNumberInput');
             const activeLine = getActiveCallerId();
@@ -2707,13 +2754,24 @@
                 }
             }
             if (myCell) {
+                // Guard against dialing your own Forwarding Cell on both legs!
+                if (normalizeUsTenDigits(myCell) && normalizeUsTenDigits(myCell) === normalizeUsTenDigits(dialableNumber)) {
+                    showNotification(`⚠️ ${formatDialDisplay(myCell)} is set as YOUR Forwarding Cell. Set YOUR own phone in the Forward tab first!`);
+                    if (currentCallLogId) {
+                        updateRecentCallEntry(currentCallLogId, { status: 'canceled' });
+                        currentCallLogId = null;
+                    }
+                    return;
+                }
+
                 const { accountId, plan } = getCurrentAccountMeta();
                 startActiveCallScreen(rawNum);
+                startOutboundRingback();
                 const statusTxt = document.getElementById('activeCallStatusText');
                 if (statusTxt) {
                     statusTxt.textContent = liveTranslatorEnabled
-                        ? `🌐 Starting Gemini Live Translator (${activeLine.friendly} → ${formatPhoneNumber(rawNum)})...`
-                        : `📞 Starting Direct Real Voice (${activeLine.friendly} → ${formatPhoneNumber(rawNum)})...`;
+                        ? `🌐 Ringing your cell ${formatDialDisplay(myCell)} → ${formatDialDisplay(rawNum)}...`
+                        : `📞 Direct Voice: Ringing ${formatDialDisplay(myCell)} → ${formatDialDisplay(rawNum)}...`;
                 }
                 try {
                     const res = await fetch('https://amestx-translator-869440210153.us-central1.run.app/api/voice/call/start', {
@@ -2731,6 +2789,7 @@
                     });
                     const data = await res.json();
                     if (!data.success) {
+                        stopOutboundRingback();
                         showNotification(`⚠️ ${data.error || 'Call could not be started.'}`);
                         if (data.quota_exceeded) {
                             alert("⚠️ Your AI translation minutes are used up.\n\nSwitch the toggle to 'Direct Real Voice' for same-language calls, or upgrade / top up (+200 mins for $20)!");
@@ -2739,28 +2798,42 @@
                         refreshAiMinuteUsage();
                         return;
                     }
-                    if (statusTxt) statusTxt.textContent = data.message || `Ringing your cell ${formatDialDisplay(myCell)} & ${formatDialDisplay(rawNum)}...`;
+                    if (statusTxt) statusTxt.textContent = `Ringing your cell ${formatDialDisplay(myCell)} & ${formatDialDisplay(rawNum)}...`;
                     showNotification(liveTranslatorEnabled ? `🌐 Answer your cell (${formatDialDisplay(myCell)}) — Live EN ↔ ES Translator active!` : `📞 Answer your cell (${formatDialDisplay(myCell)}) — Direct Voice connecting!`);
                     if (data.bridge_id) {
                         currentBridgeId = data.bridge_id;
                         if (activeBridgePollInterval) clearInterval(activeBridgePollInterval);
+                        let bridgeTimerStarted = false;
                         activeBridgePollInterval = setInterval(async () => {
                             try {
                                 const sr = await fetch(`https://amestx-translator-869440210153.us-central1.run.app/api/voice/bridge/${currentBridgeId}/status`);
                                 const st = await sr.json();
+                                if (st.leg_a_connected) {
+                                    // Stop browser ringback once caller answers their phone (phone earpiece takes over with live bridge ringback/audio)
+                                    stopOutboundRingback();
+                                }
                                 if (st.active && st.leg_a_connected && st.leg_b_connected) {
+                                    if (!bridgeTimerStarted) {
+                                        bridgeTimerStarted = true;
+                                        beginCallTimer();
+                                    }
                                     const sEl = document.getElementById('activeCallStatusText');
                                     if (sEl) sEl.textContent = `🌐 LIVE TRANSLATING (${Math.floor(st.elapsed_seconds)}s)`;
+                                } else if (st.active && st.leg_a_connected && !st.leg_b_connected) {
+                                    const sEl = document.getElementById('activeCallStatusText');
+                                    if (sEl) sEl.textContent = `🔔 Ringing ${formatDialDisplay(rawNum)}...`;
                                 } else if (!st.active) {
+                                    stopOutboundRingback();
                                     clearInterval(activeBridgePollInterval);
                                     refreshAiMinuteUsage();
                                 }
                             } catch(e) {}
-                        }, 2500);
+                        }, 2000);
                     }
                     refreshAiMinuteUsage();
                     return;
                 } catch (err) {
+                    stopOutboundRingback();
                     console.warn("Telnyx bridge call failed:", err);
                     showNotification("⚠️ Carrier bridge unreachable — check internet or Forwarding number.");
                     endActiveCall(true);
@@ -2806,6 +2879,7 @@
                 activeTwilioCall = call;
 
                 call.on('ringing', () => {
+                    startOutboundRingback();
                     const st = document.getElementById('activeCallStatusText');
                     if (st) st.textContent = `Ringing ${formatDialDisplay(rawNum)}...`;
                     showNotification(`🔔 Ringing ${formatDialDisplay(rawNum)}...`);
@@ -2813,6 +2887,7 @@
 
                 // ONLY start timer when recipient actually answers the phone!
                 call.on('accept', () => {
+                    stopOutboundRingback();
                     const st = document.getElementById('activeCallStatusText');
                     if (st) st.textContent = "Connected • HD Voice In Call";
                     showNotification(`✓ Call connected with ${formatDialDisplay(rawNum)}`);
@@ -2898,6 +2973,7 @@
 
         function endActiveCall(silentToast = false) {
             stopIncomingRingtone();
+            stopOutboundRingback();
             // floating banner removed from header
             if (activeTwilioCall) {
                 try { activeTwilioCall.disconnect(); } catch (e) {}

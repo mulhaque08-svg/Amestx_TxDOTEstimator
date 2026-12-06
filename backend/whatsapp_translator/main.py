@@ -690,6 +690,12 @@ async def api_start_telnyx_call(request: Request):
             "error": "Both your mobile phone (Forwarding Cell) and the destination number are required.",
         }
 
+    if my_phone == target_phone:
+        return {
+            "success": False,
+            "error": f"Destination {target_phone} matches your Forwarding Cell ({my_phone}). Set YOUR phone in the Forward tab or dial a different number.",
+        }
+
     # Block emergency dialing
     if re.sub(r"[^0-9]", "", target_phone)[-3:] in ("911", "933"):
         return {"success": False, "error": "Emergency 911 calls are not supported."}
@@ -772,10 +778,16 @@ async def voice_direct_texml(to: str = "", from_line: str = ""):
 @app.api_route("/voice/bridge-texml/{bridge_id}/{leg}", methods=["GET", "POST"])
 async def voice_bridge_texml(bridge_id: str, leg: str):
     ws_base = PUBLIC_BASE_URL.replace("https://", "wss://").replace("http://", "ws://")
-    ws_url = f"{ws_base}/ws/translate/{bridge_id}/{leg.lower()}"
+    leg_lower = leg.lower()
+    ws_url = f"{ws_base}/ws/translate/{bridge_id}/{leg_lower}"
+    prompt_text = (
+        "Connecting your Amestx translated call."
+        if leg_lower == "a"
+        else "Amestx live translator connected."
+    )
     twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <Response>
-    <Say voice="Polly.Joanna">Amestx live translator connected.</Say>
+    <Say voice="Polly.Joanna">{prompt_text}</Say>
     <Connect>
         <Stream url="{ws_url}" track="inbound_track" bidirectionalMode="rtp" bidirectionalCodec="PCMU" bidirectionalSamplingRate="8000" />
     </Connect>

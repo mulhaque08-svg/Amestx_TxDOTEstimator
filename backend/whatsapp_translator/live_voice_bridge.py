@@ -2,6 +2,7 @@ import asyncio
 import base64
 import json
 import logging
+import math
 import os
 import struct
 import time
@@ -141,6 +142,47 @@ def pcm16_24k_to_pcmu_8k(pcm24_bytes: bytes, state=None) -> Tuple[bytes, object]
         avg = (samples[i] + samples[i + 1] + samples[i + 2]) // 3
         out.append(_linear_to_ulaw_sample(avg))
     return bytes(out), state
+
+
+# ============================================================
+# 1.5 STANDARD US TELEPHONE RINGBACK TONE (440 Hz + 480 Hz)
+#     2.0s ON / 4.0s OFF in 8kHz G.711 u-law, 100ms (800-byte) chunks
+# ============================================================
+def _build_us_ringback_frames() -> List[str]:
+    """Pre-computes a 6.0s North American ringback cycle as 60 base64 100ms PCMU frames."""
+    sample_rate = 8000
+    chunk_samples = 800  # 100ms per frame
+    on_samples = int(sample_rate * 2.0)  # 2.0s ringing tone
+    off_samples = int(sample_rate * 4.0)  # 4.0s silence
+    fade_samples = int(sample_rate * 0.015)  # 15ms click-free fade
+    amp = 0.18 * 32767.0  # Comfortable telephony ringback level (~ -19 dBm0)
+
+    ulaw_on = bytearray(on_samples)
+    for i in range(on_samples):
+        t = i / sample_rate
+        env = 1.0
+        if i < fade_samples:
+            env = i / fade_samples
+        elif i > on_samples - fade_samples:
+            env = max(0.0, (on_samples - i) / fade_samples)
+        val = int(
+            (math.sin(2.0 * math.pi * 440.0 * t) + math.sin(2.0 * math.pi * 480.0 * t))
+            * 0.5
+            * amp
+            * env
+        )
+        ulaw_on[i] = _linear_to_ulaw_sample(val)
+
+    # 0xFF is digital silence in G.711 u-law
+    ulaw_cycle = bytes(ulaw_on) + (b"\xff" * off_samples)
+    frames: List[str] = []
+    for off in range(0, len(ulaw_cycle), chunk_samples):
+        chunk = ulaw_cycle[off : off + chunk_samples]
+        frames.append(base64.b64encode(chunk).decode("ascii"))
+    return frames
+
+
+_US_RINGBACK_FRAMES_B64 = _build_us_ringback_frames()
 
 
 # ============================================================
@@ -477,8 +519,42 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
 
     audio_in_queue: asyncio.Queue = asyncio.Queue(maxsize=250)
     stop_event = asyncio.Event()
+    stream_started_event = asyncio.Event()
     in_ratecv_state = None
     out_ratecv_state = None
+
+    async def ringback_worker():
+        """Plays standard US telephone ringback (440+480Hz, 2s ON / 4s OFF) to Leg A while Leg B is still ringing."""
+        if leg != "a":
+            return
+        try:
+            await asyncio.wait_for(stream_started_event.wait(), timeout=10.0)
+        except asyncio.TimeoutError:
+            return
+        if bridge.leg_b_ws is not None or stop_event.is_set() or bridge.closed:
+            return
+
+        logger.info(f"[BRIDGE {bridge_id}] Streaming US ringback tone to Leg A while waiting for Leg B...")
+        frame_idx = 0
+        sent_any = False
+        try:
+            while bridge.leg_b_ws is None and not stop_event.is_set() and not bridge.closed:
+                payload_b64 = _US_RINGBACK_FRAMES_B64[frame_idx]
+                frame_idx = (frame_idx + 1) % len(_US_RINGBACK_FRAMES_B64)
+                await websocket.send_text(
+                    json.dumps({"event": "media", "media": {"payload": payload_b64}})
+                )
+                sent_any = True
+                await asyncio.sleep(0.1)
+        except Exception as rb_err:
+            logger.debug(f"[BRIDGE {bridge_id}] Ringback stopped: {rb_err}")
+        finally:
+            if sent_any and not stop_event.is_set() and not bridge.closed:
+                try:
+                    await websocket.send_text(json.dumps({"event": "clear"}))
+                except Exception:
+                    pass
+                logger.info(f"[BRIDGE {bridge_id}] Leg B answered — cleared Leg A ringback tone.")
 
     async def send_pcmu_to_peer(pcmu_bytes: bytes):
         """Sends PCMU 8kHz audio cleanly in 800-byte (100ms) RTP frames to the peer leg, or buffers if peer is still answering."""
@@ -527,6 +603,7 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                         bridge.leg_a_stream_id = sid
                     else:
                         bridge.leg_b_stream_id = sid
+                    stream_started_event.set()
                     logger.info(f"[BRIDGE {bridge_id}] Leg {leg.upper()} stream started (stream_id={sid})")
                     # Flush any audio already waiting for this leg!
                     my_buf = bridge.pending_for_a if leg == "a" else bridge.pending_for_b
@@ -618,6 +695,9 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
                                 chunk = await asyncio.wait_for(audio_in_queue.get(), timeout=0.5)
                             except asyncio.TimeoutError:
                                 continue
+                            # Wait until both legs are connected before translating Leg A speech (prevents translating while Leg B is still ringing)
+                            if leg == "a" and bridge.leg_b_ws is None:
+                                continue
                             b64_pcm = base64.b64encode(chunk).decode("ascii")
                             await gws.send_json(
                                 {
@@ -673,13 +753,14 @@ async def handle_telnyx_translate_ws(websocket: WebSocket, bridge_id: str, leg: 
 
     t_telnyx = asyncio.create_task(telnyx_reader())
     t_gemini = asyncio.create_task(gemini_session_worker())
+    t_ringback = asyncio.create_task(ringback_worker()) if leg == "a" else None
 
     try:
         await asyncio.wait([t_telnyx, t_gemini], return_when=asyncio.FIRST_COMPLETED)
     finally:
         stop_event.set()
-        for t in (t_telnyx, t_gemini):
-            if not t.done():
+        for t in (t_telnyx, t_gemini, t_ringback):
+            if t is not None and not t.done():
                 t.cancel()
 
         # Record exact AI translated call minutes & save diagnostic summary once per bridge
