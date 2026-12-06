@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Amestx Voice — Web Phone & Call Forwarding App</title>
 
     <!-- Progressive Web App (PWA) & Apple iOS Home Screen Support -->
@@ -39,17 +39,48 @@
         }
     </script>
     <style>
-        body {
+        html, body {
             font-family: 'DM Sans', sans-serif;
             background-color: #ffffff;
             color: #1e293b;
+            height: 100vh;
+            height: 100dvh;
+            overscroll-behavior: none;
+            -webkit-text-size-adjust: 100%;
+            touch-action: manipulation;
+        }
+        button, a, input, select, textarea, [role="tab"] {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .safe-top {
+            padding-top: env(safe-area-inset-top, 0px);
+        }
+        .safe-bottom {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
         }
         .dial-key {
-            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.08s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.08s ease;
+            touch-action: manipulation;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
         }
-        .dial-key:active {
+        .dial-key:active, .dial-key.key-pressed {
             transform: scale(0.92);
-            background-color: #f1f5f9;
+            background-color: #dbeafe;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media (max-width: 767px) {
+            input:not(#keypadNumberInput), textarea {
+                font-size: 16px !important;
+            }
         }
         .custom-scrollbar::-webkit-scrollbar {
             width: 6px;
@@ -64,70 +95,63 @@
         }
     </style>
 </head>
-<body class="h-screen w-screen overflow-hidden flex flex-col bg-white antialiased select-none">
+<body class="w-screen overflow-hidden flex flex-col bg-white antialiased select-none">
 
-    <!-- Top Utility Bar: Midnight Navy Gradient with Fluorescent Blue Accents -->
-    <div class="h-11 bg-gradient-to-r from-[#0d163a] via-[#162854] to-[#0f1d47] border-b border-[#213a74]/70 text-white px-3 sm:px-5 flex items-center justify-between text-xs z-30 flex-shrink-0 whitespace-nowrap shadow-sm">
-        <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
-            <span class="font-extrabold tracking-tight text-white flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#00e5ff] shadow-[0_0_10px_#00e5ff] animate-pulse"></span>
-                <span class="text-white font-black tracking-tight text-sm">Amestx <span class="text-[#38bdf8]">Voice</span></span>
-                <span class="text-[10px] uppercase font-bold tracking-wider bg-white/10 text-cyan-200 border border-cyan-400/30 px-1.5 py-0.5 rounded">App</span>
-            </span>
-            <span class="text-slate-500 hidden sm:inline">|</span>
-            <span class="text-slate-300 hidden sm:inline text-xs">Dedicated Line: <strong class="text-white font-bold" id="topDedicatedLineNumber">(844) 826-3789</strong></span>
-        </div>
-
-        <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
-                        <!-- Purchase / Add Line Button -->
-            <button onclick="openPurchaseNumberModal()" class="flex items-center gap-1.5 text-xs bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 px-2.5 py-1 rounded-lg font-bold transition flex-shrink-0" title="Purchase or Add Dedicated Business Phone Line">
-                <span>➕</span>
-                <span class="hidden sm:inline">Add Line</span>
-            </button>
-
-            <!-- Call Forwarding Status Pill (Hidden on mobile screens to keep bar clean) -->
-            <div id="topForwardingPill" class="hidden sm:flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-bold cursor-pointer hover:bg-emerald-500/30 transition shadow-sm flex-shrink-0" onclick="switchRightTab('forwarding')" title="Click to configure Call Forwarding">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"></span>
-                <span class="text-slate-300 font-medium">Forwarding:</span>
-                <strong id="topForwardingNumberDisplay" class="text-emerald-200 font-mono text-[11px]">Not Configured</strong>
+    <!-- Top Utility Bar: Clean Mobile-First Header (Zero Overflow) -->
+    <header class="bg-gradient-to-r from-[#0b1332] via-[#13224a] to-[#0d193d] border-b border-white/10 text-white z-30 flex-shrink-0 shadow-sm safe-top">
+        <div class="h-12 md:h-11 px-3 sm:px-5 flex items-center justify-between gap-2 min-w-0">
+            <!-- Left: Brand & Active Line -->
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#00e5ff] shadow-[0_0_8px_#00e5ff] animate-pulse flex-shrink-0"></span>
+                    <span class="text-white font-black tracking-tight text-sm sm:text-base truncate">Amestx <span class="text-[#38bdf8]">Voice</span></span>
+                    <span class="hidden sm:inline-block text-[10px] uppercase font-bold tracking-wider bg-white/10 text-cyan-200 border border-cyan-400/30 px-1.5 py-0.5 rounded flex-shrink-0">App</span>
+                </div>
+                <span class="text-slate-500 hidden md:inline">|</span>
+                <span class="text-slate-300 hidden md:inline text-xs truncate">Dedicated Line: <strong class="text-white font-bold" id="topDedicatedLineNumber">(844) 826-3789</strong></span>
             </div>
 
-            <!-- Customer User Pill -->
-            <div class="hidden md:flex items-center space-x-1.5 text-slate-300 text-xs flex-shrink-0">
-                <span id="topUserDisplay" class="font-bold text-white">My Account</span>
-                <span id="topPlanBadge" class="text-[9px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.2 rounded font-black uppercase">3d Trial</span>
-            </div>
+            <!-- Right: Clean Compact Actions (Fits 360px+ with Zero Clipping) -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <!-- Purchase / Add Line Button -->
+                <button type="button" onclick="openPurchaseNumberModal()" class="flex items-center gap-1 text-[11px] sm:text-xs bg-indigo-500/25 hover:bg-indigo-500/35 active:scale-95 text-indigo-100 border border-indigo-400/35 px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg font-bold transition flex-shrink-0" title="Purchase or Add Dedicated Business Phone Line">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    <span>Line</span>
+                </button>
 
-            <!-- Install on Phone Button (Visible on both Mobile & Desktop) -->
-            <button onclick="openIosInstallModal()" class="flex items-center gap-1.5 text-xs bg-cyan-500/25 hover:bg-cyan-500/35 text-cyan-200 border border-cyan-400/40 px-2.5 py-1 rounded-lg font-bold transition flex-shrink-0 shadow-sm" title="Install on iPhone / Android Home Screen">
-                <span>📲</span>
-                <span>Install App</span>
-            </button>
+                <!-- Call Forwarding Status Pill (Desktop) -->
+                <div id="topForwardingPill" class="hidden lg:flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer hover:bg-emerald-500/30 transition shadow-sm flex-shrink-0" onclick="switchRightTab('forwarding')" title="Click to configure Call Forwarding">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"></span>
+                    <span class="text-slate-300 font-medium">Forwarding:</span>
+                    <strong id="topForwardingNumberDisplay" class="text-emerald-200 font-mono text-[11px]">Not Configured</strong>
+                </div>
 
-            <a href="voice.html" class="text-xs text-slate-300 hover:text-white flex items-center gap-1 font-semibold transition flex-shrink-0 px-1" title="Return to website">
-                <span>Web &rarr;</span>
-            </a>
-            <button onclick="handleLogout()" class="text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-500/30 px-2.5 py-1 rounded-lg font-bold transition flex-shrink-0" title="Sign Out">
-                Sign Out
-            </button>
-        </div>
-    </div>
+                <!-- Customer User Pill (Desktop) -->
+                <div class="hidden md:flex items-center space-x-1.5 text-slate-300 text-xs flex-shrink-0">
+                    <span id="topUserDisplay" class="font-bold text-white">My Account</span>
+                    <span id="topPlanBadge" class="text-[9px] bg-amber-400/20 text-amber-300 border border-amber-400/30 px-1.5 py-0.5 rounded font-black uppercase">3d Trial</span>
+                </div>
 
-    <!-- Mobile Screen Quick Install Banner (Prominent on iPhone & Android) -->
-    <div id="mobileInstallBanner" class="md:hidden bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white px-3.5 py-2 flex items-center justify-between border-b border-blue-500/40 shadow-sm">
-        <div class="flex items-center gap-2">
-            <div class="w-7 h-7 rounded-lg bg-white/10 p-0.5 flex items-center justify-center flex-shrink-0">
-                <img src="apple-touch-icon.png" alt="Icon" class="w-6 h-6 rounded-md object-cover">
-            </div>
-            <div class="leading-tight">
-                <span class="text-xs font-black text-white block">Add Dialer to Phone Screen</span>
-                <span class="text-[10px] text-blue-200">Tap for instant 1-tap mobile app icon</span>
+                <!-- Install App Button (Auto-hidden when running as installed Home Screen PWA) -->
+                <button id="topInstallAppBtn" type="button" onclick="openIosInstallModal()" class="flex items-center gap-1 text-[11px] sm:text-xs bg-cyan-500/20 hover:bg-cyan-500/30 active:scale-95 text-cyan-100 border border-cyan-400/40 px-2.5 py-1.5 sm:py-1 rounded-xl sm:rounded-lg font-bold transition flex-shrink-0 shadow-sm" title="Install on iPhone / Android Home Screen">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"></path></svg>
+                    <span>Install</span>
+                </button>
+
+                <!-- Web Link -->
+                <a href="voice.html" class="w-8 h-8 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-xl sm:rounded-lg bg-white/10 hover:bg-white/20 sm:bg-transparent text-slate-200 hover:text-white flex items-center justify-center gap-1 text-xs font-semibold transition flex-shrink-0" title="Return to website" aria-label="Return to website">
+                    <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"></path></svg>
+                    <span class="hidden sm:inline">Web &rarr;</span>
+                </a>
+
+                <!-- Sign Out -->
+                <button type="button" onclick="handleLogout()" class="w-8 h-8 sm:w-auto sm:h-auto sm:px-2.5 sm:py-1 rounded-xl sm:rounded-lg bg-rose-500/20 hover:bg-rose-500/30 active:scale-95 text-rose-200 border border-rose-400/35 flex items-center justify-center gap-1 text-xs font-bold transition flex-shrink-0" title="Sign Out" aria-label="Sign Out">
+                    <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    <span class="hidden sm:inline">Sign Out</span>
+                </button>
             </div>
         </div>
-        <button type="button" onclick="openIosInstallModal()" class="px-3 py-1 bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-950 font-black text-xs rounded-xl shadow-md transition flex items-center gap-1">
-            <span>Install 📲</span>
-        </button>
-    </div>
+    </header>
 
     <!-- Main 3-Column Interface (Exact RingCentral Layout) -->
     <div class="flex-1 flex overflow-hidden">
@@ -204,272 +228,367 @@
             </div>
         </aside>
 
-        <!-- Column 2: Phone Dialpad Panel (Exact RingCentral Middle Column) -->
-        <section id="columnPhone" class="w-full md:w-80 bg-white border-r border-slate-200 flex flex-col flex-shrink-0 z-10">
-            <!-- Mobile Quick Switcher Bar (Only visible on mobile) -->
-            <div class="md:hidden px-4 py-2 bg-blue-50/90 border-b border-blue-100 flex items-center justify-between text-xs font-bold text-blue-900 flex-shrink-0">
-                <span class="flex items-center gap-1.5 text-blue-800">
-                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
-                    <span>Dialer &amp; Calls</span>
-                </span>
-                <button type="button" onclick="showMobilePane('text')" class="px-3 py-1 bg-white hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-extrabold flex items-center gap-1 shadow-xs transition">
-                    <span>💬</span>
-                    <span>Messages &rarr;</span>
-                </button>
-            </div>
-
-            <!-- Header: Phone + Icons -->
-            <div class="px-5 pt-4 pb-2 flex items-center justify-between">
+        <!-- Column 2: Phone Dialpad Panel -->
+        <section id="columnPhone" class="w-full md:w-80 bg-white border-r border-slate-200 flex flex-col flex-shrink-0 z-10 min-h-0">
+            <!-- Header: Phone + Icons (Desktop Only — Mobile goes straight to Tabs for max keypad height) -->
+            <div class="hidden md:flex px-5 pt-4 pb-2 items-center justify-between flex-shrink-0">
                 <h1 class="text-xl font-bold text-slate-900 tracking-tight">Phone</h1>
                 <div class="flex items-center space-x-2 text-slate-500">
-                    <button class="hover:text-blue-600 transition" title="Pop out dialer">
+                    <button type="button" onclick="switchRightTab('hud')" class="hover:text-blue-600 transition" title="Dashboard / HUD">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
                     </button>
-                    <button onclick="switchRightTab('forwarding')" class="hover:text-blue-600 transition" title="Phone Settings">
+                    <button type="button" onclick="switchRightTab('forwarding')" class="hover:text-blue-600 transition" title="Phone Settings">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     </button>
                 </div>
             </div>
 
             <!-- Sub Tabs: Keypad | Calls | Voicemail | Recordings -->
-            <div class="flex border-b border-slate-200 px-5 text-xs font-semibold text-slate-500">
-                <button onclick="switchPhoneTab('keypad')" id="tabPhoneKeypad" class="py-2.5 px-2 text-blue-600 border-b-2 border-blue-600 font-bold transition">Keypad</button>
-                <button onclick="switchPhoneTab('calls')" id="tabPhoneCalls" class="py-2.5 px-2 hover:text-slate-900 transition">Calls</button>
-                <button onclick="switchPhoneTab('voicemail')" id="tabPhoneVoicemail" class="py-2.5 px-2 hover:text-slate-900 transition">Voicemail</button>
-                <button onclick="switchPhoneTab('recordings')" id="tabPhoneRecordings" class="py-2.5 px-2 hover:text-slate-900 transition">Recordings</button>
+            <div role="tablist" aria-label="Phone views" class="grid grid-cols-4 md:flex border-b border-slate-200 px-1 md:px-4 text-xs font-semibold text-slate-500 bg-white flex-shrink-0">
+                <button type="button" role="tab" aria-selected="true" aria-controls="phonePanelKeypad" onclick="switchPhoneTab('keypad')" id="tabPhoneKeypad" class="py-2.5 px-1 md:px-2.5 text-blue-600 border-b-2 border-blue-600 font-bold transition flex items-center justify-center gap-1 min-h-[42px]">
+                    <span>Keypad</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="phonePanelCalls" onclick="switchPhoneTab('calls')" id="tabPhoneCalls" class="py-2.5 px-1 md:px-2.5 text-slate-500 hover:text-slate-900 border-b-2 border-transparent font-semibold transition flex items-center justify-center gap-1 min-h-[42px]">
+                    <span>Calls</span>
+                    <span id="callsTabCountBadge" class="hidden text-[10px] font-black bg-blue-100 text-blue-700 px-1.5 py-0.2 rounded-full leading-tight">0</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="phonePanelVoicemail" onclick="switchPhoneTab('voicemail')" id="tabPhoneVoicemail" class="py-2.5 px-1 md:px-2.5 text-slate-500 hover:text-slate-900 border-b-2 border-transparent font-semibold transition flex items-center justify-center gap-1 min-h-[42px]">
+                    <span>Voicemail</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" aria-controls="phonePanelRecordings" onclick="switchPhoneTab('recordings')" id="tabPhoneRecordings" class="py-2.5 px-1 md:px-2.5 text-slate-500 hover:text-slate-900 border-b-2 border-transparent font-semibold transition flex items-center justify-center gap-1 min-h-[42px]">
+                    <span>Recordings</span>
+                </button>
             </div>
 
-            <!-- Caller ID Selection Dropdown -->
-            <div class="px-5 pt-3 pb-1">
-                <div class="flex items-center justify-between mb-1">
-                    <span class="text-[11px] text-slate-500 font-medium">My caller ID:</span>
-                    <button id="getNewLineBtn" onclick="openPurchaseNumberModal()" class="text-[11px] font-bold text-blue-600 hover:text-blue-700 hover:underline flex items-center gap-1" title="Get a dedicated toll-free or local Texas line">
-                        <span>+ Get New Line</span>
-                    </button>
-                </div>
-                <div class="relative">
-                    <select id="callerIdSelect" onchange="handleCallerIdChange(this.value)" class="w-full bg-transparent hover:bg-slate-50 text-xs font-bold text-slate-800 outline-none cursor-pointer pr-2 py-1 border-b border-transparent hover:border-slate-300 transition">
-                        <option value="13466880017">★ (346) 688-0017 (Amestx Master Line • Telnyx Houston)</option>
-                        <option value="18445438844">🔒 (844) 543-8844 (Amestx Toll-Free • In Verification)</option>
-                        <option value="__ADD_NEW__" class="text-blue-600 font-bold">+ Purchase &amp; Add New Line ($29/mo)...</option>
-                    </select>
-                    
-                </div>
-            </div>
-
-            <!-- LIVE AI VOICE TRANSLATOR TOGGLE & MINUTE METER -->
-            <div class="mx-4 mt-2 p-2.5 rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 text-white border border-blue-500/30 shadow-sm">
-                <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                        <span id="voiceModeDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        <span id="voiceModeLabel" class="text-[11px] font-black tracking-tight text-white">AI Translator: ON</span>
-                    </div>
-                    <label class="relative inline-flex items-center cursor-pointer" title="Toggle between Live AI Translator (EN <-> ES) and Direct Real Voice (Same Language)">
-                        <input id="aiVoiceToggleSwitch" type="checkbox" checked onchange="toggleLiveVoiceTranslator(this.checked)" class="sr-only peer">
-                        <div class="w-9 h-5 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
-                    </label>
-                </div>
-                <div id="voiceModeSubtext" class="text-[10px] text-cyan-200 mt-0.5 leading-snug">
-                    Gemini Live (~1s): Auto EN ↔ ES voice translation
-                </div>
-                <div class="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-white/10">
-                    <select id="myVoiceLanguageSelect" onchange="handleMyLanguageChange(this.value)" class="bg-white/10 text-[10px] font-bold text-white rounded-lg px-2 py-1 border border-white/20 outline-none cursor-pointer">
-                        <option value="auto" class="text-slate-900">🌐 Auto (EN ↔ ES)</option>
-                        <option value="en" class="text-slate-900">🇺🇸 My Lang: English</option>
-                        <option value="es" class="text-slate-900">🇲🇽 Mi Idioma: Español</option>
-                    </select>
-                    <span id="aiMinutesBadge" class="text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full whitespace-nowrap">
-                        ⚡ 20.0 AI mins left
-                    </span>
-                </div>
-            </div>
-
-            <!-- VIEW A: Keypad Dial View -->
-            <div id="keypadDialView" class="flex-1 flex flex-col">
-                <!-- Enter a name or number Input -->
-                <div class="px-5 pt-2 pb-1">
-                    <div class="relative flex items-center">
-                        <input id="keypadNumberInput" type="tel" placeholder="Enter a name or number" class="w-full bg-transparent border-b border-slate-200 focus:border-blue-600 py-2 pr-8 text-sm font-semibold text-slate-800 placeholder-slate-400 outline-none transition font-sans">
-                        <button onclick="clearKeypadDigit()" class="absolute right-0 text-slate-400 hover:text-slate-700 p-1 text-sm transition" title="Clear">
-                            ⌫
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Numeric Keypad (RingCentral Minimalist Style) -->
-                <div class="px-6 py-2 flex-1 flex flex-col justify-center">
-                    <div class="grid grid-cols-3 gap-y-3 gap-x-4 max-w-[220px] mx-auto w-full text-center">
-                        <button onclick="pressDigit('1')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">1</span>
-                            <span class="text-[8px] text-slate-400 font-normal leading-none mt-0.5">&bull;&bull;&bull;</span>
-                        </button>
-                        <button onclick="pressDigit('2')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">2</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">ABC</span>
-                        </button>
-                        <button onclick="pressDigit('3')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">3</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">DEF</span>
-                        </button>
-
-                        <button onclick="pressDigit('4')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">4</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">GHI</span>
-                        </button>
-                        <button onclick="pressDigit('5')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">5</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">JKL</span>
-                        </button>
-                        <button onclick="pressDigit('6')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">6</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">MNO</span>
-                        </button>
-
-                        <button onclick="pressDigit('7')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">7</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">PQRS</span>
-                        </button>
-                        <button onclick="pressDigit('8')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">8</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">TUV</span>
-                        </button>
-                        <button onclick="pressDigit('9')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">9</span>
-                            <span class="text-[8px] text-slate-400 font-bold leading-none mt-0.5">WXYZ</span>
-                        </button>
-
-                        <button onclick="pressDigit('*')" class="dial-key h-12 flex items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-xl font-bold text-slate-800">*</span>
-                        </button>
-                        <button onclick="pressDigit('0')" class="dial-key h-12 flex flex-col items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800 leading-none">0</span>
-                            <span class="text-[9px] text-slate-400 font-normal leading-none mt-0.5">+</span>
-                        </button>
-                        <button onclick="pressDigit('#')" class="dial-key h-12 flex items-center justify-center rounded-2xl hover:bg-slate-100/80 cursor-pointer">
-                            <span class="text-lg font-bold text-slate-800">#</span>
-                        </button>
-                    </div>
-
-                    <!-- Bottom Actions: Transcribe & Green Call Button (Exact RingCentral) -->
-                    <div class="flex items-center justify-center gap-8 mt-5">
-                        <!-- Transcribe / AI Button -->
-                        <button onclick="toggleTranscribeMode()" id="transcribeBtn" class="flex flex-col items-center text-slate-500 hover:text-blue-600 transition" title="Bilingual Real-Time AI Transcription">
-                            <div class="w-10 h-10 rounded-full border border-slate-300 flex items-center justify-center text-slate-600 bg-white hover:bg-slate-50 shadow-xs">
-                                <span class="text-base font-black">≡</span>
-                            </div>
-                            <span class="text-[10px] font-medium text-slate-500 mt-1">Transcribe</span>
-                        </button>
-
-                        <!-- Green Circular Call Button (Direct Calling - ZERO Popups!) -->
-                        <button onclick="makeCallFromKeypad()" class="w-14 h-14 rounded-full bg-[#22c55e] hover:bg-[#16a34a] text-white flex items-center justify-center shadow-lg shadow-emerald-500/25 transition transform active:scale-95 cursor-pointer" title="Direct 1-Click Call">
-                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- VIEW B: Active Live In-Call Screen (ZERO Popups - Direct Phone Experience) -->
-            <div id="keypadActiveCallView" class="hidden flex-1 flex flex-col justify-between py-6 px-5 text-center bg-gradient-to-b from-slate-50 to-white">
-                <div>
-                    <div class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Connected Line</div>
-                    <div id="activeCallConnectedLineName" class="text-xs font-bold text-slate-700 mt-0.5">Amestx (844) 826-3789</div>
-
-                    <!-- Callee Number -->
-                    <div id="activeCallNumberDisplay" class="text-2xl font-black text-slate-900 mt-6 tracking-tight font-mono">
-                        (832) 390-8863
-                    </div>
-
-                    <!-- Active Pulsing Call Badge -->
-                    <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                        <span id="activeCallStatusText">HD Voice Active</span>
-                    </div>
-
-                    <!-- Live Duration Timer -->
-                    <div id="activeCallTimer" class="mt-3 text-sm font-mono font-bold text-slate-600">
-                        00:00
-                    </div>
-
-                    <!-- AI Translation Live Indicator -->
-                    <div class="mt-4 p-3 rounded-2xl bg-indigo-50 border border-indigo-100 text-left">
-                        <div class="flex items-center justify-between text-xs font-bold text-indigo-900 mb-1">
-                            <span>✨ Bilingual AI Bridge</span>
-                            <span class="text-[10px] bg-indigo-600 text-white px-2 py-0.2 rounded-full font-black">LIVE</span>
+            <!-- TAB PANEL 1: KEYPAD (Caller ID + Compact AI Translator + Enlarged 60%+ Mobile Keypad) -->
+            <div id="phonePanelKeypad" role="tabpanel" aria-labelledby="tabPhoneKeypad" class="flex-1 min-h-0 flex flex-col">
+                <!-- Compact Caller ID Row -->
+                <div class="px-3.5 md:px-5 py-1.5 md:pt-2.5 md:pb-1 bg-slate-50/70 md:bg-white border-b border-slate-100 md:border-none flex-shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                            <span class="text-[11px] text-slate-500 font-semibold flex-shrink-0">From:</span>
+                            <select id="callerIdSelect" onchange="handleCallerIdChange(this.value)" class="w-full min-w-0 bg-transparent text-xs font-bold text-slate-800 outline-none cursor-pointer py-0.5 truncate">
+                                <option value="13466880017">★ (346) 688-0017 (Amestx Master Line • Telnyx Houston)</option>
+                                <option value="18445438844">🔒 (844) 543-8844 (Amestx Toll-Free • In Verification)</option>
+                                <option value="__ADD_NEW__" class="text-blue-600 font-bold">+ Purchase &amp; Add New Line ($29/mo)...</option>
+                            </select>
                         </div>
-                        <p class="text-[11px] text-indigo-700">Spanish ↔ English translation is active on this call in real time.</p>
+                        <button id="getNewLineBtn" type="button" onclick="openPurchaseNumberModal()" class="text-[11px] font-bold text-blue-600 hover:text-blue-700 whitespace-nowrap flex-shrink-0" title="Get a dedicated toll-free or local Texas line">
+                            + Line
+                        </button>
                     </div>
                 </div>
 
-                <!-- State 1: Incoming Call Ringing Controls & Box (Sidebar Position - Green Circle Area) -->
-                <div id="incomingCallRingingControls" class="hidden space-y-4 my-2">
-                    <!-- The Answering Box (Moved from Header to Sidebar) -->
-                    <div id="incomingCallSidebarCard" class="p-4 rounded-2xl bg-[#0d163a] text-white shadow-xl border-2 border-emerald-500/50 text-left">
-                        <div class="flex items-center justify-between mb-1.5">
-                            <span class="flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-400 uppercase tracking-widest">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                <span>INCOMING CALL</span>
+                <!-- LIVE AI VOICE TRANSLATOR TOGGLE & MINUTE METER (Ultra-compact single row on mobile to give keypad 60%+ height) -->
+                <div class="mx-3 md:mx-4 mt-1.5 md:mt-2 px-3 py-1.5 md:p-2.5 rounded-xl md:rounded-2xl bg-gradient-to-r from-slate-900 to-blue-950 text-white border border-blue-500/30 shadow-sm flex-shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span id="voiceModeDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                            <span id="voiceModeLabel" class="text-[11px] font-black tracking-tight text-white truncate">AI Translator: ON</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <select id="myVoiceLanguageSelect" onchange="handleMyLanguageChange(this.value)" class="bg-white/10 text-[10px] font-bold text-white rounded-lg px-1.5 py-0.5 border border-white/20 outline-none cursor-pointer md:hidden">
+                                <option value="auto" class="text-slate-900">EN↔ES</option>
+                                <option value="en" class="text-slate-900">EN</option>
+                                <option value="es" class="text-slate-900">ES</option>
+                            </select>
+                            <span id="aiMinutesBadge" class="text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-1.5 py-0.5 rounded-full whitespace-nowrap">
+                                ⚡ 20.0 AI mins
                             </span>
-                            <span class="text-[10px] font-bold text-blue-200 bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">(844) 826-3789</span>
-                        </div>
-                        <div id="sidebarBoxCallerNumber" class="text-lg font-black text-white font-mono tracking-tight">
-                            +1 (832) 390-8863
-                        </div>
-                        <div class="mt-2.5 pt-2 border-t border-slate-700/60 flex items-center justify-between">
-                            <span class="text-[11px] text-slate-300 font-medium">🔔 Ringing Desktop App...</span>
-                            <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md">HD Voice</span>
+                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0" title="Toggle between Live AI Translator (EN <-> ES) and Direct Real Voice (Same Language)">
+                                <input id="aiVoiceToggleSwitch" type="checkbox" checked onchange="toggleLiveVoiceTranslator(this.checked)" class="sr-only peer">
+                                <div class="w-8 h-4 md:w-9 md:h-5 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 md:after:h-4 md:after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                            </label>
                         </div>
                     </div>
-
-                    <!-- Side-by-Side Large Circular Action Buttons -->
-                    <div class="flex items-center justify-center gap-8 py-2">
-                        <!-- Big Green Answer Button -->
-                        <div class="flex flex-col items-center gap-2">
-                            <button onclick="answerIncomingCall()" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center shadow-xl shadow-emerald-500/40 transition transform hover:scale-105 cursor-pointer animate-pulse" title="Answer Call">
-                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
-                            </button>
-                            <span class="text-xs font-black text-emerald-700 tracking-wide uppercase">Answer</span>
-                        </div>
-
-                        <!-- Big Red Decline Button -->
-                        <div class="flex flex-col items-center gap-2">
-                            <button onclick="declineIncomingCall()" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white flex items-center justify-center shadow-xl shadow-rose-600/40 transition transform hover:scale-105 cursor-pointer" title="Decline Call">
-                                <svg class="w-8 h-8 transform rotate-[135deg]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
-                            </button>
-                            <span class="text-xs font-black text-rose-700 tracking-wide uppercase">Decline</span>
-                        </div>
+                    <div id="voiceModeSubtext" class="hidden md:block text-[10px] text-cyan-200 mt-0.5 leading-snug">
+                        Gemini Live (~1s): Auto EN ↔ ES voice translation
+                    </div>
+                    <div class="hidden md:flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-white/10">
+                        <select id="myVoiceLanguageSelectDesktop" onchange="syncLanguageSelect(this.value)" class="bg-white/10 text-[10px] font-bold text-white rounded-lg px-2 py-1 border border-white/20 outline-none cursor-pointer">
+                            <option value="auto" class="text-slate-900">🌐 Auto (EN ↔ ES)</option>
+                            <option value="en" class="text-slate-900">🇺🇸 My Lang: English</option>
+                            <option value="es" class="text-slate-900">🇲🇽 Mi Idioma: Español</option>
+                        </select>
+                        <span class="text-[10px] text-slate-300 font-semibold">Live Translation</span>
                     </div>
                 </div>
 
-                <!-- State 2: In-Call Connected Controls (Active Outbound / Inbound Call) -->
-                <div id="inCallConnectedControls" class="space-y-4">
-                    <div class="flex items-center justify-center gap-3">
-                        <button id="inCallMicBtn" onclick="toggleInCallMute(this)" class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-sm font-bold transition" title="Mute/Unmute Microphone">
-                            🎤
-                        </button>
-                        <button id="inCallSpeakerBtn" onclick="toggleInCallSpeaker(this)" class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-sm font-bold transition" title="Mute/Unmute Phone Speaker (Silent Mode)">
-                            🔊
-                        </button>
-                        <button onclick="switchToTextMessenger()" class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-sm font-bold transition" title="Send SMS while on call">
-                            💬
-                        </button>
-                        <button onclick="switchRightTab('forwarding')" class="w-11 h-11 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-sm font-bold transition" title="Forwarding Options">
-                            ⚡
-                        </button>
+                <!-- VIEW A: Keypad Dial View (Occupies 65%+ of Mobile Screen) -->
+                <div id="keypadDialView" class="flex-1 min-h-0 flex flex-col justify-between px-4 md:px-5 pt-2 pb-2 md:pb-3">
+                    <!-- Large Formatted Number Display + Quick Recent Redial Strip -->
+                    <div class="flex-shrink-0">
+                        <div class="relative flex items-center justify-center border-b border-slate-200 focus-within:border-blue-600 pb-1 transition">
+                            <input
+                                id="keypadNumberInput"
+                                type="tel"
+                                autocomplete="tel"
+                                inputmode="tel"
+                                placeholder="Enter number"
+                                oninput="handleKeypadRawInput(this)"
+                                class="w-full bg-transparent py-1 px-9 text-center text-[30px] sm:text-[34px] md:text-[22px] font-extrabold tracking-tight text-slate-900 placeholder:text-slate-400 placeholder:text-lg placeholder:font-medium outline-none tabular-nums leading-tight"
+                            >
+                            <button
+                                id="keypadClearInlineBtn"
+                                type="button"
+                                onclick="clearKeypadDigit()"
+                                onpointerdown="startBackspaceHold()"
+                                onpointerup="cancelBackspaceHold()"
+                                onpointerleave="cancelBackspaceHold()"
+                                class="hidden absolute right-0 w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-800 hover:bg-slate-100 active:scale-90 text-xl transition"
+                                title="Backspace (hold to clear all)"
+                                aria-label="Delete digit"
+                            >
+                                ⌫
+                            </button>
+                        </div>
+
+                        <!-- Quick Recent Dialed Chips (1-Tap Redial after Cancel) -->
+                        <div id="keypadRecentStrip" class="hidden mt-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+                            <!-- Populated dynamically by renderKeypadRecentStrip() -->
+                        </div>
                     </div>
 
-                    <!-- Red Circular End Call Button -->
-                    <div class="flex justify-center">
-                        <button onclick="endActiveCall()" class="w-14 h-14 rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white flex items-center justify-center shadow-lg shadow-rose-600/30 transition cursor-pointer" title="End Call">
-                            <svg class="w-6 h-6 transform rotate-[135deg]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                    <!-- Enlarged Numeric Keypad (Fills Remaining Mobile Screen with Big Tactile Keys) -->
+                    <div class="flex-1 min-h-0 flex flex-col justify-center py-2">
+                        <div class="grid grid-cols-3 grid-rows-4 gap-x-4 gap-y-2.5 sm:gap-y-3 md:gap-y-2 md:gap-x-3 w-full max-w-[330px] md:max-w-[235px] mx-auto h-full max-h-[340px] md:max-h-[225px] text-center">
+                            <button type="button" onpointerdown="playDtmfTone('1')" onclick="pressDigit('1')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">1</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-400 font-bold tracking-[0.2em] leading-none mt-1">&bull;&bull;&bull;</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('2')" onclick="pressDigit('2')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">2</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.15em] leading-none mt-1">ABC</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('3')" onclick="pressDigit('3')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">3</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.15em] leading-none mt-1">DEF</span>
+                            </button>
+
+                            <button type="button" onpointerdown="playDtmfTone('4')" onclick="pressDigit('4')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">4</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.15em] leading-none mt-1">GHI</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('5')" onclick="pressDigit('5')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">5</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.15em] leading-none mt-1">JKL</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('6')" onclick="pressDigit('6')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">6</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.15em] leading-none mt-1">MNO</span>
+                            </button>
+
+                            <button type="button" onpointerdown="playDtmfTone('7')" onclick="pressDigit('7')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">7</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.12em] leading-none mt-1">PQRS</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('8')" onclick="pressDigit('8')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">8</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.15em] leading-none mt-1">TUV</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('9')" onclick="pressDigit('9')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">9</span>
+                                <span class="text-[10px] md:text-[8px] text-slate-500 font-bold tracking-[0.12em] leading-none mt-1">WXYZ</span>
+                            </button>
+
+                            <button type="button" onpointerdown="playDtmfTone('*')" onclick="pressDigit('*')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[34px] sm:text-[38px] md:text-xl font-bold text-slate-900 leading-none mt-1.5">*</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('0')" onclick="pressDigit('0')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex flex-col items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[32px] sm:text-[36px] md:text-lg font-bold text-slate-900 leading-none">0</span>
+                                <span class="text-[11px] md:text-[9px] text-slate-500 font-bold leading-none mt-0.5">+</span>
+                            </button>
+                            <button type="button" onpointerdown="playDtmfTone('#')" onclick="pressDigit('#')" class="dial-key w-full h-full min-h-[56px] md:min-h-[46px] flex items-center justify-center rounded-full md:rounded-2xl bg-slate-100/90 hover:bg-slate-200/80 border border-slate-200/70 cursor-pointer shadow-xs">
+                                <span class="text-[30px] sm:text-[34px] md:text-lg font-bold text-slate-900 leading-none">#</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Actions: Transcribe | Big Green Call | Redial or Backspace -->
+                    <div class="grid grid-cols-3 items-center justify-items-center w-full max-w-[330px] md:max-w-[235px] mx-auto pt-1 pb-1 flex-shrink-0">
+                        <!-- Transcribe / AI Button -->
+                        <button type="button" onclick="toggleTranscribeMode()" id="transcribeBtn" class="flex flex-col items-center text-slate-500 hover:text-blue-600 transition" title="Bilingual Real-Time AI Transcription">
+                            <div class="w-12 h-12 md:w-10 md:h-10 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 bg-white hover:bg-slate-50 shadow-xs">
+                                <span class="text-lg md:text-base font-black">≡</span>
+                            </div>
+                            <span class="text-[11px] md:text-[10px] font-semibold text-slate-500 mt-1">Transcribe</span>
                         </button>
+
+                        <!-- Green Circular Call Button -->
+                        <button type="button" onclick="makeCallFromKeypad()" class="w-[68px] h-[68px] md:w-14 md:h-14 rounded-full bg-[#22c55e] hover:bg-[#16a34a] text-white flex items-center justify-center shadow-lg shadow-emerald-500/30 transition transform active:scale-95 cursor-pointer" title="Direct 1-Click Call">
+                            <svg class="w-8 h-8 md:w-6 md:h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                        </button>
+
+                        <!-- Right Smart Action: Redial (when empty) / Backspace (when typing) -->
+                        <button type="button" id="keypadRightActionBtn" onclick="handleKeypadRightAction()" onpointerdown="startBackspaceHoldIfTyping()" onpointerup="cancelBackspaceHold()" onpointerleave="cancelBackspaceHold()" class="flex flex-col items-center text-slate-500 hover:text-blue-600 transition" title="Redial Last Number / Backspace">
+                            <div id="keypadRightActionIcon" class="w-12 h-12 md:w-10 md:h-10 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 bg-white hover:bg-slate-50 shadow-xs text-lg md:text-base font-bold">
+                                ↺
+                            </div>
+                            <span id="keypadRightActionLabel" class="text-[11px] md:text-[10px] font-semibold text-slate-500 mt-1">Redial</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- VIEW B: Active Live In-Call Screen (ZERO Popups - Direct Phone Experience) -->
+                <div id="keypadActiveCallView" class="hidden flex-1 flex flex-col justify-between py-6 px-5 text-center bg-gradient-to-b from-slate-50 to-white">
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Connected Line</div>
+                        <div id="activeCallConnectedLineName" class="text-xs font-bold text-slate-700 mt-0.5">Amestx (844) 826-3789</div>
+
+                        <!-- Callee Number -->
+                        <div id="activeCallNumberDisplay" class="text-3xl md:text-2xl font-black text-slate-900 mt-5 tracking-tight tabular-nums">
+                            (832) 390-8863
+                        </div>
+
+                        <!-- Active Pulsing Call Badge -->
+                        <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span id="activeCallStatusText">HD Voice Active</span>
+                        </div>
+
+                        <!-- Live Duration Timer -->
+                        <div id="activeCallTimer" class="mt-3 text-base font-mono font-bold text-slate-600">
+                            00:00
+                        </div>
+
+                        <!-- AI Translation Live Indicator -->
+                        <div class="mt-4 p-3 rounded-2xl bg-indigo-50 border border-indigo-100 text-left">
+                            <div class="flex items-center justify-between text-xs font-bold text-indigo-900 mb-1">
+                                <span>✨ Bilingual AI Bridge</span>
+                                <span class="text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-black">LIVE</span>
+                            </div>
+                            <p class="text-[11px] text-indigo-700">Spanish ↔ English translation is active on this call in real time.</p>
+                        </div>
+                    </div>
+
+                    <!-- State 1: Incoming Call Ringing Controls & Box -->
+                    <div id="incomingCallRingingControls" class="hidden space-y-4 my-2">
+                        <div id="incomingCallSidebarCard" class="p-4 rounded-2xl bg-[#0d163a] text-white shadow-xl border-2 border-emerald-500/50 text-left">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-400 uppercase tracking-widest">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                                    <span>INCOMING CALL</span>
+                                </span>
+                                <span class="text-[10px] font-bold text-blue-200 bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">(844) 826-3789</span>
+                            </div>
+                            <div id="sidebarBoxCallerNumber" class="text-lg font-black text-white font-mono tracking-tight">
+                                +1 (832) 390-8863
+                            </div>
+                            <div class="mt-2.5 pt-2 border-t border-slate-700/60 flex items-center justify-between">
+                                <span class="text-[11px] text-slate-300 font-medium">🔔 Ringing App...</span>
+                                <span class="text-[10px] font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-md">HD Voice</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-center gap-8 py-2">
+                            <div class="flex flex-col items-center gap-2">
+                                <button type="button" onclick="answerIncomingCall()" class="w-16 h-16 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center shadow-xl shadow-emerald-500/40 transition transform hover:scale-105 cursor-pointer animate-pulse" title="Answer Call">
+                                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                                </button>
+                                <span class="text-xs font-black text-emerald-700 tracking-wide uppercase">Answer</span>
+                            </div>
+
+                            <div class="flex flex-col items-center gap-2">
+                                <button type="button" onclick="declineIncomingCall()" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white flex items-center justify-center shadow-xl shadow-rose-600/40 transition transform hover:scale-105 cursor-pointer" title="Decline Call">
+                                    <svg class="w-8 h-8 transform rotate-[135deg]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                                </button>
+                                <span class="text-xs font-black text-rose-700 tracking-wide uppercase">Decline</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- State 2: In-Call Connected Controls -->
+                    <div id="inCallConnectedControls" class="space-y-4">
+                        <div class="flex items-center justify-center gap-3">
+                            <button type="button" id="inCallMicBtn" onclick="toggleInCallMute(this)" class="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-base font-bold transition" title="Mute/Unmute Microphone">
+                                🎤
+                            </button>
+                            <button type="button" id="inCallSpeakerBtn" onclick="toggleInCallSpeaker(this)" class="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-base font-bold transition" title="Mute/Unmute Phone Speaker">
+                                🔊
+                            </button>
+                            <button type="button" onclick="switchToTextMessenger()" class="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-base font-bold transition" title="Send SMS while on call">
+                                💬
+                            </button>
+                            <button type="button" onclick="switchRightTab('forwarding')" class="w-12 h-12 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-base font-bold transition" title="Forwarding Options">
+                                ⚡
+                            </button>
+                        </div>
+
+                        <div class="flex justify-center">
+                            <button type="button" onclick="endActiveCall()" class="w-16 h-16 rounded-full bg-rose-600 hover:bg-rose-700 active:scale-95 text-white flex items-center justify-center shadow-lg shadow-rose-600/30 transition cursor-pointer" title="End Call">
+                                <svg class="w-7 h-7 transform rotate-[135deg]" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Reachability Quick Bar at Bottom of Phone -->
-            <div class="p-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-xs">
+            <!-- TAB PANEL 2: RECENT CALLS & REDIAL HISTORY -->
+            <div id="phonePanelCalls" role="tabpanel" aria-labelledby="tabPhoneCalls" class="hidden flex-1 min-h-0 flex flex-col bg-slate-50/50">
+                <div class="p-3 bg-white border-b border-slate-200 space-y-2 flex-shrink-0">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                            <button type="button" onclick="setCallsFilter('all')" id="callsFilterAll" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white transition">All</button>
+                            <button type="button" onclick="setCallsFilter('outbound')" id="callsFilterOutbound" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Dialed</button>
+                            <button type="button" onclick="setCallsFilter('inbound')" id="callsFilterInbound" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Incoming</button>
+                            <button type="button" onclick="setCallsFilter('missed')" id="callsFilterMissed" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">Canceled/Missed</button>
+                        </div>
+                        <button type="button" onclick="clearRecentCallsHistory()" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 px-1.5 py-1 flex-shrink-0" title="Clear call history">Clear</button>
+                    </div>
+                    <div class="relative">
+                        <input id="callsSearchInput" type="search" oninput="renderRecentCallsList()" placeholder="Search recent numbers..." class="w-full px-3 py-2 text-sm bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-blue-500 focus:bg-white transition">
+                    </div>
+                </div>
+                <div id="recentCallsListContainer" class="flex-1 overflow-y-auto custom-scrollbar divide-y divide-slate-100">
+                    <!-- Rendered dynamically by renderRecentCallsList() -->
+                </div>
+            </div>
+
+            <!-- TAB PANEL 3: VOICEMAIL -->
+            <div id="phonePanelVoicemail" role="tabpanel" aria-labelledby="tabPhoneVoicemail" class="hidden flex-1 min-h-0 flex flex-col bg-slate-50/50">
+                <div class="p-3.5 bg-white border-b border-slate-200 space-y-2.5 flex-shrink-0">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-900">AI Bilingual Voicemail</div>
+                            <div class="text-[11px] text-slate-500">Line: <span id="voicemailActiveLineLabel" class="font-bold text-slate-700">(346) 688-0017</span></div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer" title="Enable AI Voicemail Transcription (EN <-> ES)">
+                            <input id="voicemailAiToggle" type="checkbox" checked onchange="saveVoicemailSettings()" class="sr-only peer">
+                            <div class="w-9 h-5 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input id="voicemailGreetingInput" type="text" placeholder="Custom greeting message..." value="Thank you for calling Amestx. Please leave a message in English or Spanish." class="flex-1 px-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-xl outline-none focus:border-blue-500">
+                        <button type="button" onclick="saveVoicemailSettings(true)" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl flex-shrink-0">Save</button>
+                    </div>
+                </div>
+                <div id="voicemailListContainer" class="flex-1 overflow-y-auto custom-scrollbar p-4">
+                    <!-- Rendered dynamically by renderVoicemailList() -->
+                </div>
+            </div>
+
+            <!-- TAB PANEL 4: CALL RECORDINGS & AI TRANSCRIPTS -->
+            <div id="phonePanelRecordings" role="tabpanel" aria-labelledby="tabPhoneRecordings" class="hidden flex-1 min-h-0 flex flex-col bg-slate-50/50">
+                <div class="p-3.5 bg-white border-b border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
+                    <div>
+                        <div class="text-xs font-extrabold text-slate-900">Recordings &amp; AI Transcripts</div>
+                        <div class="text-[11px] text-slate-500">Recent call sessions &amp; translations</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="fetchServerRecordings(true)" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-xl text-[11px] font-bold transition">
+                            ↻ Sync
+                        </button>
+                    </div>
+                </div>
+                <div id="recordingsListContainer" class="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-2.5">
+                    <!-- Rendered dynamically by renderRecordingsList() -->
+                </div>
+            </div>
+
+            <!-- Reachability Quick Bar at Bottom of Phone (Desktop only; mobile has Forwarding in bottom nav) -->
+            <div class="hidden md:flex p-3 bg-slate-50 border-t border-slate-100 items-center justify-between text-xs flex-shrink-0">
                 <span class="text-slate-500 font-semibold text-[11px]">Forwarding:</span>
-                <button onclick="switchRightTab('forwarding')" class="text-emerald-700 font-extrabold text-[11px] hover:underline flex items-center gap-1">
+                <button type="button" onclick="switchRightTab('forwarding')" class="text-emerald-700 font-extrabold text-[11px] hover:underline flex items-center gap-1">
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span id="keypadForwardStatus">Set Forwarding Cell</span>
                 </button>
@@ -868,7 +987,7 @@
     </div>
 
     <!-- Mobile Bottom Navigation Bar (Visible only on screens < 768px) -->
-    <nav class="md:hidden flex items-center justify-around bg-white border-t border-slate-200 h-16 flex-shrink-0 z-40 px-2 shadow-lg">
+    <nav class="md:hidden flex items-center justify-around bg-white border-t border-slate-200 min-h-[56px] py-1 flex-shrink-0 z-40 px-2 shadow-lg safe-bottom">
         <!-- Phone / Keypad -->
         <button id="mobileNavPhone" onclick="showMobilePane('phone')" class="flex flex-col items-center justify-center flex-1 py-1 text-blue-600 font-bold transition">
             <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
@@ -969,6 +1088,10 @@
             // 3. SMS header display
             const smsDisp = document.getElementById('smsFromLineDisplay');
             if (smsDisp) smsDisp.textContent = activeLine.friendly;
+
+            // 3b. Voicemail active line label
+            const vmDisp = document.getElementById('voicemailActiveLineLabel');
+            if (vmDisp) vmDisp.textContent = activeLine.friendly;
 
             // 4. Update sticky primary line in localStorage
             if (activeLine.phone) {
@@ -1146,6 +1269,9 @@
             }
             syncActiveCallerIdUI();
             if (typeof refreshAiMinuteUsage === 'function') refreshAiMinuteUsage();
+
+            // Initialize anti-zoom protection, standalone PWA check, recent calls, voicemail & recordings
+            initMobileDialerEnhancements();
         }
 
         function toggleForwarding(active) {
@@ -1292,27 +1418,722 @@
             showMobilePane(currentMobilePane);
         });
 
-        function switchPhoneTab(tab) {
-            ['keypad', 'calls', 'voicemail', 'recordings'].forEach(t => {
-                const btn = document.getElementById(`tabPhone${t.charAt(0).toUpperCase() + t.slice(1)}`);
-                if (btn) {
-                    if (t === tab) {
-                        btn.className = "py-2.5 px-2 text-blue-600 border-b-2 border-blue-600 font-bold transition";
+        // ==================== MOBILE DIALER ENHANCEMENTS: DTMF TONES, FORMATTING, ANTI-ZOOM, RECENT CALLS & TABS ====================
+        let currentPhoneTab = 'keypad';
+        let currentCallsFilter = 'all';
+        let currentCallLogId = null;
+        let dtmfAudioCtx = null;
+        let lastDtmfToneTs = 0;
+        let backspaceHoldTimer = null;
+        let backspaceLongPressed = false;
+        let serverBridgeRecordings = [];
+
+        const DTMF_FREQS = {
+            '1': [697, 1209], '2': [697, 1336], '3': [697, 1477],
+            '4': [770, 1209], '5': [770, 1336], '6': [770, 1477],
+            '7': [852, 1209], '8': [852, 1336], '9': [852, 1477],
+            '*': [941, 1209], '0': [941, 1336], '#': [941, 1477]
+        };
+
+        function getDtmfAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!dtmfAudioCtx) {
+                dtmfAudioCtx = new AudioCtx();
+            }
+            if (dtmfAudioCtx.state === 'suspended') {
+                dtmfAudioCtx.resume().catch(() => {});
+            }
+            return dtmfAudioCtx;
+        }
+
+        function playDtmfTone(digit) {
+            const nowMs = Date.now();
+            if (nowMs - lastDtmfToneTs < 55) return;
+            lastDtmfToneTs = nowMs;
+
+            const freqs = DTMF_FREQS[String(digit)];
+            if (!freqs) return;
+            try {
+                const ctx = getDtmfAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc1.type = 'sine';
+                osc2.type = 'sine';
+                osc1.frequency.setValueAtTime(freqs[0], now);
+                osc2.frequency.setValueAtTime(freqs[1], now);
+
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.14, now + 0.008);
+                gain.gain.setValueAtTime(0.14, now + 0.085);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.135);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc1.start(now);
+                osc2.start(now);
+                osc1.stop(now + 0.14);
+                osc2.stop(now + 0.14);
+            } catch (e) {}
+        }
+
+        function playSoftClickTone() {
+            try {
+                const ctx = getDtmfAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(340, now);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.05);
+            } catch (e) {}
+        }
+
+        function formatDialDisplay(raw) {
+            if (!raw) return '';
+            const str = String(raw);
+            if (/[a-zA-Z]/.test(str)) return str;
+            if (/[*#]/.test(str)) return str.replace(/[^\d*#+]/g, '');
+
+            const hasLeadingPlus = str.trim().startsWith('+');
+            const digits = str.replace(/\D/g, '');
+            if (!digits) return hasLeadingPlus ? '+' : '';
+
+            if (hasLeadingPlus) {
+                if (digits.startsWith('1') && digits.length <= 11) {
+                    const d = digits.slice(1);
+                    if (!d) return '+1';
+                    if (d.length <= 3) return `+1 (${d}`;
+                    if (d.length <= 6) return `+1 (${d.slice(0, 3)}) ${d.slice(3)}`;
+                    return `+1 (${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6, 10)}`;
+                }
+                return '+' + digits;
+            }
+
+            if (digits.length <= 3) {
+                return digits;
+            }
+            if (digits.length <= 6) {
+                return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+            }
+            if (digits.length <= 10) {
+                return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+            }
+            if (digits.startsWith('1') && digits.length === 11) {
+                return `+1 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7)}`;
+            }
+            return digits;
+        }
+
+        function extractDialChars(raw) {
+            if (!raw) return '';
+            const str = String(raw);
+            if (/[a-zA-Z]/.test(str)) return str;
+            const trimmed = str.trim();
+            const prefix = trimmed.startsWith('+') ? '+' : '';
+            return prefix + trimmed.replace(/[^\d*#]/g, '');
+        }
+
+        function syncKeypadInputVisuals() {
+            const inp = document.getElementById('keypadNumberInput');
+            const clearInlineBtn = document.getElementById('keypadClearInlineBtn');
+            const rightIcon = document.getElementById('keypadRightActionIcon');
+            const rightLabel = document.getElementById('keypadRightActionLabel');
+            if (!inp) return;
+
+            const val = inp.value || '';
+            const hasVal = val.trim().length > 0;
+
+            // Dynamic font size so long numbers never clip
+            inp.classList.remove('text-[30px]', 'sm:text-[34px]', 'text-[24px]', 'sm:text-[28px]', 'text-[20px]', 'sm:text-[22px]');
+            if (val.length > 16) {
+                inp.classList.add('text-[20px]', 'sm:text-[22px]');
+            } else if (val.length > 14) {
+                inp.classList.add('text-[24px]', 'sm:text-[28px]');
+            } else {
+                inp.classList.add('text-[30px]', 'sm:text-[34px]');
+            }
+
+            if (clearInlineBtn) {
+                clearInlineBtn.classList.toggle('hidden', !hasVal);
+            }
+
+            if (rightIcon && rightLabel) {
+                if (hasVal) {
+                    rightIcon.textContent = '⌫';
+                    rightIcon.className = 'w-12 h-12 md:w-10 md:h-10 rounded-full border border-slate-300 flex items-center justify-center text-slate-700 bg-white hover:bg-slate-100 shadow-xs text-lg md:text-base font-bold transition';
+                    rightLabel.textContent = 'Delete';
+                } else {
+                    const recent = getRecentCalls();
+                    if (recent.length > 0) {
+                        rightIcon.textContent = '↺';
+                        rightIcon.className = 'w-12 h-12 md:w-10 md:h-10 rounded-full border border-blue-200 flex items-center justify-center text-blue-600 bg-blue-50 hover:bg-blue-100 shadow-xs text-xl md:text-base font-black transition';
+                        rightLabel.textContent = 'Redial';
                     } else {
-                        btn.className = "py-2.5 px-2 hover:text-slate-900 transition";
+                        rightIcon.textContent = '🕘';
+                        rightIcon.className = 'w-12 h-12 md:w-10 md:h-10 rounded-full border border-slate-200 flex items-center justify-center text-slate-500 bg-white hover:bg-slate-50 shadow-xs text-base transition';
+                        rightLabel.textContent = 'Recents';
                     }
                 }
-            });
+            }
+        }
+
+        function setKeypadNumberValue(raw) {
+            const inp = document.getElementById('keypadNumberInput');
+            if (!inp) return;
+            inp.value = formatDialDisplay(raw);
+            syncKeypadInputVisuals();
+        }
+
+        function handleKeypadRawInput(el) {
+            if (!el) return;
+            const formatted = formatDialDisplay(el.value);
+            if (el.value !== formatted) {
+                el.value = formatted;
+            }
+            syncKeypadInputVisuals();
         }
 
         function pressDigit(d) {
+            playDtmfTone(d);
+            if (activeTwilioCall && typeof activeTwilioCall.sendDigits === 'function') {
+                try { activeTwilioCall.sendDigits(String(d)); } catch (e) {}
+            }
             const inp = document.getElementById('keypadNumberInput');
-            if (inp) inp.value += d;
+            if (!inp) return;
+            const raw = extractDialChars(inp.value);
+            if (raw.length >= 20) return;
+            inp.value = formatDialDisplay(raw + d);
+            syncKeypadInputVisuals();
         }
 
         function clearKeypadDigit() {
+            if (backspaceLongPressed) {
+                backspaceLongPressed = false;
+                return;
+            }
+            playSoftClickTone();
             const inp = document.getElementById('keypadNumberInput');
-            if (inp) inp.value = inp.value.slice(0, -1);
+            if (!inp) return;
+            const raw = extractDialChars(inp.value);
+            const nextRaw = raw.slice(0, -1);
+            inp.value = formatDialDisplay(nextRaw);
+            syncKeypadInputVisuals();
+        }
+
+        function clearAllKeypadDigits() {
+            playSoftClickTone();
+            const inp = document.getElementById('keypadNumberInput');
+            if (inp) {
+                inp.value = '';
+                syncKeypadInputVisuals();
+            }
+        }
+
+        function startBackspaceHold() {
+            cancelBackspaceHold();
+            backspaceLongPressed = false;
+            backspaceHoldTimer = setTimeout(() => {
+                backspaceLongPressed = true;
+                clearAllKeypadDigits();
+            }, 480);
+        }
+
+        function startBackspaceHoldIfTyping() {
+            const inp = document.getElementById('keypadNumberInput');
+            if (inp && inp.value.trim().length > 0) {
+                startBackspaceHold();
+            }
+        }
+
+        function cancelBackspaceHold() {
+            if (backspaceHoldTimer) {
+                clearTimeout(backspaceHoldTimer);
+                backspaceHoldTimer = null;
+            }
+        }
+
+        function handleKeypadRightAction() {
+            const inp = document.getElementById('keypadNumberInput');
+            const hasVal = inp && inp.value.trim().length > 0;
+            if (hasVal) {
+                clearKeypadDigit();
+                return;
+            }
+            const recent = getRecentCalls();
+            if (recent.length > 0) {
+                const last = recent[0];
+                setKeypadNumberValue(last.number || last.formatted);
+                playSoftClickTone();
+                showNotification(`↺ Loaded ${formatDialDisplay(last.number || last.formatted)} — tap Call to dial`);
+            } else {
+                switchPhoneTab('calls');
+            }
+        }
+
+        function syncLanguageSelect(val) {
+            const mob = document.getElementById('myVoiceLanguageSelect');
+            const desk = document.getElementById('myVoiceLanguageSelectDesktop');
+            if (mob && mob.value !== val) mob.value = val;
+            if (desk && desk.value !== val) desk.value = val;
+            handleMyLanguageChange(val);
+        }
+
+        // ==================== RECENT CALLS STORAGE & RENDERING ====================
+        function getRecentCalls() {
+            try {
+                const list = JSON.parse(localStorage.getItem('amestx_recent_calls') || '[]');
+                return Array.isArray(list) ? list : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveRecentCalls(list) {
+            try {
+                localStorage.setItem('amestx_recent_calls', JSON.stringify(list.slice(0, 50)));
+            } catch (e) {}
+            updateCallsBadgeAndQuickStrip();
+        }
+
+        function logRecentCall({ number, direction = 'outbound', status = 'dialed', fromLine = '', aiTranslator = true, durationSeconds = 0 }) {
+            const cleanDigits = String(number || '').replace(/\D/g, '');
+            if (!cleanDigits) return null;
+            const formatted = formatDialDisplay(number) || formatPhoneNumber(number);
+            const entry = {
+                id: 'call_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                number: cleanDigits.length === 10 ? '+1' + cleanDigits : (cleanDigits.length === 11 && cleanDigits.startsWith('1') ? '+' + cleanDigits : String(number)),
+                display: formatted,
+                direction,
+                status,
+                fromLine: fromLine || getActiveCallerId().friendly,
+                aiTranslator: !!aiTranslator,
+                timestamp: new Date().toISOString(),
+                durationSeconds: Number(durationSeconds) || 0
+            };
+            const list = getRecentCalls();
+            list.unshift(entry);
+            saveRecentCalls(list);
+            if (currentPhoneTab === 'calls') renderRecentCallsList();
+            return entry.id;
+        }
+
+        function updateRecentCallEntry(id, updates) {
+            if (!id) return;
+            const list = getRecentCalls();
+            const idx = list.findIndex(c => c.id === id);
+            if (idx !== -1) {
+                list[idx] = { ...list[idx], ...updates };
+                saveRecentCalls(list);
+                if (currentPhoneTab === 'calls') renderRecentCallsList();
+            }
+        }
+
+        function formatRelativeCallTime(iso) {
+            if (!iso) return '';
+            const d = new Date(iso);
+            if (isNaN(d.getTime())) return '';
+            const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+            if (diffSec < 60) return 'Just now';
+            if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+            const today = new Date();
+            const isToday = d.toDateString() === today.toDateString();
+            const timeStr = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            if (isToday) return `Today, ${timeStr}`;
+            return d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + `, ${timeStr}`;
+        }
+
+        function formatCallDuration(secs) {
+            const s = Math.max(0, Math.floor(Number(secs) || 0));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        }
+
+        function updateCallsBadgeAndQuickStrip() {
+            const list = getRecentCalls();
+            const badge = document.getElementById('callsTabCountBadge');
+            if (badge) {
+                if (list.length > 0) {
+                    badge.textContent = list.length > 99 ? '99+' : String(list.length);
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+            renderKeypadRecentStrip();
+            syncKeypadInputVisuals();
+        }
+
+        function renderKeypadRecentStrip() {
+            const strip = document.getElementById('keypadRecentStrip');
+            if (!strip) return;
+            const list = getRecentCalls();
+            // Deduplicate by normalized digits for quick-redial chips
+            const seen = new Set();
+            const uniqueRecent = [];
+            for (const item of list) {
+                const key = (item.number || '').replace(/\D/g, '').slice(-10);
+                if (key && !seen.has(key)) {
+                    seen.add(key);
+                    uniqueRecent.push(item);
+                }
+                if (uniqueRecent.length >= 4) break;
+            }
+            if (uniqueRecent.length === 0) {
+                strip.classList.add('hidden');
+                strip.innerHTML = '';
+                return;
+            }
+            strip.classList.remove('hidden');
+            strip.innerHTML = `<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex-shrink-0">Recent:</span>` + uniqueRecent.map(item => {
+                const safeNum = escapeHtml(item.number);
+                const disp = escapeHtml(formatDialDisplay(item.display || item.number));
+                return `<button type="button" onclick="loadRecentIntoKeypad('${safeNum}')" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-300 text-[11px] font-bold text-slate-700 hover:text-blue-700 whitespace-nowrap flex-shrink-0 transition tabular-nums" title="Tap to fill ${disp}">
+                    <span class="text-blue-500">↺</span>
+                    <span>${disp}</span>
+                </button>`;
+            }).join('');
+        }
+
+        function loadRecentIntoKeypad(num, autoDial = false) {
+            switchPhoneTab('keypad');
+            setKeypadNumberValue(num);
+            if (autoDial) {
+                makeCallFromKeypad();
+            } else {
+                showNotification(`Loaded ${formatDialDisplay(num)} — tap Call to dial`);
+            }
+        }
+
+        function redialNumberNow(num) {
+            switchPhoneTab('keypad');
+            setKeypadNumberValue(num);
+            makeCallFromKeypad();
+        }
+
+        function smsNumberFromHistory(num) {
+            const recip = document.getElementById('smsRecipientInput');
+            if (recip) recip.value = String(num).replace(/\D/g, '').slice(-10);
+            showMobilePane('text');
+            showNotification(`💬 SMS ready for ${formatDialDisplay(num)}`);
+        }
+
+        function setCallsFilter(filter) {
+            currentCallsFilter = filter;
+            ['all', 'outbound', 'inbound', 'missed'].forEach(f => {
+                const btn = document.getElementById(`callsFilter${f.charAt(0).toUpperCase() + f.slice(1)}`);
+                if (!btn) return;
+                if (f === filter) {
+                    btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-600 text-white transition flex-shrink-0';
+                } else {
+                    btn.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex-shrink-0';
+                }
+            });
+            renderRecentCallsList();
+        }
+
+        function deleteRecentCall(id) {
+            const list = getRecentCalls().filter(c => c.id !== id);
+            saveRecentCalls(list);
+            renderRecentCallsList();
+        }
+
+        function clearRecentCallsHistory() {
+            const list = getRecentCalls();
+            if (list.length === 0) return;
+            if (confirm('Clear all recent dialed and received calls?')) {
+                saveRecentCalls([]);
+                renderRecentCallsList();
+                showNotification('Recent calls cleared');
+            }
+        }
+
+        function renderRecentCallsList() {
+            const container = document.getElementById('recentCallsListContainer');
+            if (!container) return;
+            const searchQ = (document.getElementById('callsSearchInput')?.value || '').trim().toLowerCase();
+            const searchDigits = searchQ.replace(/\D/g, '');
+            let list = getRecentCalls();
+
+            if (currentCallsFilter === 'outbound') {
+                list = list.filter(c => c.direction === 'outbound');
+            } else if (currentCallsFilter === 'inbound') {
+                list = list.filter(c => c.direction === 'inbound');
+            } else if (currentCallsFilter === 'missed') {
+                list = list.filter(c => c.status === 'missed' || c.status === 'canceled' || c.status === 'declined');
+            }
+
+            if (searchQ) {
+                list = list.filter(c => {
+                    const disp = (c.display || c.number || '').toLowerCase();
+                    const digs = (c.number || '').replace(/\D/g, '');
+                    return disp.includes(searchQ) || (searchDigits && digs.includes(searchDigits));
+                });
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="p-8 text-center flex flex-col items-center justify-center">
+                        <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-3">📞</div>
+                        <div class="text-sm font-extrabold text-slate-800">No recent calls yet</div>
+                        <p class="text-xs text-slate-500 mt-1 max-w-[230px]">Every number you dial or cancel is automatically saved here for 1-tap redial.</p>
+                        <button type="button" onclick="switchPhoneTab('keypad')" class="mt-4 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-sm transition">
+                            Open Keypad
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(item => {
+                const disp = escapeHtml(formatDialDisplay(item.display || item.number));
+                const safeNum = escapeHtml(item.number);
+                const safeId = escapeHtml(item.id);
+                const isMissedOrCanceled = item.status === 'missed' || item.status === 'canceled' || item.status === 'declined';
+                const dirBadge = item.direction === 'inbound'
+                    ? (isMissedOrCanceled
+                        ? '<span class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-sm font-black flex-shrink-0">↙</span>'
+                        : '<span class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-black flex-shrink-0">↙</span>')
+                    : (isMissedOrCanceled
+                        ? '<span class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-sm font-black flex-shrink-0">↗</span>'
+                        : '<span class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-sm font-black flex-shrink-0">↗</span>');
+
+                const statusLabel = item.status === 'canceled'
+                    ? 'Canceled'
+                    : (item.status === 'missed'
+                        ? 'Missed'
+                        : (item.status === 'declined'
+                            ? 'Declined'
+                            : (item.durationSeconds > 0 ? formatCallDuration(item.durationSeconds) : 'Dialed')));
+
+                const statusColor = isMissedOrCanceled ? 'text-rose-600 font-bold' : 'text-slate-500 font-medium';
+                const aiTag = item.aiTranslator ? '<span class="text-[9px] font-black uppercase bg-indigo-100 text-indigo-700 px-1.5 py-0.5 rounded-full">AI</span>' : '';
+
+                return `
+                    <div class="px-3.5 py-3 bg-white hover:bg-slate-50 flex items-center justify-between gap-2 transition">
+                        <button type="button" onclick="loadRecentIntoKeypad('${safeNum}')" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                            ${dirBadge}
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-base font-extrabold text-slate-900 truncate tabular-nums">${disp}</span>
+                                    ${aiTag}
+                                </div>
+                                <div class="flex items-center gap-1.5 text-[11px] mt-0.5">
+                                    <span class="${statusColor}">${statusLabel}</span>
+                                    <span class="text-slate-300">&bull;</span>
+                                    <span class="text-slate-400 truncate">${escapeHtml(formatRelativeCallTime(item.timestamp))}</span>
+                                </div>
+                            </div>
+                        </button>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <button type="button" onclick="smsNumberFromHistory('${safeNum}')" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-blue-100 text-slate-600 hover:text-blue-700 flex items-center justify-center text-sm transition" title="Send SMS">
+                                💬
+                            </button>
+                            <button type="button" onclick="redialNumberNow('${safeNum}')" class="w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center shadow-sm transition" title="Call ${disp}">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== VOICEMAIL & RECORDINGS PANELS ====================
+        function saveVoicemailSettings(showToast = false) {
+            const aiOn = !!document.getElementById('voicemailAiToggle')?.checked;
+            const greeting = document.getElementById('voicemailGreetingInput')?.value || '';
+            try {
+                localStorage.setItem('amestx_voicemail_settings', JSON.stringify({ aiOn, greeting }));
+            } catch (e) {}
+            if (showToast) showNotification('✅ Voicemail greeting & AI transcription saved');
+        }
+
+        function renderVoicemailList() {
+            const container = document.getElementById('voicemailListContainer');
+            if (!container) return;
+            try {
+                const cfg = JSON.parse(localStorage.getItem('amestx_voicemail_settings') || '{}');
+                const tog = document.getElementById('voicemailAiToggle');
+                const inp = document.getElementById('voicemailGreetingInput');
+                if (tog && typeof cfg.aiOn === 'boolean') tog.checked = cfg.aiOn;
+                if (inp && cfg.greeting) inp.value = cfg.greeting;
+            } catch (e) {}
+
+            let vms = [];
+            try { vms = JSON.parse(localStorage.getItem('amestx_voicemails') || '[]'); } catch (e) {}
+            const activeLine = getActiveCallerId();
+
+            if (!Array.isArray(vms) || vms.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 text-center bg-white rounded-2xl border border-slate-200/80 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mx-auto mb-3">📩</div>
+                        <div class="text-sm font-extrabold text-slate-800">No voicemails yet</div>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                            Unanswered calls to <strong class="text-slate-700">${escapeHtml(activeLine.friendly)}</strong> will appear here with automatic English ↔ Spanish AI transcripts.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = vms.map(vm => `
+                <div class="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-2 mb-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-extrabold text-slate-900 tabular-nums">${escapeHtml(formatDialDisplay(vm.from))}</span>
+                        <span class="text-[10px] text-slate-400 font-semibold">${escapeHtml(formatRelativeCallTime(vm.timestamp))}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(vm.transcript || 'Voicemail message')}</p>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button type="button" onclick="redialNumberNow('${escapeHtml(vm.from)}')" class="px-3 py-1 bg-emerald-500 text-white text-[11px] font-bold rounded-lg">Call Back</button>
+                        <button type="button" onclick="smsNumberFromHistory('${escapeHtml(vm.from)}')" class="px-3 py-1 bg-slate-100 text-slate-700 text-[11px] font-bold rounded-lg">SMS</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function fetchServerRecordings(showToast = false) {
+            try {
+                const res = await fetch('https://amestx-translator-869440210153.us-central1.run.app/api/voice/bridges/recent');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && Array.isArray(data.recent)) {
+                        serverBridgeRecordings = data.recent;
+                    }
+                }
+                if (showToast) showNotification(`↻ Synced ${serverBridgeRecordings.length} call session(s)`);
+            } catch (e) {
+                if (showToast) showNotification('⚠️ Could not reach server for recordings');
+            }
+            renderRecordingsList();
+        }
+
+        function renderRecordingsList() {
+            const container = document.getElementById('recordingsListContainer');
+            if (!container) return;
+
+            const items = Array.isArray(serverBridgeRecordings) ? serverBridgeRecordings : [];
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 text-center bg-white rounded-2xl border border-slate-200/80 shadow-xs">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mx-auto mb-3">🎙️</div>
+                        <div class="text-sm font-extrabold text-slate-800">No call recordings yet</div>
+                        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                            Completed AI-translated calls and session transcripts will appear here automatically. Tap <strong>Sync</strong> to refresh from server.
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = items.map(rec => {
+                const target = rec.target_phone || rec.callee || rec.to || rec.from_line || 'Translated Call';
+                const disp = escapeHtml(formatDialDisplay(target) || String(target));
+                const dur = formatCallDuration(rec.duration_seconds || rec.elapsed_seconds || 0);
+                const ts = rec.ended_at ? formatRelativeCallTime(new Date(rec.ended_at * 1000).toISOString()) : (rec.timestamp ? formatRelativeCallTime(rec.timestamp) : 'Recent session');
+                const transcriptLines = Array.isArray(rec.transcript) ? rec.transcript.slice(-4) : [];
+                return `
+                    <div class="p-3.5 bg-white rounded-2xl border border-slate-200 shadow-xs space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-sm font-extrabold text-slate-900 truncate tabular-nums">${disp}</div>
+                                <div class="text-[11px] text-slate-500">${escapeHtml(ts)} &bull; Duration: <strong>${dur}</strong></div>
+                            </div>
+                            <span class="text-[10px] font-black uppercase bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full flex-shrink-0">AI Log</span>
+                        </div>
+                        ${transcriptLines.length > 0 ? `
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-[11px] text-slate-700 space-y-1 max-h-28 overflow-y-auto custom-scrollbar">
+                                ${transcriptLines.map(line => `<div>${escapeHtml(typeof line === 'string' ? line : (line.text || JSON.stringify(line)))}</div>`).join('')}
+                            </div>
+                        ` : '<div class="text-[11px] text-slate-400 italic">Voice session logged (no text transcript lines)</div>'}
+                        ${/\d{7,}/.test(String(target)) ? `
+                            <div class="pt-1 flex items-center gap-2">
+                                <button type="button" onclick="redialNumberNow('${escapeHtml(target)}')" class="px-3 py-1 bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-bold rounded-lg transition">Call Back</button>
+                                <button type="button" onclick="smsNumberFromHistory('${escapeHtml(target)}')" class="px-3 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold rounded-lg transition">SMS</button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function switchPhoneTab(tab) {
+            currentPhoneTab = tab;
+            const tabs = ['keypad', 'calls', 'voicemail', 'recordings'];
+            tabs.forEach(t => {
+                const cap = t.charAt(0).toUpperCase() + t.slice(1);
+                const btn = document.getElementById(`tabPhone${cap}`);
+                const panel = document.getElementById(`phonePanel${cap}`);
+                const isActive = (t === tab);
+                if (btn) {
+                    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+                    if (isActive) {
+                        btn.className = "py-2.5 px-1 md:px-2.5 text-blue-600 border-b-2 border-blue-600 font-bold transition flex items-center justify-center gap-1 min-h-[42px]";
+                    } else {
+                        btn.className = "py-2.5 px-1 md:px-2.5 text-slate-500 hover:text-slate-900 border-b-2 border-transparent font-semibold transition flex items-center justify-center gap-1 min-h-[42px]";
+                    }
+                }
+                if (panel) {
+                    panel.classList.toggle('hidden', !isActive);
+                }
+            });
+
+            if (tab === 'calls') {
+                renderRecentCallsList();
+            } else if (tab === 'voicemail') {
+                renderVoicemailList();
+            } else if (tab === 'recordings') {
+                renderRecordingsList();
+                fetchServerRecordings(false);
+            } else if (tab === 'keypad') {
+                renderKeypadRecentStrip();
+                syncKeypadInputVisuals();
+            }
+        }
+
+        function initMobileDialerEnhancements() {
+            // 1. Hide Install button if already launched in standalone iOS/Android Home Screen PWA mode
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                const installBtn = document.getElementById('topInstallAppBtn');
+                if (installBtn) installBtn.classList.add('hidden');
+            }
+
+            // 2. Prevent accidental iOS double-tap zoom & pinch zoom on dialer chrome/keypad
+            document.addEventListener('dblclick', (e) => {
+                if (e.target && e.target.closest('#columnPhone, .dial-key, header, nav')) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            document.addEventListener('gesturestart', (e) => {
+                e.preventDefault();
+            }, { passive: false });
+
+            // 3. Unlock Web Audio API on first user touch so DTMF keypad tones play instantaneously on iOS
+            const unlockAudio = () => {
+                getDtmfAudioContext();
+                document.removeEventListener('touchstart', unlockAudio, true);
+                document.removeEventListener('pointerdown', unlockAudio, true);
+            };
+            document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
+            document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
+
+            // 4. Sync initial recent calls badge, quick-redial strip, and keypad button state
+            updateCallsBadgeAndQuickStrip();
+            syncKeypadInputVisuals();
         }
 
         function toggleTranscribeMode() {
@@ -1355,13 +2176,13 @@
                     if (planBadge && u.plan_name) planBadge.textContent = u.plan === 'trial' ? '3d Trial' : u.plan_name;
                     if (badge) {
                         if (u.quota_exceeded) {
-                            badge.textContent = '⚠️ 0 AI mins — Top Up';
-                            badge.className = 'text-[10px] font-extrabold text-rose-200 bg-rose-500/30 border border-rose-400/50 px-2 py-0.5 rounded-full whitespace-nowrap';
+                            badge.textContent = '⚠️ 0 AI mins';
+                            badge.className = 'text-[10px] font-extrabold text-rose-200 bg-rose-500/30 border border-rose-400/50 px-1.5 py-0.5 rounded-full whitespace-nowrap';
                         } else {
-                            badge.textContent = `⚡ ${u.ai_minutes_remaining} / ${u.ai_minutes_limit} AI mins`;
+                            badge.textContent = `⚡ ${u.ai_minutes_remaining}/${u.ai_minutes_limit}m`;
                             badge.className = u.warning_80
-                                ? 'text-[10px] font-extrabold text-amber-200 bg-amber-500/30 border border-amber-400/50 px-2 py-0.5 rounded-full whitespace-nowrap'
-                                : 'text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-2 py-0.5 rounded-full whitespace-nowrap';
+                                ? 'text-[10px] font-extrabold text-amber-200 bg-amber-500/30 border border-amber-400/50 px-1.5 py-0.5 rounded-full whitespace-nowrap'
+                                : 'text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-1.5 py-0.5 rounded-full whitespace-nowrap';
                         }
                     }
                 }
@@ -1393,6 +2214,10 @@
 
         function handleMyLanguageChange(lang) {
             myVoiceLanguage = lang || 'auto';
+            const mob = document.getElementById('myVoiceLanguageSelect');
+            const desk = document.getElementById('myVoiceLanguageSelectDesktop');
+            if (mob && mob.value !== myVoiceLanguage) mob.value = myVoiceLanguage;
+            if (desk && desk.value !== myVoiceLanguage) desk.value = myVoiceLanguage;
             showNotification(lang === 'en' ? '🇺🇸 Your Language: English' : (lang === 'es' ? '🇲🇽 Tu Idioma: Español' : '🌐 Language: Auto-Detect (EN ↔ ES)'));
             syncVoiceModeToBackend();
         }
@@ -1413,8 +2238,15 @@
             const rawNum = inp ? inp.value.trim() : '';
 
             if (!rawNum) {
+                const recent = getRecentCalls();
+                if (recent.length > 0) {
+                    const lastNum = recent[0].number || recent[0].display;
+                    setKeypadNumberValue(lastNum);
+                    playSoftClickTone();
+                    showNotification(`↺ Loaded last dialed: ${formatDialDisplay(lastNum)} — tap Call to dial`);
+                    return;
+                }
                 showNotification("⚠️ Please enter a telephone number to dial");
-                if (inp) inp.focus();
                 return;
             }
 
@@ -1432,6 +2264,16 @@
             let cleanDigits = rawNum.replace(/\D/g, '');
             if (cleanDigits.length === 10) cleanDigits = '1' + cleanDigits;
             const dialableNumber = '+' + cleanDigits;
+
+            // Log outbound call immediately so canceling never loses the number
+            currentCallLogId = logRecentCall({
+                number: dialableNumber,
+                direction: 'outbound',
+                status: 'dialed',
+                fromLine: activeLine.friendly,
+                aiTranslator: liveTranslatorEnabled,
+                durationSeconds: 0
+            });
 
             // TELNYX LIVE 2-WAY GEMINI TRANSLATOR OR DIRECT VOICE CALL BRIDGE
             const myCell = (fwdState.phone || (document.getElementById('forwardPhoneInput') ? document.getElementById('forwardPhoneInput').value : '') || '').trim();
@@ -1631,18 +2473,30 @@
                 clearInterval(activeCallTimerInterval);
                 activeCallTimerInterval = null;
             }
+            if (activeBridgePollInterval) {
+                clearInterval(activeBridgePollInterval);
+                activeBridgePollInterval = null;
+            }
+            if (currentCallLogId) {
+                updateRecentCallEntry(currentCallLogId, {
+                    durationSeconds: callSeconds,
+                    status: callSeconds > 0 ? 'completed' : 'canceled'
+                });
+                currentCallLogId = null;
+            }
             const dialView = document.getElementById('keypadDialView');
             const callView = document.getElementById('keypadActiveCallView');
             if (callView) callView.classList.add('hidden');
             if (dialView) dialView.classList.remove('hidden');
 
-            // Reset dialed number to blank for the next new call
+            // Reset dialed number to blank (recent chip & Redial button keep it 1 tap away)
             const kpInput = document.getElementById('keypadNumberInput');
             if (kpInput) {
                 kpInput.value = '';
             }
+            updateCallsBadgeAndQuickStrip();
 
-            showNotification("Call ended");
+            showNotification("Call ended — tap ↺ Redial or Recent to call again");
         }
 
         function toggleInCallMute(btn) {
@@ -1957,6 +2811,18 @@
             const rawFrom = (call.parameters && call.parameters.From) ? call.parameters.From : "+1 (832) 390-8863";
             const formatted = formatPhoneNumber(rawFrom);
 
+            showMobilePane('phone');
+            switchPhoneTab('keypad');
+
+            currentCallLogId = logRecentCall({
+                number: rawFrom,
+                direction: 'inbound',
+                status: 'ringing',
+                fromLine: getActiveCallerId().friendly,
+                aiTranslator: liveTranslatorEnabled,
+                durationSeconds: 0
+            });
+
             playIncomingRingtone();
 
             const dialView = document.getElementById('keypadDialView');
@@ -1981,10 +2847,14 @@
             const boxNum = document.getElementById('sidebarBoxCallerNumber');
             if (boxNum) boxNum.textContent = formatted;
 
-            showNotification(`📲 Incoming Call from ${formatted} on (844) 826-3789`);
+            showNotification(`📲 Incoming Call from ${formatted} on ${getActiveCallerId().friendly}`);
 
             call.on('cancel', () => {
                 stopIncomingRingtone();
+                if (currentCallLogId) {
+                    updateRecentCallEntry(currentCallLogId, { status: 'missed' });
+                    currentCallLogId = null;
+                }
                 hideIncomingCallUI();
                 showNotification(`Missed call from ${formatted}`);
             });
@@ -2025,6 +2895,10 @@
             stopIncomingRingtone();
             // floating banner removed from header
 
+            if (currentCallLogId) {
+                updateRecentCallEntry(currentCallLogId, { status: 'declined' });
+                currentCallLogId = null;
+            }
             if (pendingIncomingCall) {
                 try {
                     pendingIncomingCall.reject();
@@ -2058,6 +2932,7 @@
             if (kpInput) {
                 kpInput.value = '';
             }
+            updateCallsBadgeAndQuickStrip();
         }
 
         function hideIncomingCallFloatingBanner() {
