@@ -6,6 +6,7 @@
     <title>Amestx Voice — Web Phone & Call Forwarding App</title>
 
     <!-- Progressive Web App (PWA) & Apple iOS Home Screen Support -->
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Amestx Voice">
@@ -138,10 +139,9 @@
                     <span>Install</span>
                 </button>
 
-                <!-- Web Link -->
-                <a href="voice.html" class="w-8 h-8 sm:w-auto sm:h-auto sm:px-2 sm:py-1 rounded-xl sm:rounded-lg bg-white/10 hover:bg-white/20 sm:bg-transparent text-slate-200 hover:text-white flex items-center justify-center gap-1 text-xs font-semibold transition flex-shrink-0" title="Return to website" aria-label="Return to website">
-                    <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"></path></svg>
-                    <span class="hidden sm:inline">Web &rarr;</span>
+                <!-- Web Link (Desktop Only — on Mobile moved into Settings tab) -->
+                <a href="voice.html" class="hidden sm:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-200 hover:text-white text-xs font-semibold transition flex-shrink-0" title="Return to website">
+                    <span>Web &rarr;</span>
                 </a>
 
                 <!-- Sign Out -->
@@ -217,7 +217,7 @@
 
             <!-- Bottom Tools -->
             <div class="w-full flex flex-col items-center space-y-1">
-                <button onclick="switchRightTab('forwarding')" class="w-12 h-11 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition" title="Settings">
+                <button onclick="switchRightTab('settings')" class="w-12 h-11 rounded-xl flex flex-col items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition" title="Settings">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
                     <span class="text-[9px] font-medium text-slate-500 mt-0.5">Settings</span>
                 </button>
@@ -316,8 +316,8 @@
 
                 <!-- VIEW A: Keypad Dial View (Occupies 65%+ of Mobile Screen) -->
                 <div id="keypadDialView" class="flex-1 min-h-0 flex flex-col justify-between px-4 md:px-5 pt-2 pb-2 md:pb-3">
-                    <!-- Large Formatted Number Display + Quick Recent Redial Strip -->
-                    <div class="flex-shrink-0">
+                    <!-- Large Formatted Number Display + Predictive Recent Call Popup (appears on first typed digit) -->
+                    <div class="relative flex-shrink-0">
                         <div class="relative flex items-center justify-center border-b border-slate-200 focus-within:border-blue-600 pb-1 transition">
                             <input
                                 id="keypadNumberInput"
@@ -343,9 +343,9 @@
                             </button>
                         </div>
 
-                        <!-- Quick Recent Dialed Chips (1-Tap Redial after Cancel) -->
-                        <div id="keypadRecentStrip" class="hidden mt-1.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
-                            <!-- Populated dynamically by renderKeypadRecentStrip() -->
+                        <!-- Predictive Recent Call Popup (Only pops up when typing digits that match recent calls) -->
+                        <div id="keypadRecentPopup" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white rounded-2xl shadow-xl border border-slate-200/90 overflow-hidden">
+                            <!-- Populated dynamically by updateKeypadRecentPopup() -->
                         </div>
                     </div>
 
@@ -619,6 +619,9 @@
                     </button>
                     <button onclick="switchRightTab('favorites')" id="tabFavorites" class="hidden sm:inline-block px-3 py-1 text-slate-600 hover:text-slate-900 rounded-lg text-xs font-semibold transition flex-shrink-0">
                         Favorites
+                    </button>
+                    <button onclick="switchRightTab('settings')" id="tabSettings" class="px-2.5 sm:px-3 py-1 text-slate-600 hover:text-slate-900 rounded-lg text-xs font-semibold transition flex-shrink-0">
+                        Settings
                     </button>
                 </div>
 
@@ -983,33 +986,128 @@
                 </p>
             </div>
 
+            <!-- VIEW 5: APP SETTINGS -->
+            <div id="viewSettings" class="hidden p-4 sm:p-6 max-w-2xl mx-auto w-full space-y-4 pb-8">
+                <div>
+                    <h2 class="text-xl font-black text-slate-900 tracking-tight">Settings</h2>
+                    <p class="text-xs text-slate-500 mt-0.5">Manage your business line, dialer audio, AI translation, and full-screen app install.</p>
+                </div>
+
+                <!-- Card 1: Active Line & Account -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Active Caller ID</div>
+                            <div id="settingsActiveLineDisplay" class="text-base font-black text-slate-900 tabular-nums mt-0.5">(346) 688-0017</div>
+                        </div>
+                        <button type="button" onclick="openPurchaseNumberModal()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition">
+                            + Add Line
+                        </button>
+                    </div>
+                    <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-600 font-medium">Call Forwarding Status</span>
+                        <button type="button" onclick="showMobilePane('forwarding')" class="font-bold text-blue-600 hover:underline flex items-center gap-1">
+                            <span id="settingsForwardingDisplay">Configure</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Dialer & Sound Preferences -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-3">
+                    <div class="text-xs font-extrabold text-slate-900">Dialer &amp; Audio</div>
+
+                    <div class="flex items-center justify-between gap-3 py-1">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">Keypad Dial Tones (DTMF)</div>
+                            <div class="text-[11px] text-slate-500">Play telephone tone when pressing digits</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                            <input id="settingsKeypadTonesToggle" type="checkbox" checked onchange="toggleKeypadTones(this.checked)" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">AI Voice Translator</div>
+                            <div class="text-[11px] text-slate-500">Auto English ↔ Spanish live translation</div>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer flex-shrink-0">
+                            <input id="settingsAiTranslatorToggle" type="checkbox" checked onchange="syncAiToggleFromSettings(this.checked)" class="sr-only peer">
+                            <div class="w-11 h-6 bg-slate-300 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                        </label>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2.5 border-t border-slate-100">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">Recent Call History</div>
+                            <div id="settingsRecentCountLabel" class="text-[11px] text-slate-500">0 recent calls stored on device</div>
+                        </div>
+                        <button type="button" onclick="clearRecentCallsHistory()" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold rounded-xl transition">
+                            Clear History
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Full-Screen App Mode (Removes Safari Bottom Bar) -->
+                <div class="bg-gradient-to-r from-[#0b1332] to-[#162854] rounded-2xl p-4 text-white border border-blue-500/30 shadow-sm space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <div class="text-xs font-black text-white">Full-Screen iPhone / Android App</div>
+                            <div class="text-[11px] text-cyan-200 mt-0.5">Add to Home Screen to remove Safari's bottom address bar.</div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="openIosInstallModal()" class="w-full py-2.5 bg-cyan-400 hover:bg-cyan-300 active:scale-98 text-slate-950 font-black text-xs rounded-xl transition">
+                        Open Home Screen Install Guide
+                    </button>
+                </div>
+
+                <!-- Card 4: Website & Sign Out -->
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs space-y-2.5">
+                    <a href="voice.html" class="w-full py-2.5 px-3.5 bg-slate-50 hover:bg-slate-100 text-slate-800 border border-slate-200 rounded-xl text-xs font-bold flex items-center justify-between transition">
+                        <span>Amestx Voice Website</span>
+                        <span class="text-slate-400">amestx.com &rarr;</span>
+                    </a>
+                    <button type="button" onclick="handleLogout()" class="w-full py-2.5 px-3.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
+                        <span>Sign Out of Account</span>
+                    </button>
+                </div>
+            </div>
+
         </main>
     </div>
 
     <!-- Mobile Bottom Navigation Bar (Visible only on screens < 768px) -->
-    <nav class="md:hidden flex items-center justify-around bg-white border-t border-slate-200 min-h-[56px] py-1 flex-shrink-0 z-40 px-2 shadow-lg safe-bottom">
+    <nav class="md:hidden flex items-center justify-around bg-white border-t border-slate-200 min-h-[56px] py-1 flex-shrink-0 z-40 px-1 shadow-lg safe-bottom">
         <!-- Phone / Keypad -->
-        <button id="mobileNavPhone" onclick="showMobilePane('phone')" class="flex flex-col items-center justify-center flex-1 py-1 text-blue-600 font-bold transition">
+        <button id="mobileNavPhone" type="button" onclick="showMobilePane('phone')" class="flex flex-col items-center justify-center flex-1 py-1 text-blue-600 font-bold transition">
             <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
             <span class="text-[10px] mt-0.5">Phone</span>
         </button>
 
         <!-- Text / SMS -->
-        <button id="mobileNavText" onclick="showMobilePane('text')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
+        <button id="mobileNavText" type="button" onclick="showMobilePane('text')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
             <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-            <span class="text-[10px] mt-0.5">Text (SMS)</span>
+            <span class="text-[10px] mt-0.5">Text</span>
         </button>
 
         <!-- Forwarding -->
-        <button id="mobileNavForwarding" onclick="showMobilePane('forwarding')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
+        <button id="mobileNavForwarding" type="button" onclick="showMobilePane('forwarding')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
             <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-            <span class="text-[10px] mt-0.5">Forwarding</span>
+            <span class="text-[10px] mt-0.5">Forward</span>
         </button>
 
         <!-- HUD / Dashboard -->
-        <button id="mobileNavHud" onclick="showMobilePane('hud')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
+        <button id="mobileNavHud" type="button" onclick="showMobilePane('hud')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
             <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
             <span class="text-[10px] mt-0.5">HUD</span>
+        </button>
+
+        <!-- Settings -->
+        <button id="mobileNavSettings" type="button" onclick="showMobilePane('settings')" class="flex flex-col items-center justify-center flex-1 py-1 text-slate-500 font-medium transition">
+            <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            <span class="text-[10px] mt-0.5">Settings</span>
         </button>
     </nav>
 
@@ -1375,7 +1473,7 @@
             }
 
             // Update bottom nav highlighting
-            ['phone', 'text', 'forwarding', 'hud'].forEach(p => {
+            ['phone', 'text', 'forwarding', 'hud', 'settings'].forEach(p => {
                 const btn = document.getElementById(`mobileNav${p.charAt(0).toUpperCase() + p.slice(1)}`);
                 if (btn) {
                     const svg = btn.querySelector('svg');
@@ -1394,6 +1492,7 @@
                     }
                 }
             });
+            if (pane === 'settings') syncSettingsViewUI();
         }
 
         function switchRightTab(tab, triggerMobile = true) {
@@ -1401,7 +1500,7 @@
                 showMobilePane(tab);
                 return;
             }
-            ['hud', 'forwarding', 'favorites', 'text'].forEach(t => {
+            ['hud', 'forwarding', 'favorites', 'text', 'settings'].forEach(t => {
                 const btn = document.getElementById(`tab${t.charAt(0).toUpperCase() + t.slice(1)}`);
                 const view = document.getElementById(`view${t.charAt(0).toUpperCase() + t.slice(1)}`);
                 if (t === tab) {
@@ -1412,6 +1511,7 @@
                     if (view) view.classList.add('hidden');
                 }
             });
+            if (tab === 'settings') syncSettingsViewUI();
         }
 
         window.addEventListener('resize', function() {
@@ -1424,6 +1524,8 @@
         let currentCallLogId = null;
         let dtmfAudioCtx = null;
         let lastDtmfToneTs = 0;
+        let keypadTonesEnabled = localStorage.getItem('amestx_keypad_tones') !== 'false';
+        let recentPopupDismissedFor = '';
         let backspaceHoldTimer = null;
         let backspaceLongPressed = false;
         let serverBridgeRecordings = [];
@@ -1448,6 +1550,7 @@
         }
 
         function playDtmfTone(digit) {
+            if (!keypadTonesEnabled) return;
             const nowMs = Date.now();
             if (nowMs - lastDtmfToneTs < 55) return;
             lastDtmfToneTs = nowMs;
@@ -1484,6 +1587,7 @@
         }
 
         function playSoftClickTone() {
+            if (!keypadTonesEnabled) return;
             try {
                 const ctx = getDtmfAudioContext();
                 if (!ctx) return;
@@ -1585,11 +1689,17 @@
             }
         }
 
-        function setKeypadNumberValue(raw) {
+        function setKeypadNumberValue(raw, showMatches = false) {
             const inp = document.getElementById('keypadNumberInput');
             if (!inp) return;
             inp.value = formatDialDisplay(raw);
             syncKeypadInputVisuals();
+            if (showMatches) {
+                recentPopupDismissedFor = '';
+                updateKeypadRecentPopup();
+            } else {
+                hideKeypadRecentPopup();
+            }
         }
 
         function handleKeypadRawInput(el) {
@@ -1598,7 +1708,9 @@
             if (el.value !== formatted) {
                 el.value = formatted;
             }
+            recentPopupDismissedFor = '';
             syncKeypadInputVisuals();
+            updateKeypadRecentPopup();
         }
 
         function pressDigit(d) {
@@ -1611,7 +1723,9 @@
             const raw = extractDialChars(inp.value);
             if (raw.length >= 20) return;
             inp.value = formatDialDisplay(raw + d);
+            recentPopupDismissedFor = '';
             syncKeypadInputVisuals();
+            updateKeypadRecentPopup();
         }
 
         function clearKeypadDigit() {
@@ -1625,7 +1739,9 @@
             const raw = extractDialChars(inp.value);
             const nextRaw = raw.slice(0, -1);
             inp.value = formatDialDisplay(nextRaw);
+            recentPopupDismissedFor = '';
             syncKeypadInputVisuals();
+            updateKeypadRecentPopup();
         }
 
         function clearAllKeypadDigits() {
@@ -1633,7 +1749,9 @@
             const inp = document.getElementById('keypadNumberInput');
             if (inp) {
                 inp.value = '';
+                recentPopupDismissedFor = '';
                 syncKeypadInputVisuals();
+                hideKeypadRecentPopup();
             }
         }
 
@@ -1768,39 +1886,154 @@
                     badge.classList.add('hidden');
                 }
             }
-            renderKeypadRecentStrip();
+            updateKeypadRecentPopup();
             syncKeypadInputVisuals();
+            syncSettingsViewUI();
         }
 
-        function renderKeypadRecentStrip() {
-            const strip = document.getElementById('keypadRecentStrip');
-            if (!strip) return;
-            const list = getRecentCalls();
-            // Deduplicate by normalized digits for quick-redial chips
-            const seen = new Set();
-            const uniqueRecent = [];
-            for (const item of list) {
-                const key = (item.number || '').replace(/\D/g, '').slice(-10);
-                if (key && !seen.has(key)) {
-                    seen.add(key);
-                    uniqueRecent.push(item);
+        function normalizeUsTenDigits(raw) {
+            const d = String(raw || '').replace(/\D/g, '');
+            if (d.length === 11 && d.startsWith('1')) return d.slice(1);
+            return d;
+        }
+
+        function highlightMatchedDigits(formattedStr, typedDigits) {
+            if (!typedDigits) return escapeHtml(formattedStr);
+            const cleanTarget = normalizeUsTenDigits(formattedStr);
+            const matchIdx = cleanTarget.indexOf(typedDigits);
+            if (matchIdx === -1) return escapeHtml(formattedStr);
+            let digitPos = 0;
+            let out = '';
+            for (let i = 0; i < formattedStr.length; i++) {
+                const ch = formattedStr[i];
+                if (/\d/.test(ch)) {
+                    const inMatch = digitPos >= matchIdx && digitPos < matchIdx + typedDigits.length;
+                    out += inMatch ? `<span class="text-blue-600">${escapeHtml(ch)}</span>` : escapeHtml(ch);
+                    digitPos++;
+                } else {
+                    out += escapeHtml(ch);
                 }
-                if (uniqueRecent.length >= 4) break;
             }
-            if (uniqueRecent.length === 0) {
-                strip.classList.add('hidden');
-                strip.innerHTML = '';
+            return out;
+        }
+
+        function hideKeypadRecentPopup(rememberCurrent = false) {
+            const popup = document.getElementById('keypadRecentPopup');
+            if (rememberCurrent) {
+                const inp = document.getElementById('keypadNumberInput');
+                recentPopupDismissedFor = normalizeUsTenDigits(inp ? inp.value : '');
+            }
+            if (popup) {
+                popup.classList.add('hidden');
+                popup.innerHTML = '';
+            }
+        }
+
+        function updateKeypadRecentPopup() {
+            const popup = document.getElementById('keypadRecentPopup');
+            const inp = document.getElementById('keypadNumberInput');
+            if (!popup || !inp) return;
+
+            const typedDigits = normalizeUsTenDigits(inp.value);
+            if (!typedDigits || typedDigits.length === 0 || typedDigits === recentPopupDismissedFor) {
+                hideKeypadRecentPopup(false);
                 return;
             }
-            strip.classList.remove('hidden');
-            strip.innerHTML = `<span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider flex-shrink-0">Recent:</span>` + uniqueRecent.map(item => {
-                const safeNum = escapeHtml(item.number);
-                const disp = escapeHtml(formatDialDisplay(item.display || item.number));
-                return `<button type="button" onclick="loadRecentIntoKeypad('${safeNum}')" class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-blue-50 active:bg-blue-100 border border-slate-200 hover:border-blue-300 text-[11px] font-bold text-slate-700 hover:text-blue-700 whitespace-nowrap flex-shrink-0 transition tabular-nums" title="Tap to fill ${disp}">
-                    <span class="text-blue-500">↺</span>
-                    <span>${disp}</span>
-                </button>`;
-            }).join('');
+
+            const list = getRecentCalls();
+            const seen = new Set();
+            const matches = [];
+            for (const item of list) {
+                const num10 = normalizeUsTenDigits(item.number || item.display);
+                if (!num10 || seen.has(num10)) continue;
+                // Don't pop up if the user has already typed this exact complete number
+                if (num10 === typedDigits) continue;
+                const isMatch = num10.startsWith(typedDigits) || (typedDigits.length >= 3 && num10.includes(typedDigits));
+                if (isMatch) {
+                    seen.add(num10);
+                    matches.push({ item, num10 });
+                }
+                if (matches.length >= 3) break;
+            }
+
+            if (matches.length === 0) {
+                hideKeypadRecentPopup(false);
+                return;
+            }
+
+            popup.classList.remove('hidden');
+            popup.innerHTML = `
+                <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Recent Match</span>
+                    <button type="button" onclick="hideKeypadRecentPopup(true)" class="text-xs font-bold text-slate-400 hover:text-slate-700 px-1 leading-none" aria-label="Dismiss suggestions">&times;</button>
+                </div>
+                <div class="divide-y divide-slate-100">
+                    ${matches.map(({ item }) => {
+                        const safeNum = escapeHtml(item.number);
+                        const disp = formatDialDisplay(item.display || item.number);
+                        const highlighted = highlightMatchedDigits(disp, typedDigits);
+                        const timeTxt = escapeHtml(formatRelativeCallTime(item.timestamp));
+                        return `
+                            <div class="px-3 py-2.5 flex items-center justify-between gap-2 bg-white hover:bg-blue-50/60 transition">
+                                <button type="button" onclick="selectRecentPopupSuggestion('${safeNum}', false)" class="flex items-center gap-2.5 min-w-0 flex-1 text-left">
+                                    <span class="w-7 h-7 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-sm font-black flex-shrink-0">↺</span>
+                                    <div class="min-w-0">
+                                        <div class="text-base font-extrabold text-slate-900 tabular-nums truncate">${highlighted}</div>
+                                        <div class="text-[10px] text-slate-400 font-medium">${timeTxt}</div>
+                                    </div>
+                                </button>
+                                <button type="button" onclick="selectRecentPopupSuggestion('${safeNum}', true)" class="w-9 h-9 rounded-full bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-white flex items-center justify-center shadow-xs flex-shrink-0 transition" title="Call ${escapeHtml(disp)}" aria-label="Call ${escapeHtml(disp)}">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 00-1.01.24l-2.2 2.2a15.053 15.053 0 01-6.59-6.59l2.2-2.21a.96.96 0 00.25-1.01A11.36 11.36 0 018.5 3.93c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.55c0-.55-.45-1-.99-1z"/></svg>
+                                </button>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function selectRecentPopupSuggestion(num, autoDial = false) {
+            setKeypadNumberValue(num, false);
+            playSoftClickTone();
+            if (autoDial) {
+                makeCallFromKeypad();
+            }
+        }
+
+        function toggleKeypadTones(enabled) {
+            keypadTonesEnabled = !!enabled;
+            try { localStorage.setItem('amestx_keypad_tones', keypadTonesEnabled ? 'true' : 'false'); } catch (e) {}
+            if (keypadTonesEnabled) playDtmfTone('5');
+            showNotification(keypadTonesEnabled ? '🔊 Keypad dial tones ON' : '🔇 Keypad dial tones muted');
+        }
+
+        function syncAiToggleFromSettings(enabled) {
+            const mainToggle = document.getElementById('aiVoiceToggleSwitch');
+            if (mainToggle) mainToggle.checked = !!enabled;
+            toggleLiveVoiceTranslator(!!enabled);
+        }
+
+        function syncSettingsViewUI() {
+            const activeLine = getActiveCallerId();
+            const lineEl = document.getElementById('settingsActiveLineDisplay');
+            if (lineEl) lineEl.textContent = formatDialDisplay(activeLine.phone) || activeLine.friendly;
+
+            const fwdEl = document.getElementById('settingsForwardingDisplay');
+            if (fwdEl) {
+                fwdEl.textContent = (fwdState.enabled && fwdState.phone) ? `ON → ${formatDialDisplay(fwdState.phone)}` : 'Not Configured';
+            }
+
+            const tonesTog = document.getElementById('settingsKeypadTonesToggle');
+            if (tonesTog) tonesTog.checked = keypadTonesEnabled;
+
+            const aiTog = document.getElementById('settingsAiTranslatorToggle');
+            if (aiTog) aiTog.checked = liveTranslatorEnabled;
+
+            const recCount = document.getElementById('settingsRecentCountLabel');
+            if (recCount) {
+                const count = getRecentCalls().length;
+                recCount.textContent = count === 1 ? '1 recent call stored on device' : `${count} recent calls stored on device`;
+            }
         }
 
         function loadRecentIntoKeypad(num, autoDial = false) {
@@ -2105,7 +2338,7 @@
                 renderRecordingsList();
                 fetchServerRecordings(false);
             } else if (tab === 'keypad') {
-                renderKeypadRecentStrip();
+                updateKeypadRecentPopup();
                 syncKeypadInputVisuals();
             }
         }
@@ -2138,9 +2371,10 @@
             document.addEventListener('touchstart', unlockAudio, { capture: true, passive: true });
             document.addEventListener('pointerdown', unlockAudio, { capture: true, passive: true });
 
-            // 4. Sync initial recent calls badge, quick-redial strip, and keypad button state
+            // 4. Sync initial recent calls badge, keypad state & settings
             updateCallsBadgeAndQuickStrip();
             syncKeypadInputVisuals();
+            syncSettingsViewUI();
         }
 
         function toggleTranscribeMode() {
@@ -2204,6 +2438,8 @@
             const dot = document.getElementById('voiceModeDot');
             const aiTog = document.getElementById('aiBridgeToggle');
             if (aiTog) aiTog.checked = liveTranslatorEnabled;
+            const settingsAiTog = document.getElementById('settingsAiTranslatorToggle');
+            if (settingsAiTog) settingsAiTog.checked = liveTranslatorEnabled;
 
             if (liveTranslatorEnabled) {
                 if (lbl) lbl.textContent = 'AI Translator: ON';
