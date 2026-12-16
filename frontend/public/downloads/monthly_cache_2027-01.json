@@ -1,73 +1,5 @@
 [
   {
-    "csj": "5000-00-384",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 181",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 624995.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-384"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223362",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-384%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-384%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-375",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 98",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772272.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-375"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223353",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-375%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-375%20Plans.pdf"
-  },
-  {
-    "csj": "1437-01-045",
-    "county": "Bexar",
-    "highway": "FM 1346",
-    "projectName": "FM 1346; 1437-01-045; LOSA",
-    "projectDescription": "Design and Construct Traffic Signal.",
-    "projectType": "Traffic Signal Improvements",
-    "typeOfWork": "Traffic Signal Improvements",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00225467",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bexar%201437-01-045%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bexar%201437-01-045%20Plans.pdf",
-    "estimate": 451856.0,
-    "letDate": "01/10/2027",
-    "subCSJs": [
-      "1437-01-045"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "6513-45-001",
     "county": "Gray",
     "highway": "SH0070",
@@ -75,13 +7,13 @@
     "projectDescription": "FY 27 District Wide LRA",
     "projectType": "LIMESTONE ROCK ASPHALT",
     "typeOfWork": "LIMESTONE ROCK ASPHALT",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225555",
     "contractNumber": "1274213",
     "projectId": "A00225555",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Gray%206513-45-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Gray%206513-45-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Gray%206513-45-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Gray%206513-45-001%20Plans.pdf",
     "estimate": 1408564.15,
     "letDate": "01/07/2027",
     "subCSJs": [
@@ -191,29 +123,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-368",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 91",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-368"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223346",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-368%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-368%20Plans.pdf"
-  },
-  {
     "csj": "0914-00-518",
     "county": "Travis",
     "highway": "Various",
@@ -235,29 +144,6 @@
     "projectId": "A00197381",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Travis%200914-00-518%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Travis%200914-00-518%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-302",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 16",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-302"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223263",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-302%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-302%20Plans.pdf"
   },
   {
     "csj": "6509-38-001",
@@ -283,29 +169,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Jefferson%206509-38-001%20Plans.pdf"
   },
   {
-    "csj": "0909-22-200",
-    "county": "McLennan",
-    "highway": "Various",
-    "projectName": "TNR | Waco Transit Systems",
-    "projectDescription": "Introduce Micro-Transit",
-    "projectType": "Transit",
-    "typeOfWork": "Transit",
-    "estimate": 178670.3,
-    "letDate": "01/01/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0909-22-200"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Transfer to Other Agency",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00201146",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/McLennan%200909-22-200%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/McLennan%200909-22-200%20Plans.pdf"
-  },
-  {
     "csj": "6502-86-001",
     "county": "Harris",
     "highway": "FM0529",
@@ -327,29 +190,6 @@
     "projectId": "A00222010",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Harris%206502-86-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Harris%206502-86-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-365",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 87",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-365"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223343",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-365%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-365%20Plans.pdf"
   },
   {
     "csj": "6513-80-001",
@@ -410,13 +250,13 @@
       "6510-01-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224113",
     "contractNumber": "1274210",
     "projectId": "A00224113",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Medina%206510-01-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Medina%206510-01-001%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Medina%206510-01-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Medina%206510-01-001%20Plans.pdf"
   },
   {
     "csj": "0910-00-151",
@@ -440,74 +280,6 @@
     "projectId": "A00210301",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Smith%200910-00-151%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Smith%200910-00-151%20Plans.pdf"
-  },
-  {
-    "csj": "6512-88-001",
-    "county": "Hunt",
-    "highway": "IH0030",
-    "projectName": "Sweeping-Hunt Co.",
-    "projectDescription": "Cleaning and Sweeping in Hunt Co.",
-    "projectType": "CLEANING AND SWEEPING HIGHWAYS",
-    "typeOfWork": "CLEANING AND SWEEPING HIGHWAYS",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00225174",
-    "contractNumber": "",
-    "projectId": "A00225174",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Hunt%206512-88-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Hunt%206512-88-001%20Plans.pdf",
-    "estimate": 140000.0,
-    "letDate": "01/21/2027",
-    "subCSJs": [
-      "6512-88-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0068-12-014",
-    "county": "Dawson",
-    "highway": "US 87",
-    "projectName": "IH27 FedEarmark FS on US87",
-    "projectDescription": "IH 27 route study along US 87 in Lamesa",
-    "projectType": "Engineering Design/Study",
-    "typeOfWork": "Engineering Design/Study",
-    "estimate": 997753.7,
-    "letDate": "01/05/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0068-12-014"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00221568",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Dawson%200068-12-014%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Dawson%200068-12-014%20Plans.pdf"
-  },
-  {
-    "csj": "5500-00-153",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "FM 1875 Wildbloom Section 2",
-    "projectDescription": "Turn Lane",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 8512.57,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5500-00-153"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00222473",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205500-00-153%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205500-00-153%20Plans.pdf"
   },
   {
     "csj": "0227-06-033",
@@ -556,30 +328,17 @@
     "contractNumber": "1273020",
     "projectId": "A00211474",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Llano%200700-04-056%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-336",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 54",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773882.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-336"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223302",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-336%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-336%20Plans.pdf"
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Vol.1%20Plans.pdf",
+    "planVolumes": [
+      {
+        "title": "Llano 0700-04-056 Vol.1 Plans.pdf",
+        "url": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Vol.1%20Plans.pdf"
+      },
+      {
+        "title": "Llano 0700-04-056 Vol.2 Plans.pdf",
+        "url": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Vol.2%20Plans.pdf"
+      }
+    ]
   },
   {
     "csj": "6513-17-001",
@@ -602,29 +361,6 @@
       "6513-17-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "0907-00-241",
-    "county": "Tom Green",
-    "highway": "Various",
-    "projectName": "Districtwide CPM Scheduling",
-    "projectDescription": "CPM Scheduling",
-    "projectType": "Engineering Design/Study",
-    "typeOfWork": "Engineering Design/Study",
-    "estimate": 200000.0,
-    "letDate": "01/01/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0907-00-241"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00212487",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Tom%20Green%200907-00-241%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Tom%20Green%200907-00-241%20Plans.pdf"
   },
   {
     "csj": "0054-06-109",
@@ -653,29 +389,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brown%200054-06-109%20Plans.pdf"
   },
   {
-    "csj": "5000-00-333",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 51",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773326.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-333"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223299",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-333%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-333%20Plans.pdf"
-  },
-  {
     "csj": "6512-65-001",
     "county": "Palo Pinto",
     "highway": "IH0020",
@@ -696,29 +409,6 @@
       "6512-65-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-313",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 27",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-313"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223276",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-313%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-313%20Plans.pdf"
   },
   {
     "csj": "6510-29-001",
@@ -780,59 +470,13 @@
       "6510-10-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224122",
     "contractNumber": "1274013",
     "projectId": "A00224122",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Uvalde%206510-10-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Uvalde%206510-10-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-310",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 24",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-310"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223272",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-310%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-310%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-306",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 20",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-306"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223268",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-306%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-306%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Uvalde%206510-10-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Uvalde%206510-10-001%20Plans.pdf"
   },
   {
     "csj": "6487-46-001",
@@ -872,36 +516,13 @@
       "6512-37-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224844",
     "contractNumber": "1274008",
     "projectId": "A00224844",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bell%206512-37-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bell%206512-37-001%20Plans.pdf"
-  },
-  {
-    "csj": "0079-02-059",
-    "county": "Comanche",
-    "highway": "US 67",
-    "projectName": "Comanche Co Courthouse Restoration LOSA",
-    "projectDescription": "Removal of existing parallel parking, replace with curb & gutter, sidewalk, and pedestrian rail",
-    "projectType": "Removal And/Or Replacement And/Or Disposal",
-    "typeOfWork": "Removal And/Or Replacement And/Or Disposal",
-    "estimate": 240000.0,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0079-02-059"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00216598",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Comanche%200079-02-059%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Comanche%200079-02-059%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Bell%206512-37-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Bell%206512-37-001%20Plans.pdf"
   },
   {
     "csj": "0001-04-109",
@@ -972,52 +593,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-378",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 163",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 375858.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-378"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223356",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-378%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-378%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-353",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 71",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772520.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-353"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223331",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-353%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-353%20Plans.pdf"
-  },
-  {
     "csj": "6508-48-001",
     "county": "Hall",
     "highway": "US0287",
@@ -1062,52 +637,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-318",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 32",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 445213.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-318"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223281",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-318%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-318%20Plans.pdf"
-  },
-  {
-    "csj": "0915-12-605",
-    "county": "Bexar",
-    "highway": "FRATT RD",
-    "projectName": "CS: 0915-12-605; RH",
-    "projectDescription": "INSTALL RAILROAD SIGNAL WITH GATES ON FRATT RD AT UPRR DOT 414 054B",
-    "projectType": "Railroad Crossing Improvements",
-    "typeOfWork": "Railroad Crossing Improvements",
-    "estimate": 250000.0,
-    "letDate": "01/29/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0915-12-605"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00065052",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Bexar%200915-12-605%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Bexar%200915-12-605%20Plans.pdf"
-  },
-  {
     "csj": "6491-32-001",
     "county": "Chambers",
     "highway": "IH0010",
@@ -1145,59 +674,13 @@
       "6510-11-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224123",
     "contractNumber": "1274202",
     "projectId": "A00224123",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Wilson%206510-11-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Wilson%206510-11-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-372",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 95",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773883.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-372"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223350",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-372%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-372%20Plans.pdf"
-  },
-  {
-    "csj": "0912-73-248",
-    "county": "Galveston",
-    "highway": "Various",
-    "projectName": "Various League City Signal Improvements",
-    "projectDescription": "Construction of traffic signal improvements at various locations, including installing upgraded signal heads with reflective back plates, pedestrian crosswalk push buttons, and countdown LED lamps",
-    "projectType": "Traffic Signal Improvements",
-    "typeOfWork": "Traffic Signal Improvements",
-    "estimate": 1587712.0,
-    "letDate": "01/15/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0912-73-248"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213005",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Galveston%200912-73-248%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Galveston%200912-73-248%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Wilson%206510-11-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Wilson%206510-11-001%20Plans.pdf"
   },
   {
     "csj": "1062-02-030",
@@ -1246,52 +729,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Ector%200906-00-296%20Plans.pdf"
   },
   {
-    "csj": "5000-00-362",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 84",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772210.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-362"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223340",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-362%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-362%20Plans.pdf"
-  },
-  {
-    "csj": "5500-00-152",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "FM 1484 Pinara Pines",
-    "projectDescription": "Turn Lanes",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 9814.0,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5500-00-152"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00222472",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205500-00-152%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205500-00-152%20Plans.pdf"
-  },
-  {
     "csj": "6502-40-001",
     "county": "Kaufman",
     "highway": "SH0034",
@@ -1313,52 +750,6 @@
     "projectId": "A00221784",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Kaufman%206502-40-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Kaufman%206502-40-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-343",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 61",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772706.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-343"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223321",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-343%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-343%20Plans.pdf"
-  },
-  {
-    "csj": "0912-72-780",
-    "county": "Harris",
-    "highway": "Various",
-    "projectName": "82 Westheimer Boost Corridor",
-    "projectDescription": "Develop the 82 Westheimer High Frequency Route as a Boost Corridor (Federal Community Project Funding Appropriated and Allocated by Congress from the General Fund for Transit Infrastructure Grants)",
-    "projectType": "Transit",
-    "typeOfWork": "Transit",
-    "estimate": 48329600.0,
-    "letDate": "01/15/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0912-72-780"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Transfer to Other Agency",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00206598",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%200912-72-780%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%200912-72-780%20Plans.pdf"
   },
   {
     "csj": "6509-76-001",
@@ -1397,13 +788,13 @@
       "6512-36-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224843",
     "contractNumber": "1274211",
     "projectId": "A00224843",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/McLennan%206512-36-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/McLennan%206512-36-001%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/McLennan%206512-36-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/McLennan%206512-36-001%20Plans.pdf"
   },
   {
     "csj": "6513-77-001",
@@ -1426,29 +817,6 @@
       "6513-77-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "0914-04-337",
-    "county": "Travis",
-    "highway": "TOVAR ST",
-    "projectName": "South Pleasant Valley Rd - Schematic",
-    "projectDescription": "Realign/reconstruct existing Bradshaw Rd to new South Pleasant Valley to be four-lane divided, add turn lanes on FM 1327",
-    "projectType": "Construct New Roadway Lanes",
-    "typeOfWork": "Construct New Roadway Lanes",
-    "estimate": 30000000.0,
-    "letDate": "01/01/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0914-04-337"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00183008",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Travis%200914-04-337%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Travis%200914-04-337%20Plans.pdf"
   },
   {
     "csj": "0085-01-053",
@@ -1497,73 +865,6 @@
     "projectId": "A00060703",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Bastrop%200265-03-042%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Bastrop%200265-03-042%20Plans.pdf"
-  },
-  {
-    "csj": "6513-08-001",
-    "county": "Hunt",
-    "highway": "IH0030",
-    "projectName": "On Call Pothole-Hunt Co. FY27",
-    "projectDescription": "On Call Pothole Repair in Hunt and Rains counties.",
-    "projectType": "POTHOLE REPAIR",
-    "typeOfWork": "POTHOLE REPAIR",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00225299",
-    "contractNumber": "",
-    "projectId": "A00225299",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Hunt%206513-08-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Hunt%206513-08-001%20Plans.pdf",
-    "estimate": 125000.0,
-    "letDate": "01/21/2027",
-    "subCSJs": [
-      "6513-08-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-300",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 14",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-300"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223261",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-300%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-300%20Plans.pdf"
-  },
-  {
-    "csj": "0398-01-048",
-    "county": "Bosque",
-    "highway": "FM 56",
-    "projectName": "NONLET|FM 56|SH 22 to FM2114",
-    "projectDescription": "Install private driveways and signage",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00225438",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bosque%200398-01-048%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bosque%200398-01-048%20Plans.pdf",
-    "estimate": 100.0,
-    "letDate": "01/01/2027",
-    "subCSJs": [
-      "0398-01-048"
-    ],
-    "subCSJCount": 1
   },
   {
     "csj": "6510-06-001",
@@ -1683,29 +984,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-341",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 59",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 768552.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-341"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223319",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-341%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-341%20Plans.pdf"
-  },
-  {
     "csj": "6509-74-001",
     "county": "Marion",
     "highway": "SH0049",
@@ -1748,52 +1026,6 @@
       "6509-79-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-329",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 47",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774317.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-329"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223295",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-329%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-329%20Plans.pdf"
-  },
-  {
-    "csj": "6512-20-001",
-    "county": "Bowie",
-    "highway": "US0059",
-    "projectName": "CO Prefab Pavement Markings",
-    "projectDescription": "Callout Prefabricated Pavement Markings (Handwork) Task #19I19714",
-    "projectType": "PAVEMENT MARKINGS",
-    "typeOfWork": "PAVEMENT MARKINGS",
-    "estimate": 250000.0,
-    "letDate": "01/14/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "6512-20-001"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00224817",
-    "contractNumber": "",
-    "projectId": "A00224817",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bowie%206512-20-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bowie%206512-20-001%20Plans.pdf"
   },
   {
     "csj": "0179-02-092",
@@ -1862,29 +1094,6 @@
       "6510-33-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-356",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 74",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 768552.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-356"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223334",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-356%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-356%20Plans.pdf"
   },
   {
     "csj": "6514-16-001",
@@ -1956,29 +1165,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brazoria%200598-02-133%20Plans.pdf"
   },
   {
-    "csj": "5000-00-383",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 175",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 624995.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-383"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223361",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-383%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-383%20Plans.pdf"
-  },
-  {
     "csj": "6506-26-001",
     "county": "Kaufman",
     "highway": "US0080",
@@ -2046,52 +1232,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-314",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 28",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 445213.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-314"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223277",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-314%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-314%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-309",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 23",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-309"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223271",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-309%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-309%20Plans.pdf"
-  },
-  {
     "csj": "6508-60-001",
     "county": "Dallas",
     "highway": "IH 635",
@@ -2139,98 +1279,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Smith%200910-00-170%20Plans.pdf"
   },
   {
-    "csj": "5000-00-346",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 64",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 770350.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-346"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223324",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-346%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-346%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-322",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 36",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-322"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223285",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-322%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-322%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-307",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 21",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-307"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223269",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-307%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-307%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-347",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 65",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772520.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-347"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223325",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-347%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-347%20Plans.pdf"
-  },
-  {
     "csj": "6510-03-001",
     "county": "Atascosa",
     "highway": "IH0037",
@@ -2245,13 +1293,13 @@
       "6510-03-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224115",
     "contractNumber": "1274007",
     "projectId": "A00224115",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Atascosa%206510-03-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Atascosa%206510-03-001%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Atascosa%206510-03-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Atascosa%206510-03-001%20Plans.pdf"
   },
   {
     "csj": "6502-78-001",
@@ -2321,52 +1369,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-369",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 92",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-369"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223347",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-369%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-369%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-292",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 6",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772333.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-292"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223252",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-292%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-292%20Plans.pdf"
-  },
-  {
     "csj": "6514-17-001",
     "county": "Brown",
     "highway": "US0183",
@@ -2411,29 +1413,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-330",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 48",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772272.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-330"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223296",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-330%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-330%20Plans.pdf"
-  },
-  {
     "csj": "1685-05-141",
     "county": "Harris",
     "highway": "SH 6",
@@ -2455,52 +1434,6 @@
     "projectId": "A00195906",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%201685-05-141%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%201685-05-141%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-364",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 86",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772643.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-364"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223342",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-364%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-364%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-317",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 31",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 445213.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-317"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223280",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-317%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-317%20Plans.pdf"
   },
   {
     "csj": "6509-73-001",
@@ -2589,13 +1522,13 @@
       "6496-57-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00219450",
     "contractNumber": "1274214",
     "projectId": "A00219450",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Blanco%206496-57-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Blanco%206496-57-001%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Blanco%206496-57-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Blanco%206496-57-001%20Plans.pdf"
   },
   {
     "csj": "6494-84-001",
@@ -2621,29 +1554,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Brown%206494-84-001%20Plans.pdf"
   },
   {
-    "csj": "5000-00-354",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 72",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772706.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-354"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223332",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-354%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-354%20Plans.pdf"
-  },
-  {
     "csj": "6512-51-001",
     "county": "El Paso",
     "highway": "IH0010",
@@ -2664,29 +1574,6 @@
       "6512-51-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-380",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 165",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1528420.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-380"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223358",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-380%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-380%20Plans.pdf"
   },
   {
     "csj": "6513-06-001",
@@ -2825,52 +1712,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-325",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 42",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774566.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-325"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223288",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-325%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-325%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-303",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 17",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 445213.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-303"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223264",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-303%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-303%20Plans.pdf"
-  },
-  {
     "csj": "6509-78-001",
     "county": "Bowie",
     "highway": "US0259",
@@ -2938,29 +1779,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Taylor%200908-00-135%20Plans.pdf"
   },
   {
-    "csj": "5000-00-337",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 55",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 768737.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-337"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223315",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-337%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-337%20Plans.pdf"
-  },
-  {
     "csj": "6510-05-001",
     "county": "Bandera",
     "highway": "SH0016",
@@ -2982,29 +1800,6 @@
     "projectId": "A00224117",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bandera%206510-05-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bandera%206510-05-001%20Plans.pdf"
-  },
-  {
-    "csj": "5500-00-151",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "SH 99 West Road at Grand Parkway Tollway",
-    "projectDescription": "Deceleration Lane",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 6628.0,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5500-00-151"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00222429",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205500-00-151%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205500-00-151%20Plans.pdf"
   },
   {
     "csj": "1685-02-058",
@@ -3029,52 +1824,6 @@
     "projectId": "A00207026",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%201685-02-058%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%201685-02-058%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-371",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 94",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-371"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223349",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-371%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-371%20Plans.pdf"
-  },
-  {
-    "csj": "0015-04-093",
-    "county": "Bell",
-    "highway": "SS 290",
-    "projectName": "LOSA | SS 290 | Zenith to Welton",
-    "projectDescription": "Construct 8' sidewalk as part of a larger trail network",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "estimate": 419690.0,
-    "letDate": "01/01/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0015-04-093"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00220504",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bell%200015-04-093%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bell%200015-04-093%20Plans.pdf"
   },
   {
     "csj": "6508-15-001",
@@ -3122,75 +1871,6 @@
     "projectId": "A00215440",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Panola%200063-04-069%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Panola%200063-04-069%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-297",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 11",
-    "projectDescription": "Install 12 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1135083.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-297"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223258",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-297%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-297%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-334",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 52",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774380.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-334"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223300",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-334%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-334%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-351",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 69",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 767870.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-351"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223329",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-351%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-351%20Plans.pdf"
   },
   {
     "csj": "6496-48-001",
@@ -3260,51 +1940,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "2079-02-010",
-    "county": "Wise",
-    "highway": "FM 3433",
-    "projectName": "FM 3433 HEB",
-    "projectDescription": "This is for the donation of a signal at the intersection of FM 3433 and the access driveway for HEB/Urgent Care",
-    "projectType": "Install Traffic Signal",
-    "typeOfWork": "Install Traffic Signal",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00225463",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Wise%202079-02-010%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Wise%202079-02-010%20Plans.pdf",
-    "estimate": 352547.5,
-    "letDate": "01/04/2027",
-    "subCSJs": [
-      "2079-02-010"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-385",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 187",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 538687.5,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-385"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223363",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-385%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-385%20Plans.pdf"
-  },
-  {
     "csj": "6496-54-001",
     "county": "Travis",
     "highway": "IH0035",
@@ -3327,280 +1962,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-374",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 97",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 767870.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-374"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223352",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-374%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-374%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-294",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 8",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1862485.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-294"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223255",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-294%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-294%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-335",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 53",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774503.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-335"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223301",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-335%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-335%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-381",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 167",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1528420.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-381"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223359",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-381%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-381%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-359",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 78",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772272.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-359"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223337",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-359%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-359%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-345",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 63",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772272.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-345"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223323",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-345%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-345%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-323",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 37",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772520.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-323"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223286",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-323%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-323%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-349",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 67",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773450.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-349"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223327",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-349%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-349%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-327",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 45",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773387.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-327"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223292",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-327%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-327%20Plans.pdf"
-  },
-  {
-    "csj": "0291-06-065",
-    "county": "Bandera",
-    "highway": "SH 16",
-    "projectName": "SH 16: 0291-06-065; LOSA",
-    "projectDescription": "Construct Sidewalks, Curbs, Ramps, and Lighting on SH 16 and SH 173",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00225314",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bandera%200291-06-065%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bandera%200291-06-065%20Plans.pdf",
-    "estimate": 275000.0,
-    "letDate": "01/05/2027",
-    "subCSJs": [
-      "0291-06-065"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6496-46-001",
-    "county": "Comanche",
-    "highway": "US0067",
-    "projectName": "BRIDGE AND CONCRETE REPAIR (CALLOUT)",
-    "projectDescription": "BRIDGE AND CONCRETE REPAIR (CALL-OUT)",
-    "projectType": "BRIDGE REPAIR",
-    "typeOfWork": "BRIDGE REPAIR",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00219434",
-    "contractNumber": "",
-    "projectId": "A00219434",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Comanche%206496-46-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Comanche%206496-46-001%20Plans.pdf",
-    "estimate": 900000.0,
-    "letDate": "01/15/2027",
-    "subCSJs": [
-      "6496-46-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-370",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 93",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-370"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223348",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-370%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-370%20Plans.pdf"
-  },
-  {
     "csj": "6513-51-001",
     "county": "Nolan",
     "highway": "IH0020",
@@ -3608,13 +1969,13 @@
     "projectDescription": "FY27 West TxDOT Region Road and Brine Salt",
     "projectType": "WINTER WEATHER MATERIAL",
     "typeOfWork": "WINTER WEATHER MATERIAL",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225565",
     "contractNumber": "1274208",
     "projectId": "A00225565",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Nolan%206513-51-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Nolan%206513-51-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Nolan%206513-51-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Nolan%206513-51-001%20Plans.pdf",
     "estimate": 1515000.0,
     "letDate": "01/07/2027",
     "subCSJs": [
@@ -3646,7 +2007,7 @@
     "contractNumber": "1273201",
     "projectId": "A00212129",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Williamson%200440-05-015%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Williamson%200440-05-015%20Plans.pdf"
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Williamson%200440-05-015%20Part%202%20Plans.pdf"
   },
   {
     "csj": "6508-62-001",
@@ -3672,29 +2033,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Houston%206508-62-001%20Plans.pdf"
   },
   {
-    "csj": "5000-00-366",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 89",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-366"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223344",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-366%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-366%20Plans.pdf"
-  },
-  {
     "csj": "6514-15-001",
     "county": "Karnes",
     "highway": "US0181",
@@ -3715,29 +2053,6 @@
       "6514-15-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-289",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 3",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1549987.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-289"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223249",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-289%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-289%20Plans.pdf"
   },
   {
     "csj": "6511-34-001",
@@ -3809,52 +2124,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Jack%200249-07-072%20Plans.pdf"
   },
   {
-    "csj": "5000-00-296",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 10",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 624995.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-296"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223257",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-296%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-296%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-352",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 70",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 770970.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-352"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223330",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-352%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-352%20Plans.pdf"
-  },
-  {
     "csj": "0045-19-066",
     "county": "Grayson",
     "highway": "US 82",
@@ -3878,97 +2147,6 @@
     "projectId": "A00215355",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Grayson%200045-19-066%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Grayson%200045-19-066%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-367",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 90",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 865000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-367"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223345",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-367%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-367%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-288",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 2",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1549987.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-288"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223248",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-288%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-288%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-376",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 99",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773636.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-376"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223354",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-376%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-376%20Plans.pdf"
-  },
-  {
-    "csj": "6510-67-001",
-    "county": "Howard",
-    "highway": "IH0020",
-    "projectName": "Call Out Traffic Control Interstate",
-    "projectDescription": "Call Out Traffic Control Services",
-    "projectType": "TRAFFIC CONTROL SERVICES",
-    "typeOfWork": "TRAFFIC CONTROL SERVICES",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00224274",
-    "contractNumber": "",
-    "projectId": "A00224274",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Howard%206510-67-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Howard%206510-67-001%20Plans.pdf",
-    "estimate": 750000.0,
-    "letDate": "01/05/2027",
-    "subCSJs": [
-      "6510-67-001"
-    ],
-    "subCSJCount": 1
   },
   {
     "csj": "0111-08-130",
@@ -3995,28 +2173,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brazoria%200111-08-130%20Plans.pdf"
   },
   {
-    "csj": "6512-89-001",
-    "county": "Fannin",
-    "highway": "SH0121",
-    "projectName": "Culvert Replacement-Fannin Co.",
-    "projectDescription": "Culvert Replacement in Fannin Co.",
-    "projectType": "CULVERT REPLACEMENT",
-    "typeOfWork": "CULVERT REPLACEMENT",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00225175",
-    "contractNumber": "",
-    "projectId": "A00225175",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Fannin%206512-89-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Fannin%206512-89-001%20Plans.pdf",
-    "estimate": 206607.0,
-    "letDate": "01/21/2027",
-    "subCSJs": [
-      "6512-89-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "6512-80-001",
     "county": "Refugio",
     "highway": "US0077",
@@ -4037,29 +2193,6 @@
       "6512-80-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-298",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 12",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-298"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223259",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-298%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-298%20Plans.pdf"
   },
   {
     "csj": "6508-14-001",
@@ -4122,13 +2255,13 @@
       "6512-35-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224842",
     "contractNumber": "1274201",
     "projectId": "A00224842",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Falls%206512-35-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Falls%206512-35-001%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Falls%206512-35-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Falls%206512-35-001%20Plans.pdf"
   },
   {
     "csj": "0914-00-510",
@@ -4245,52 +2378,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Rusk%200594-03-029%20Plans.pdf"
   },
   {
-    "csj": "5000-00-304",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 18",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-304"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223265",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-304%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-304%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-361",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 82",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774317.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-361"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223339",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-361%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-361%20Plans.pdf"
-  },
-  {
     "csj": "6510-71-001",
     "county": "Grayson",
     "highway": "FM0121",
@@ -4336,29 +2423,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-382",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 170",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1528420.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-382"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223360",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-382%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-382%20Plans.pdf"
-  },
-  {
     "csj": "6513-05-001",
     "county": "Titus",
     "highway": "IH0030",
@@ -4366,65 +2430,19 @@
     "projectDescription": "FY27 North East TxDOT Region Road and Brine Salt Contract",
     "projectType": "DE-ICING SALT",
     "typeOfWork": "DE-ICING SALT",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225296",
     "contractNumber": "1274015",
     "projectId": "A00225296",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Titus%206513-05-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Titus%206513-05-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Titus%206513-05-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Titus%206513-05-001%20Plans.pdf",
     "estimate": 1404700.0,
     "letDate": "01/06/2027",
     "subCSJs": [
       "6513-05-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-321",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 35",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-321"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223284",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-321%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-321%20Plans.pdf"
-  },
-  {
-    "csj": "0912-72-838",
-    "county": "Harris",
-    "highway": "ELYSIAN ST",
-    "projectName": "Elysian: McKee to Brooks",
-    "projectDescription": "Retrofit existing TxDOT viaduct to incorporate a 20 foot wide shared use path (SUP).  The SUP will provide overall connectivity to existing and programmed trails in the vicinity.  Scope includes intersection tie-ins at N & S ends of the viaduct",
-    "projectType": "Bicycle And Pedestrian Improvements",
-    "typeOfWork": "Bicycle And Pedestrian Improvements",
-    "estimate": 9500000.0,
-    "letDate": "01/15/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0912-72-838"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00214857",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Harris%200912-72-838%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Harris%200912-72-838%20Plans.pdf"
   },
   {
     "csj": "6509-05-001",
@@ -4471,52 +2489,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-319",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 33",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-319"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223282",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-319%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-319%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-301",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 15",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-301"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223262",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-301%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-301%20Plans.pdf"
-  },
-  {
     "csj": "0389-05-134",
     "county": "Harris",
     "highway": "SH 146",
@@ -4538,29 +2510,6 @@
     "projectId": "A00208264",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%200389-05-134%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%200389-05-134%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-291",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 5",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 768552.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-291"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223251",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-291%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-291%20Plans.pdf"
   },
   {
     "csj": "0495-03-070",
@@ -4631,29 +2580,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Denton%200718-01-077%20Plans.pdf"
   },
   {
-    "csj": "0912-00-720",
-    "county": "Harris",
-    "highway": "Various",
-    "projectName": "Regional Vanpool/METRO Star  FY 25/FY 26",
-    "projectDescription": "Regional Vanpool & METRO Star Vanpool (FY 2025 & 2026)",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 4000000.0,
-    "letDate": "01/15/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0912-00-720"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00205423",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%200912-00-720%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%200912-00-720%20Plans.pdf"
-  },
-  {
     "csj": "6512-92-001",
     "county": "Navarro",
     "highway": "SH0031",
@@ -4689,36 +2615,13 @@
     "contractNumber": "1273228",
     "projectId": "A00206802",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Comal%201728-02-069%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Comal%201728-02-069%20Plans.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/*Comal%201728-02-069%20Part%202%20Plans.pdf",
     "estimate": 3646201.08,
     "letDate": "01/07/2027",
     "subCSJs": [
       "1728-02-069"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "1718-07-051",
-    "county": "Midland",
-    "highway": "SH 349",
-    "projectName": "SH349_GatewayBlvd_Signal",
-    "projectDescription": "INSTALL TRAFFIC SIGNAL",
-    "projectType": "Install Traffic Signal",
-    "typeOfWork": "Install Traffic Signal",
-    "estimate": 278974.4,
-    "letDate": "01/02/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "1718-07-051"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00208607",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Midland%201718-07-051%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Midland%201718-07-051%20Plans.pdf"
   },
   {
     "csj": "6512-38-001",
@@ -4735,13 +2638,13 @@
       "6512-38-001"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224845",
     "contractNumber": "1274206",
     "projectId": "A00224845",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bosque%206512-38-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bosque%206512-38-001%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Bosque%206512-38-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Bosque%206512-38-001%20Plans.pdf"
   },
   {
     "csj": "6513-78-001",
@@ -4766,115 +2669,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-377",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 159",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 585000.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-377"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223355",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-377%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-377%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-311",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 25",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659496.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-311"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223273",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-311%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-311%20Plans.pdf"
-  },
-  {
-    "csj": "A002-00-087",
-    "county": "Liberty",
-    "highway": "FM 1413",
-    "projectName": "RIVER RANCH PARKWAY-LIBERTY COUNTY",
-    "projectDescription": "New road between SH 146 and FM 1409.The location would be South of Dayton in the River Ranch area and be an extension of FM 1413 as it currently ends at SH 146.",
-    "projectType": "Construct New Road",
-    "typeOfWork": "Construct New Road",
-    "estimate": 1000000.0,
-    "letDate": "01/15/2027",
-    "subCSJs": [],
-    "subCSJCount": 0,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00200087",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Liberty%20A002-00-087%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Liberty%20A002-00-087%20Plans.pdf"
-  },
-  {
-    "csj": "A002-09-184",
-    "county": "Lampasas",
-    "highway": "US 190",
-    "projectName": "IH 14 Big Divide to City of Lometa",
-    "projectDescription": "This is a proposed Route Study to determine the location of future Interstate 14 between the City of Copperas Cove and the City of Lometa.",
-    "projectType": "Feasibility Study",
-    "typeOfWork": "Feasibility Study",
-    "estimate": 2000000.0,
-    "letDate": "01/02/2027",
-    "subCSJs": [],
-    "subCSJCount": 0,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00209184",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Lampasas%20A002-09-184%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Lampasas%20A002-09-184%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-312",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 26",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659497.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-312"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223275",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-312%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-312%20Plans.pdf"
-  },
-  {
     "csj": "6510-83-001",
     "county": "Kimble",
     "highway": "US0377",
@@ -4896,52 +2690,6 @@
     "projectId": "A00224346",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Kimble%206510-83-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Kimble%206510-83-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-295",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 9",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 931242.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-295"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223256",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-295%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-295%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-350",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 68",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773883.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-350"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223328",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-350%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-350%20Plans.pdf"
   },
   {
     "csj": "0445-01-072",
@@ -4992,51 +2740,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Fort%20Bend%200527-06-022%20Plans.pdf"
   },
   {
-    "csj": "0757-02-021",
-    "county": "Travis",
-    "highway": "FM 685",
-    "projectName": "FM 685 and SH 130 SBFR",
-    "projectDescription": "Add Right Turn Lane in some areas, calm traffic speed and add pedestrian enhancements with sidewalk and rt. turn signal.",
-    "projectType": "Intersection Improvement",
-    "typeOfWork": "Intersection Improvement",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency - Local Funded",
-    "stateProjectNumber": "CC 757-2-21",
-    "contractNumber": "",
-    "projectId": "A00191461",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%200757-02-021%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Travis%200757-02-021%20Plans.pdf",
-    "estimate": 2430000.0,
-    "letDate": "01/01/2027",
-    "subCSJs": [
-      "0757-02-021"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-324",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 38",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 771590.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-324"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223287",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-324%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-324%20Plans.pdf"
-  },
-  {
     "csj": "6509-72-001",
     "county": "Morris",
     "highway": "FM0161",
@@ -5081,29 +2784,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-363",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 85",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774503.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-363"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223341",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-363%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-363%20Plans.pdf"
-  },
-  {
     "csj": "0922-33-217",
     "county": "Webb",
     "highway": "LOWRY LN",
@@ -5118,36 +2798,13 @@
       "0922-33-217"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Construction",
     "letType": "Statewide Let",
     "stateProjectNumber": "",
     "contractNumber": "1273220",
     "projectId": "A00186522",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Webb%200922-33-217%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Webb%200922-33-217%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-342",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 60",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772396.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-342"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223320",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-342%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-342%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Webb%200922-33-217%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Webb%200922-33-217%20Plans.pdf"
   },
   {
     "csj": "6513-43-001",
@@ -5172,29 +2829,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-320",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 34",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 445213.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-320"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223283",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-320%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-320%20Plans.pdf"
-  },
-  {
     "csj": "6513-58-001",
     "county": "Polk",
     "highway": "US0059",
@@ -5217,98 +2851,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-290",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 4",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1862485.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-290"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223250",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-290%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-290%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-332",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 50",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774503.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-332"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223298",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-332%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-332%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-315",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 29",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-315"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223278",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-315%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-315%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-308",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 22",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-308"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223270",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-308%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-308%20Plans.pdf"
-  },
-  {
     "csj": "6513-03-001",
     "county": "Hill",
     "highway": "SH0022",
@@ -5316,13 +2858,13 @@
     "projectDescription": "Emulsion",
     "projectType": "EMULSION",
     "typeOfWork": "EMULSION",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225281",
     "contractNumber": "1274212",
     "projectId": "A00225281",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Hill%206513-03-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Hill%206513-03-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Hill%206513-03-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Hill%206513-03-001%20Plans.pdf",
     "estimate": 1459875.0,
     "letDate": "01/07/2027",
     "subCSJs": [
@@ -5338,65 +2880,19 @@
     "projectDescription": "FY 27 RDC Prepackaged Concrete",
     "projectType": "HYDRAULIC CEMENT CONCRETE",
     "typeOfWork": "HYDRAULIC CEMENT CONCRETE",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225598",
     "contractNumber": "1274209",
     "projectId": "A00225598",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Guadalupe%206513-53-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Guadalupe%206513-53-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Guadalupe%206513-53-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Guadalupe%206513-53-001%20Plans.pdf",
     "estimate": 481740.0,
     "letDate": "01/07/2027",
     "subCSJs": [
       "6513-53-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-338",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 56",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774317.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-338"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223316",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-338%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-338%20Plans.pdf"
-  },
-  {
-    "csj": "0924-06-745",
-    "county": "El Paso",
-    "highway": "Various",
-    "projectName": "Horizon City - Socorro Bus Circulator",
-    "projectDescription": "Transit that provides service to and from the City of Socorro, Horizon City, and the Mission Del Paso EPCC campus. This is being proposed as a three year pilot program, the cost presented is for the  three year total.",
-    "projectType": "Transit System Operations",
-    "typeOfWork": "Transit System Operations",
-    "estimate": 923784.0,
-    "letDate": "01/01/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0924-06-745"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00212691",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/El%20Paso%200924-06-745%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/El%20Paso%200924-06-745%20Plans.pdf"
   },
   {
     "csj": "6510-73-001",
@@ -5443,29 +2939,6 @@
     "projectId": "A00223553",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Houston%206507-47-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Houston%206507-47-001%20Plans.pdf"
-  },
-  {
-    "csj": "1094-03-021",
-    "county": "Johnson",
-    "highway": "FM 731",
-    "projectName": "FY 26 GR - FM 731",
-    "projectDescription": "FY 2026 Green Ribbon Project: Landscape Enhancement- FM 731 from S Towne Dr to Greenridge Dr City of Burleson",
-    "projectType": "Landscape Development",
-    "typeOfWork": "Landscape Development",
-    "estimate": 650000.0,
-    "letDate": "01/14/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "1094-03-021"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00217113",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Johnson%201094-03-021%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Johnson%201094-03-021%20Plans.pdf"
   },
   {
     "csj": "0925-00-085",
@@ -5566,13 +3039,13 @@
     "projectDescription": "FY 27 Road & Brine Salt for Amarillo District",
     "projectType": "WINTER MATERIAL-CAT 8A-R Road  & CAT 8A-B Brine",
     "typeOfWork": "WINTER MATERIAL-CAT 8A-R Road  & CAT 8A-B Brine",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225557",
     "contractNumber": "1274207",
     "projectId": "A00225557",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Hutchinson%206513-47-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Hutchinson%206513-47-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Hutchinson%206513-47-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Huchinson%206513-47-001%20Plans.pdf",
     "estimate": 2648344.0,
     "letDate": "01/07/2027",
     "subCSJs": [
@@ -5692,74 +3165,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bastrop%206496-59-001%20Plans.pdf"
   },
   {
-    "csj": "6512-81-001",
-    "county": "San Patricio",
-    "highway": "SH0035",
-    "projectName": "6512-81-001 BRG Prevenative Maint.",
-    "projectDescription": "BRG Preventative Maint.",
-    "projectType": "BRIDGE PREVENTATIVE MAINTENANCE",
-    "typeOfWork": "BRIDGE PREVENTATIVE MAINTENANCE",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "BPM - A00225094",
-    "contractNumber": "",
-    "projectId": "A00225094",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/San%20Patricio%206512-81-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/San%20Patricio%206512-81-001%20Plans.pdf",
-    "estimate": 700000.0,
-    "letDate": "01/12/2027",
-    "subCSJs": [
-      "6512-81-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-339",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 57",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774876.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-339"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223317",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-339%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-339%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-287",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 1",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774993.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-287"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223245",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-287%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-287%20Plans.pdf"
-  },
-  {
     "csj": "6513-98-001",
     "county": "Trinity",
     "highway": "US0287",
@@ -5827,52 +3232,6 @@
       "6513-93-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-348",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 66",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 767870.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-348"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223326",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-348%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-348%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-326",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 44",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772767.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-326"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223289",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-326%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-326%20Plans.pdf"
   },
   {
     "csj": "0049-09-103",
@@ -5943,29 +3302,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-373",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 96",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774813.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-373"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223351",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-373%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-373%20Plans.pdf"
-  },
-  {
     "csj": "6514-10-001",
     "county": "Rockwall",
     "highway": "IH0030",
@@ -5984,74 +3320,6 @@
     "letDate": "01/18/2027",
     "subCSJs": [
       "6514-10-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-328",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 46",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773636.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-328"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223294",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-328%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-328%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-316",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 30",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-316"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223279",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-316%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-316%20Plans.pdf"
-  },
-  {
-    "csj": "6512-68-001",
-    "county": "Scurry",
-    "highway": "US0180",
-    "projectName": "FY27 Rural Traffic Control Services",
-    "projectDescription": "TRAFFIC CONTROL SERVICES",
-    "projectType": "TRAFFIC CONTROL SERVICES",
-    "typeOfWork": "TRAFFIC CONTROL SERVICES",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00225042",
-    "contractNumber": "",
-    "projectId": "A00225042",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Scurry%206512-68-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Scurry%206512-68-001%20Plans.pdf",
-    "estimate": 900000.0,
-    "letDate": "01/05/2027",
-    "subCSJs": [
-      "6512-68-001"
     ],
     "subCSJCount": 1
   },
@@ -6100,29 +3368,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "5000-00-344",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 62",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 767436.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-344"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223322",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-344%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-344%20Plans.pdf"
-  },
-  {
     "csj": "0902-20-242",
     "county": "Wise",
     "highway": "Various",
@@ -6169,29 +3414,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bexar%206510-07-001%20Plans.pdf"
   },
   {
-    "csj": "5000-00-293",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 7",
-    "projectDescription": "Install 8 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 1862485.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-293"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223253",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-293%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-293%20Plans.pdf"
-  },
-  {
     "csj": "6495-76-001",
     "county": "Potter",
     "highway": "IH0040",
@@ -6235,29 +3457,6 @@
       "6513-88-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-331",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 49",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773636.25,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-331"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223297",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-331%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-331%20Plans.pdf"
   },
   {
     "csj": "0014-01-032",
@@ -6328,74 +3527,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Cameron%201057-03-060%20Plans.pdf"
   },
   {
-    "csj": "0912-37-259",
-    "county": "Montgomery",
-    "highway": "FORD RD",
-    "projectName": "Earmark - Ford Rd: Needham to Harris CL",
-    "projectDescription": "Reconstruct and widen from 2 to 4 lanes with continuous left turn lane between Needham Rd. and Ricewood Dr. and reconstruct 2 lane roadway from Ricewood Dr. to Harris C/L (Segment 2)",
-    "projectType": "Widen Road - Add Lanes",
-    "typeOfWork": "Widen Road - Add Lanes",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00209186",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Montgomery%200912-37-259%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Montgomery%200912-37-259%20Plans.pdf",
-    "estimate": 11496281.0,
-    "letDate": "01/15/2027",
-    "subCSJs": [
-      "0912-37-259"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-340",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 58",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773387.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-340"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223318",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-340%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-340%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-358",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 77",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774317.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-358"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223336",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-358%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-358%20Plans.pdf"
-  },
-  {
     "csj": "6514-02-001",
     "county": "Washington",
     "highway": "US0290",
@@ -6416,52 +3547,6 @@
       "6514-02-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5500-00-139",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "AUS Travis Co ABIA Lease (L14-227-588)",
-    "projectDescription": "ABIA Ground Lease",
-    "projectType": "Surplus Property",
-    "typeOfWork": "Surplus Property",
-    "estimate": 1.0,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5500-00-139"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219818",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205500-00-139%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205500-00-139%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-379",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 164",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 371858.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-379"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223357",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-379%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-379%20Plans.pdf"
   },
   {
     "csj": "6510-70-001",
@@ -6485,75 +3570,6 @@
     "projectId": "A00224281",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Grayson%206510-70-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Grayson%206510-70-001%20Plans.pdf"
-  },
-  {
-    "csj": "5500-00-156",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "Delta Sands Drainage and Support",
-    "projectDescription": "Acquire fee for drainage strip next to proposed turn lanes",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 7500.0,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5500-00-156"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223217",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205500-00-156%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205500-00-156%20Plans.pdf"
-  },
-  {
-    "csj": "0912-37-267",
-    "county": "Montgomery",
-    "highway": "Various",
-    "projectName": "Montgomery County Signal/ITS Upgrades",
-    "projectDescription": "Replace/upgrade 129 signal cabinets, controllers, and radar detection. Install new advanced transportation monitoring system and purchase/install 364 new advanced pedestrian buttons where none exist currently, and pavement markings and crosswalks.",
-    "projectType": "Traffic Signal Improvements",
-    "typeOfWork": "Traffic Signal Improvements",
-    "estimate": 11205000.0,
-    "letDate": "01/15/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0912-37-267"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213011",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Montgomery%200912-37-267%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Montgomery%200912-37-267%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-299",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 13",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-299"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223260",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-299%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-299%20Plans.pdf"
   },
   {
     "csj": "6506-30-001",
@@ -6669,29 +3685,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bexar%206510-04-001%20Plans.pdf"
   },
   {
-    "csj": "5000-00-355",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 73",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 772272.5,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-355"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223333",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-355%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-355%20Plans.pdf"
-  },
-  {
     "csj": "6513-38-001",
     "county": "Jefferson",
     "highway": "SH0347",
@@ -6699,13 +3692,13 @@
     "projectDescription": "deliver material to the requested location and have material available for pickup",
     "projectType": "LIMESTONE ROCK ASPHALT",
     "typeOfWork": "LIMESTONE ROCK ASPHALT",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00225464",
     "contractNumber": "1274011",
     "projectId": "A00225464",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Jefferson%206513-38-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Jefferson%206513-38-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Jefferson%206513-38-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Jefferson%206513-38-001%20Plans.pdf",
     "estimate": 1231500.0,
     "letDate": "01/06/2027",
     "subCSJs": [
@@ -6765,42 +3758,20 @@
     "projectDescription": "Mowing Seguin",
     "projectType": "MOWING HIGHWAY RIGHT OF WAY",
     "typeOfWork": "MOWING HIGHWAY RIGHT OF WAY",
+    "estimate": 780931.4,
+    "letDate": "01/29/2027",
+    "monthCode": "2027-01",
+    "subCSJs": [
+      "6510-47-001"
+    ],
+    "subCSJCount": 1,
     "category": "Local-Let-Maintenance",
     "letType": "Local District Let",
     "stateProjectNumber": "RMC - A00224234",
     "contractNumber": "",
     "projectId": "A00224234",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Guadalupe%206510-47-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Guadalupe%206510-47-001%20Plans.pdf",
-    "estimate": 780931.4,
-    "letDate": "01/29/2027",
-    "subCSJs": [
-      "6510-47-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0212-02-048",
-    "county": "Walker",
-    "highway": "SH 30",
-    "projectName": "SH 30: L Turn Lns - DA BUILD FY26",
-    "projectDescription": "Construction of 2 left turn lanes",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 25238.0,
-    "letDate": "01/06/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "0212-02-048"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219129",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Walker%200212-02-048%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Walker%200212-02-048%20Plans.pdf"
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Guadalupe%206510-47-001%20Plans.pdf"
   },
   {
     "csj": "1530-01-012",
@@ -6854,42 +3825,19 @@
     "projectDescription": "Limestone Rock Asphalt in Bowie County",
     "projectType": "LIMESTONE ROCK ASPHALT",
     "typeOfWork": "LIMESTONE ROCK ASPHALT",
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Maintenance",
     "letType": "Statewide Let",
     "stateProjectNumber": "MMC - A00224073",
     "contractNumber": "1274014",
     "projectId": "A00224073",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bowie%206509-80-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bowie%206509-80-001%20Plans.pdf",
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Bowie%206509-80-001%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Bowie%206509-80-001%20Plans.pdf",
     "estimate": 3332165.0,
     "letDate": "01/06/2027",
     "subCSJs": [
       "6509-80-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-357",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 75",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 773883.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-357"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223335",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-357%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-357%20Plans.pdf"
   },
   {
     "csj": "0024-08-152",
@@ -6906,36 +3854,13 @@
       "0024-08-152"
     ],
     "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
+    "category": "State-Let-Construction",
     "letType": "Statewide Let",
     "stateProjectNumber": "",
     "contractNumber": "1273028",
     "projectId": "A00218281",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Bexar%200024-08-152%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Bexar%200024-08-152%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-305",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 19",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 659493.75,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-305"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223267",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-305%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-305%20Plans.pdf"
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Bexar%200024-08-152%20Proposal.pdf",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Bexar%200024-08-152%20Plans.pdf"
   },
   {
     "csj": "6511-68-001",
@@ -6958,29 +3883,6 @@
       "6511-68-001"
     ],
     "subCSJCount": 1
-  },
-  {
-    "csj": "5000-00-360",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - NCTCOG - Study Area 80",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 774380.0,
-    "letDate": "01/04/2027",
-    "monthCode": "2027-01",
-    "subCSJs": [
-      "5000-00-360"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223338",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%205000-00-360%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%205000-00-360%20Plans.pdf"
   },
   {
     "projectType": "TRAFFIC SIGNAL MAINTENANCE",

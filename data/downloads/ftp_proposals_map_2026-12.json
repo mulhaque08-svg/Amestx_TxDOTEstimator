@@ -668,5 +668,10 @@
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/12%20December/12%20Proposals/Waller%206499-91-001%20Proposal.pdf",
     "proposalName": "Waller 6499-91-001 Proposal.pdf",
     "category": "Local-Let-Maintenance"
+  },
+  "6513-67-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/12%20December/12%20Proposals/Zavala%206513-67-001%20Proposal.pdf",
+    "proposalName": "Zavala 6513-67-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance"
   }
 }

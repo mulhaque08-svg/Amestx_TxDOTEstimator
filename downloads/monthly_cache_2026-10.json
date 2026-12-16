@@ -384,29 +384,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Uvalde%200024-02-081%20Plans.pdf"
   },
   {
-    "csj": "0918-47-389",
-    "county": "Dallas",
-    "highway": "Various",
-    "projectName": "City of Richardson AV 2.2  and 2.3",
-    "projectDescription": "GREENVILLE/ARAPAHO STATION RECTANGLE RAPID FLASHING BEACONS XING; SYSTEMS ENG FOR CONNNECTED VEHICLE-TO-EVERYTHING IMP; ON-DEMAND A.V. SERVICES CONNECTING POINTS-OF- INTEREST AROUND ARAPAHO STATION, INCL NETWORK OF NEIGHBORHOODS AND COMMUNITY CENTERS",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 5925800.0,
-    "letDate": "10/09/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0918-47-389"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00180121",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Dallas%200918-47-389%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Dallas%200918-47-389%20Plans.pdf"
-  },
-  {
     "projectType": "Seal Coat",
     "projectDescription": "FY 27 District Seal Coat",
     "county": "Morris",
@@ -480,29 +457,6 @@
     "projectId": "A00224267",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Brown%206510-63-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Brown%206510-63-001%20Plans.pdf"
-  },
-  {
-    "csj": "9400-00-020",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "Sam Rankin St. Reconstruction",
-    "projectDescription": "SCP88_Reconstruct Sam Rankin Rd",
-    "projectType": "Port Infrastructure",
-    "typeOfWork": "Port Infrastructure",
-    "estimate": 15233044.0,
-    "letDate": "10/15/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "9400-00-020"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "C 9400-00-20",
-    "contractNumber": "",
-    "projectId": "A00207010",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Travis%209400-00-020%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Travis%209400-00-020%20Plans.pdf"
   },
   {
     "csj": "6511-17-001",
@@ -592,29 +546,6 @@
     "projectId": "A00223364",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Denton%206506-42-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Denton%206506-42-001%20Plans.pdf"
-  },
-  {
-    "csj": "0023-02-049",
-    "county": "Kinney",
-    "highway": "US 90",
-    "projectName": "US 90, 0023-02-049 EMERGENCY REPAIR",
-    "projectDescription": "DDIR# 22-271-001 EMERGENCY MAINTENANCE PROJECT IN KINNEY COUNTY",
-    "projectType": "Bridge Maintenance",
-    "typeOfWork": "Bridge Maintenance",
-    "estimate": 624907.67,
-    "letDate": "10/09/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0023-02-049"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224150",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Kinney%200023-02-049%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Kinney%200023-02-049%20Plans.pdf"
   },
   {
     "projectType": "Bridge Maintenance",
@@ -795,52 +726,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Bell%206504-87-001%20Plans.pdf"
   },
   {
-    "csj": "0172-06-108",
-    "county": "Tarrant",
-    "highway": "US 287",
-    "projectName": "US 287: E Berry St Green Ribbon FY25",
-    "projectDescription": "Improvements include landscape, hardscape, and irrigation.",
-    "projectType": "Landscape Development",
-    "typeOfWork": "Landscape Development",
-    "estimate": 281350.0,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0172-06-108"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00211161",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Tarrant%200172-06-108%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Tarrant%200172-06-108%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-254",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - Shenandoah",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports along the Electric Alt Fuel Corridors plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 855948.75,
-    "letDate": "10/19/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5000-00-254"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213763",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205000-00-254%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205000-00-254%20Plans.pdf"
-  },
-  {
     "projectType": "LIMESTONE ROCK ASPHALT",
     "projectDescription": "LRA materials for delivery to locations in Washington, Burleson, and Milam counties.",
     "county": "Washington",
@@ -908,29 +793,6 @@
     "projectId": "A00211436",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Randall%200067-17-039%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Randall%200067-17-039%20Plans.pdf"
-  },
-  {
-    "csj": "0909-36-214",
-    "county": "Bell",
-    "highway": "SPUR 290",
-    "projectName": "AFA | PED | SP 290 | @ BNSF",
-    "projectDescription": "Construct a 6 to 16 foot wide concrete shared-use path to improve pedestrian safety on southbound Spur 290 (3rd Street) from Avenue A to Avenue F, install concrete barrier rail and railroad safety fencing on bridge span over BNSF rail lines.",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "estimate": 5520000.0,
-    "letDate": "10/02/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0909-36-214"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00216115",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Bell%200909-36-214%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Bell%200909-36-214%20Plans.pdf"
   },
   {
     "csj": "6511-18-001",
@@ -1069,29 +931,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Austin%206502-41-001%20Plans.pdf"
   },
   {
-    "csj": "0912-34-240",
-    "county": "Fort Bend",
-    "highway": "Various",
-    "projectName": "Gannoway Lake Trail",
-    "projectDescription": "Construct Concrete Trail",
-    "projectType": "Bicycle And Pedestrian Improvements",
-    "typeOfWork": "Bicycle And Pedestrian Improvements",
-    "estimate": 4492696.5,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0912-34-240"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00207346",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Fort%20Bend%200912-34-240%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Fort%20Bend%200912-34-240%20Plans.pdf"
-  },
-  {
     "projectType": "HOT MIX",
     "projectDescription": "Hot Mix in Bowie County",
     "county": "Bowie",
@@ -1112,52 +951,6 @@
     "projectId": "A00224082",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Bowie%206509-89-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Bowie%206509-89-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-252",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - Mesquite",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports along the Electric Alt Fuel Corridors plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 859482.5,
-    "letDate": "10/19/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5000-00-252"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213761",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205000-00-252%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205000-00-252%20Plans.pdf"
-  },
-  {
-    "csj": "0292-03-037",
-    "county": "Ward",
-    "highway": "SH 18",
-    "projectName": "2025 Replank Program, HWY, DOT 796274A",
-    "projectDescription": "2025 Railroad Crossing Replank Program",
-    "projectType": "Railroad Crossing Improvements",
-    "typeOfWork": "Railroad Crossing Improvements",
-    "estimate": 512760.0,
-    "letDate": "10/14/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0292-03-037"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "CRX 292-3-37",
-    "contractNumber": "",
-    "projectId": "A00209648",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Ward%200292-03-037%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Ward%200292-03-037%20Plans.pdf"
   },
   {
     "csj": "6512-08-001",
@@ -1205,96 +998,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Dallas%20%206493-19-001%20Plans.pdf"
   },
   {
-    "csj": "0924-06-773",
-    "county": "El Paso",
-    "highway": "Various",
-    "projectName": "TA25 VINTON ACTIVE TRANSP PLAN",
-    "projectDescription": "Active Transportation Plan will analyze micromobility, safety concerns, and connectivity/accessibility barriers in the village. Will include data collection, stakeholder engagement, strategy identification, project prioritization, and report summary.",
-    "projectType": "Intermodel Transportation/Land Use Plan",
-    "typeOfWork": "Intermodel Transportation/Land Use Plan",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219770",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/El%20Paso%200924-06-773%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/El%20Paso%200924-06-773%20Plans.pdf",
-    "estimate": 457000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0924-06-773"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0915-46-049",
-    "county": "Guadalupe",
-    "highway": "CS",
-    "projectName": "CS: 0915-46-049; WNF",
-    "projectDescription": "Construct New Alignment 4 Lane Roadway (0 to 4 Lane) with Center Turn Lane, Bicycle and Pedestrian Facilities",
-    "projectType": "Widen Road - Add Lanes",
-    "typeOfWork": "Widen Road - Add Lanes",
-    "estimate": 13510410.0,
-    "letDate": "10/01/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0915-46-049"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00064132",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Guadalupe%200915-46-049%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Guadalupe%200915-46-049%20Plans.pdf"
-  },
-  {
-    "csj": "5500-00-143",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "IH 45 Shops at Beacon Point",
-    "projectDescription": "Turn lane; deceleration lane",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 20842.0,
-    "letDate": "10/06/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5500-00-143"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00220063",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205500-00-143%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205500-00-143%20Plans.pdf"
-  },
-  {
-    "csj": "0291-03-082",
-    "county": "Kerr",
-    "highway": "SH 16",
-    "projectName": "SH 16 - Emergency RPR - Guadalupe River",
-    "projectDescription": "DDIR#15-265-003 / July 2026 Flooding / Permanent Repairs - Replace Bridge Girder, Repair Pavement, Striping, Sidewalk, Concrete Rail",
-    "projectType": "Emergency Relief",
-    "typeOfWork": "Emergency Relief",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224154",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Kerr%200291-03-082%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Kerr%200291-03-082%20Plans.pdf",
-    "estimate": 654523.92,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0291-03-082"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "projectType": "AGGREGATE",
     "projectDescription": "Modified 5 Aggregate",
     "county": "Brewster",
@@ -1339,29 +1042,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Wise%206493-26-001%20Plans.pdf"
   },
   {
-    "csj": "0792-01-034",
-    "county": "Real",
-    "highway": "RM 337",
-    "projectName": "ER | RM 337",
-    "projectDescription": "A CONTRACTOR PERFORMED REPAIRS TO RESTORE THE DAMAGE QUARDRAIL SYSATEM. THE WORK INCLUDED REMOVAL AND DISPOSAL OF SEVERLY DAMAGED GUARDRAIL COMPONENTS AND REPLACING GUARDRAIL SECTIONS, POSTS AND ASSOCIATED HARDWARE. DDIR NUMBER 07-385-001",
-    "projectType": "Maintenance & Operations Project",
-    "typeOfWork": "Maintenance & Operations Project",
-    "estimate": 109838.5,
-    "letDate": "10/16/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0792-01-034"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224534",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Real%200792-01-034%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Real%200792-01-034%20Plans.pdf"
-  },
-  {
     "csj": "6502-73-001",
     "county": "Henderson",
     "highway": "SL0007",
@@ -1383,29 +1063,6 @@
     "projectId": "A00221939",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Henderson%206502-73-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Henderson%206502-73-001%20Plans.pdf"
-  },
-  {
-    "csj": "2007-01-014",
-    "county": "Kimble",
-    "highway": "FM 2169",
-    "projectName": "ER | FM 2169 AT JOHNSON FORK",
-    "projectDescription": "IN-CREWS PERFORMED REPAIRS TO RESTORE THE ROADWAY, SHOULDER, AND DRAINAGE SYSTEM TO PRE-FLOOD CONDITIONS. DDIR NUMBER 07-267-002",
-    "projectType": "Maintenance & Operations Project",
-    "typeOfWork": "Maintenance & Operations Project",
-    "estimate": 80588.57,
-    "letDate": "10/16/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "2007-01-014"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224533",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Kimble%202007-01-014%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Kimble%202007-01-014%20Plans.pdf"
   },
   {
     "projectType": "SPOT PAVEMENT MARKINGS",
@@ -1472,52 +1129,6 @@
     "projectId": "A00221875",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Denton%206502-60-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Denton%206502-60-001%20Plans.pdf"
-  },
-  {
-    "csj": "0141-03-067",
-    "county": "Sutton",
-    "highway": "IH 10",
-    "projectName": "ER | IH-10",
-    "projectDescription": "REPAIR DAMAGE CAUSED BY JULY 2026 RAIN STORMS AND FLOODING. DDIR NUMBER 07-435-001",
-    "projectType": "Maintenance & Operations Project",
-    "typeOfWork": "Maintenance & Operations Project",
-    "estimate": 21172.15,
-    "letDate": "10/16/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0141-03-067"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224539",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Sutton%200141-03-067%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Sutton%200141-03-067%20Plans.pdf"
-  },
-  {
-    "csj": "0050-02-130",
-    "county": "Brazos",
-    "highway": "SH 6",
-    "projectName": "SH6 E Bypass -Signal- DA Southern Pointe",
-    "projectDescription": "Installation of a traffic signal.",
-    "projectType": "Traffic Signal Improvements",
-    "typeOfWork": "Traffic Signal Improvements",
-    "estimate": 714509.0,
-    "letDate": "10/06/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0050-02-130"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00218061",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Brazos%200050-02-130%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Brazos%200050-02-130%20Plans.pdf"
   },
   {
     "projectType": "DITCH CLEANING AND RESHAPING",
@@ -1629,52 +1240,6 @@
     "projectId": "A00223981",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Haskell%206509-24-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Haskell%206509-24-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-267",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - Socorro",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports along the Electric Alt Fuel Corridors plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 936250.0,
-    "letDate": "10/19/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5000-00-267"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213778",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205000-00-267%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205000-00-267%20Plans.pdf"
-  },
-  {
-    "csj": "0172-12-011",
-    "county": "Ellis",
-    "highway": "BU 287S",
-    "projectName": "BU 287S Ennis Avenue Abatement",
-    "projectDescription": "Abatement for groundwater wells",
-    "projectType": "Cleaning Of Sump And Inlet Wells",
-    "typeOfWork": "Cleaning Of Sump And Inlet Wells",
-    "estimate": 15895.8,
-    "letDate": "10/12/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0172-12-011"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "C 172-12-11",
-    "contractNumber": "",
-    "projectId": "A00224603",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Ellis%200172-12-011%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Ellis%200172-12-011%20Plans.pdf"
   },
   {
     "csj": "6512-33-001",
@@ -1863,29 +1428,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Ellis%206502-76-001%20Plans.pdf"
   },
   {
-    "csj": "5500-00-102",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "HOU-The Lofts 2 Tracts (D12-102-543)",
-    "projectDescription": "Requesting appraisal for Parcel 423, Blk 197 and Parcel 429, Blk 196.",
-    "projectType": "Surplus Property",
-    "typeOfWork": "Surplus Property",
-    "estimate": 9500.0,
-    "letDate": "10/01/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5500-00-102"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00212452",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205500-00-102%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205500-00-102%20Plans.pdf"
-  },
-  {
     "projectType": "METAL BEAM GUARD FENCE REPAIR",
     "projectDescription": "Metal beam guard fence repair",
     "county": "McLennan",
@@ -1974,28 +1516,6 @@
     "projectId": "A00224606",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Jefferson%206512-00-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Jefferson%206512-00-001%20Plans.pdf"
-  },
-  {
-    "csj": "0748-04-053",
-    "county": "Frio",
-    "highway": "FM 140",
-    "projectName": "FM140 - Emergency RPR",
-    "projectDescription": "DDIR#15-163-001 / TX July 2026 Flooding / Permanent Repairs - Repair Pavement, Striping, Riprap, Embankment",
-    "projectType": "Emergency Relief",
-    "typeOfWork": "Emergency Relief",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224153",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Frio%200748-04-053%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Frio%200748-04-053%20Plans.pdf",
-    "estimate": 1340060.99,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0748-04-053"
-    ],
-    "subCSJCount": 1
   },
   {
     "projectType": "TRAFFIC SIGNAL MAINTENANCE",
@@ -2087,51 +1607,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Childress%206508-46-001%20Plans.pdf"
   },
   {
-    "csj": "0921-06-394",
-    "county": "Cameron",
-    "highway": "New Location",
-    "projectName": "Harlingen North-South Corridor Link",
-    "projectDescription": "Plan to Design an Active Transportation Network comprised of High Priority Trails and Protected Bike Lanes",
-    "projectType": "Bicycle And Pedestrian Improvements",
-    "typeOfWork": "Bicycle And Pedestrian Improvements",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00217266",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Cameron%200921-06-394%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Cameron%200921-06-394%20Plans.pdf",
-    "estimate": 430000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0921-06-394"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0141-03-068",
-    "county": "Sutton",
-    "highway": "IH 10",
-    "projectName": "ER | IH-10 SONORA",
-    "projectDescription": "IN-HOUSE CREWS PERFORMED REPAIRS TO RESTORE THE ROADWAY AND DRAINAGE SYSTEM. DDIR NUMBER 07-435-002",
-    "projectType": "Maintenance & Operations Project",
-    "typeOfWork": "Maintenance & Operations Project",
-    "estimate": 5000.0,
-    "letDate": "10/16/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0141-03-068"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224825",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Sutton%200141-03-068%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Sutton%200141-03-068%20Plans.pdf"
-  },
-  {
     "projectType": "Construct Pedestrian Infrastructure",
     "projectDescription": "Construct pedestrian street bulb-outs on FM 486 from E. Front Street to E. Salty Street. Includes associated curb ramps, new crosswalks, safety lighting, and signage along both sides of FM 486.",
     "county": "Milam",
@@ -2152,28 +1627,6 @@
     "projectId": "A00206378",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Milam%200590-05-057%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Milam%200590-05-057%20Plans.pdf"
-  },
-  {
-    "csj": "0902-00-345",
-    "county": "Tarrant",
-    "highway": "Various",
-    "projectName": "REGIONAL SAFETY PROGRAM COG 26",
-    "projectDescription": "INCLUDING REGIONAL DATA TOLLS AND ANALYSIS, TRAFFIC INCIDENT MANAGEMENT, DRIVE AWARE NORTH TEXAS SAFETY CAMPAIGN, STRATEGIC TARGETING OF AGGRESSIVE DRIVING AND ROAD RAGE. INCLUDES CONSULTANT, NCTCOG STAFF TIME AND EQUIPMENT",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00191968",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Tarrant%200902-00-345%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Tarrant%200902-00-345%20Plans.pdf",
-    "estimate": 6070000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0902-00-345"
-    ],
-    "subCSJCount": 1
   },
   {
     "csj": "6511-15-001",
@@ -2287,53 +1740,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Kaufman%206504-79-001%20Plans.pdf"
   },
   {
-    "csj": "5500-00-140",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "FM 2090 Branches Development",
-    "projectDescription": "Street Tie-In",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "estimate": 3336.14,
-    "letDate": "10/06/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5500-00-140"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219854",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205500-00-140%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205500-00-140%20Plans.pdf"
-  },
-  {
-    "csj": "0902-90-169",
-    "county": "Tarrant",
-    "highway": "UNIVERSITY DR",
-    "projectName": "CS; Univ Dr fr Trail Dr to Rosedale Brid",
-    "projectDescription": "REHABILITATE 6 TO 6 LANE ROADWAY, CONSTRUCT PEDESTRIAN IMPROVEMENTS INCLUDING NEW AND WIDENED SIDEWALKS, CROSSWALKS, WAYFINDING SIGNAGE, TRAFFIC SIGNALS, AND INTERSECTION IMPROVEMENTS AT UNIVERSITY AND IH 30",
-    "projectType": "Bicycle And Pedestrian Improvements",
-    "typeOfWork": "Bicycle And Pedestrian Improvements",
-    "estimate": 4792134.03,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0902-90-169",
-      "0902-90-344"
-    ],
-    "subCSJCount": 2,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00131375",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Tarrant%200902-90-169%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Tarrant%200902-90-169%20Plans.pdf"
-  },
-  {
     "projectType": "Hazard Elimination & Safety",
     "projectDescription": "Resurface Roadway and Replace Pavement Markings",
     "county": "Brazoria",
@@ -2356,52 +1762,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Bazoria%201414-03-043%20Plans.pdf"
   },
   {
-    "csj": "5000-00-253",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - League City",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports along the Electric Alt Fuel Corridors plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 855948.75,
-    "letDate": "10/19/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5000-00-253"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213762",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205000-00-253%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205000-00-253%20Plans.pdf"
-  },
-  {
-    "csj": "2469-01-011",
-    "county": "Kimble",
-    "highway": "FM 2169",
-    "projectName": "ER | FM 2169",
-    "projectDescription": "REPAIR DAMAGE CAUSED BY JULY 2026 RAIN STORMS AND FLOODING. DDIR NUMBER 07-267-001",
-    "projectType": "Maintenance & Operations Project",
-    "typeOfWork": "Maintenance & Operations Project",
-    "estimate": 367556.78,
-    "letDate": "10/16/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "2469-01-011"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224531",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Kimble%202469-01-011%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Kimble%202469-01-011%20Plans.pdf"
-  },
-  {
     "projectType": "LARGE SIGN REPLACEMENT",
     "projectDescription": "Large sign replacement (District Wide)",
     "county": "Hidalgo",
@@ -2422,29 +1782,6 @@
     "projectId": "A00219765",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Hidalgo%206497-69-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Hidalgo%206497-69-001%20Plans.pdf"
-  },
-  {
-    "csj": "0053-01-143",
-    "county": "Lubbock",
-    "highway": "US 82",
-    "projectName": "US 82 - US 82 and I27 Interchange",
-    "projectDescription": "PE development for Direct Connects at US 82 and I 27",
-    "projectType": "Interchange Improvement (New Or Update)",
-    "typeOfWork": "Interchange Improvement (New Or Update)",
-    "estimate": 1000000.0,
-    "letDate": "10/09/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0053-01-143"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213941",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Lubbock%200053-01-143%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Lubbock%200053-01-143%20Plans.pdf"
   },
   {
     "projectType": "HOT MIX",
@@ -2489,28 +1826,6 @@
     "projectId": "A00222230",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Denton%206503-16-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Denton%206503-16-001%20Plans.pdf"
-  },
-  {
-    "csj": "0918-00-479",
-    "county": "Dallas",
-    "highway": "Various",
-    "projectName": "Travel Survey Data Toolkit FY 2025",
-    "projectDescription": "Forecast future ridership amongst the three major transit agencies; Inclusion of non-motorized trips in the reg travel model;Dev of Dynamic traffic assignment model for roadway network analysis;Conduct travel surveys & intersection operation analyses",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00210723",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Dallas%200918-00-479%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Dallas%200918-00-479%20Plans.pdf",
-    "estimate": 2610000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0918-00-479"
-    ],
-    "subCSJCount": 1
   },
   {
     "projectType": "Hazard Elimination & Safety",
@@ -2695,28 +2010,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/McLennan%206506-36-001%20Plans.pdf"
   },
   {
-    "csj": "0924-06-774",
-    "county": "El Paso",
-    "highway": "Various",
-    "projectName": "TA25 RIO VISTA RD FEASIBILITY STUDY",
-    "projectDescription": "The feas study will apply compl streets princ to Rio Vista study area & create prelimin design plans for 3.15 mi corridor, planning proj activities will incl feas analysis, cmty engagement, benefit-cost analysis & creation of conceptual design plans",
-    "projectType": "Intermodel Transportation/Land Use Plan",
-    "typeOfWork": "Intermodel Transportation/Land Use Plan",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219775",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/El%20Paso%200924-06-774%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/El%20Paso%200924-06-774%20Plans.pdf",
-    "estimate": 2813000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0924-06-774"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "6510-97-001",
     "county": "Comanche",
     "highway": "SH0016",
@@ -2783,29 +2076,6 @@
     "projectId": "A00191892",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Terrell%200022-01-034%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Terrell%200022-01-034%20Plans.pdf"
-  },
-  {
-    "csj": "0922-33-230",
-    "county": "Webb",
-    "highway": "Various",
-    "projectName": "Rio Bravo Sidewalks Improvements",
-    "projectDescription": "INSTALLATION OF NEW SIDEWALK AND CURB RAMPS ALONG PENA DR, ORQUIDIA LN, AND LIMON ST LOCATED INSIDED THE CITY OF RIO BRAVO.",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "estimate": 794629.63,
-    "letDate": "10/01/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0922-33-230"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00206707",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Webb%200922-33-230%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Webb%200922-33-230%20Plans.pdf"
   },
   {
     "csj": "6511-99-001",
@@ -2920,29 +2190,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Grayson%206507-51-001%20Plans.pdf"
   },
   {
-    "csj": "0918-00-465",
-    "county": "Dallas",
-    "highway": "Various",
-    "projectName": "Regional Traffic Signal Retiming",
-    "projectDescription": "INCLUDES IMPROVING SIGNAL OPERATION AND PROGRESSION THROUGH TRAFFIC SIGNAL RETIMING, EQUIPMENT AND IMPLEMENTATION, AND EVALUATION OF THE RESULTANT IMPROVEMENTS; INCLUDES NCTCOG STAFF TIME AND CONSULTANT ASSISTANCE FY 2026",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 4500000.0,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0918-00-465"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00205717",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Dallas%200918-00-465%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Dallas%200918-00-465%20Plans.pdf"
-  },
-  {
     "csj": "6512-10-001",
     "county": "Orange",
     "highway": "SH0062",
@@ -2964,28 +2211,6 @@
     "projectId": "A00224631",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Orange%206512-10-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Orange%206512-10-001%20Plans.pdf"
-  },
-  {
-    "csj": "0920-39-040",
-    "county": "Chambers",
-    "highway": "EAGLE  DR",
-    "projectName": "EAGLE DR. RECONSTRUCTION & WIDENING",
-    "projectDescription": "Reconstruction and widening of the existing rural 2- lane rural open ditch roadway into a 4-lane curb and gutter boulevard with underground storm sewer. The scope includes shared-use paths, pedestrian facilities, turn lanes, traffic signals, and inte",
-    "projectType": "Widen Road - Add Shoulders",
-    "typeOfWork": "Widen Road - Add Shoulders",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00218852",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Chambers%200920-39-040%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Chambers%200920-39-040%20Plans.pdf",
-    "estimate": 4500000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0920-39-040"
-    ],
-    "subCSJCount": 1
   },
   {
     "projectType": "HOT MIX",
@@ -3143,29 +2368,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Montgomery%206504-90-001%20Plans.pdf"
   },
   {
-    "csj": "3417-02-043",
-    "county": "Williamson",
-    "highway": "FM 734",
-    "projectName": "FM 734 - S of Colonial Pkwy",
-    "projectDescription": "Add new intersection, turn lanes and signal.",
-    "projectType": "Highway Improvement",
-    "typeOfWork": "Highway Improvement",
-    "estimate": 1918654.11,
-    "letDate": "10/09/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "3417-02-043"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "CC 3417-2-43",
-    "contractNumber": "",
-    "projectId": "A00217782",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Williamson%203417-02-043%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Williamson%203417-02-043%20Plans.pdf"
-  },
-  {
     "projectType": "PAVEMENT MARKINGS",
     "projectDescription": "For the purpose of placing pavement markings on various roadways in Gregg and Rusk Counties.",
     "county": "Gregg",
@@ -3186,28 +2388,6 @@
     "projectId": "A00219476",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Gregg%206496-83-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Gregg%206496-83-001%20Plans.pdf"
-  },
-  {
-    "csj": "0924-06-736",
-    "county": "El Paso",
-    "highway": "Various",
-    "projectName": "ELP Safety Service Patrol-HERO FY2027",
-    "projectDescription": "ELP Safety Service Patrol-HERO: Highway Emergency Response Operations (HERO) FY 2027",
-    "projectType": "Highway Operations Program",
-    "typeOfWork": "Highway Operations Program",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00207693",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/El%20Paso%200924-06-736%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/El%20Paso%200924-06-736%20Plans.pdf",
-    "estimate": 2000000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0924-06-736"
-    ],
-    "subCSJCount": 1
   },
   {
     "csj": "6511-04-001",
@@ -3254,29 +2434,6 @@
     "projectId": "A00207050",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Parmer%200168-03-040%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Parmer%200168-03-040%20Plans.pdf"
-  },
-  {
-    "csj": "0385-03-036",
-    "county": "Hood",
-    "highway": "FM 4",
-    "projectName": "2025 Replank FM4 DOT 020894U",
-    "projectDescription": "Railroad Grade Crossing Replanking program",
-    "projectType": "Railroad Crossing Improvements",
-    "typeOfWork": "Railroad Crossing Improvements",
-    "estimate": 474019.92,
-    "letDate": "10/14/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0385-03-036"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "CRX 385-3-36",
-    "contractNumber": "",
-    "projectId": "A00210720",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Hood%200385-03-036%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Hood%200385-03-036%20Plans.pdf"
   },
   {
     "projectType": "Preventive Maintenance",
@@ -3387,29 +2544,6 @@
     "projectId": "A00221497",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Ellis%206501-52-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Ellis%206501-52-001%20Plans.pdf"
-  },
-  {
-    "csj": "5100-00-027",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "Bike/Ped Planning",
-    "projectDescription": "Bike/Ped Planning and Assistance",
-    "projectType": "Bicycle And Pedestrian Improvements",
-    "typeOfWork": "Bicycle And Pedestrian Improvements",
-    "estimate": 8500000.0,
-    "letDate": "10/09/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5100-00-027"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224042",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205100-00-027%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205100-00-027%20Plans.pdf"
   },
   {
     "projectType": "TREE TRIMMING AND BRUSH REMOVAL",
@@ -3664,29 +2798,6 @@
     "projectId": "A00224044",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Ector%206509-64-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Ector%206509-64-001%20Plans.pdf"
-  },
-  {
-    "csj": "0909-22-216",
-    "county": "McLennan",
-    "highway": "Various",
-    "projectName": "PED | Woodway School Sidewalk",
-    "projectDescription": "Construct 8ft wide sidewalks along east side of Midway Dr from Harvey Dr to Estates Dr and along south side of Estates Dr from Midway Dr to Jordan Lane.  Also add ADA ramps, crosswalks and new signage",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "estimate": 454454.0,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0909-22-216"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00206533",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/McLennan%200909-22-216%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/McLennan%200909-22-216%20Plans.pdf"
   },
   {
     "projectType": "LITTER REMOVAL",
@@ -3978,29 +3089,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Ellis%206505-19-001%20Plans.pdf"
   },
   {
-    "csj": "0598-01-113",
-    "county": "Harris",
-    "highway": "SH 288",
-    "projectName": "SH 288: Blodgett to Clear Creek (PE/CEI)",
-    "projectDescription": "General Engineering, Design, and CEI Services",
-    "projectType": "Engineering Design/Study",
-    "typeOfWork": "Engineering Design/Study",
-    "estimate": 7000000.0,
-    "letDate": "10/04/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0598-01-113"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00222435",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Harris%200598-01-113%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Harris%200598-01-113%20Plans.pdf"
-  },
-  {
     "csj": "6512-01-001",
     "county": "Jefferson",
     "highway": "US0069",
@@ -4069,29 +3157,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Waller%206504-33-001%20Plans.pdf"
   },
   {
-    "csj": "0151-09-152",
-    "county": "Travis",
-    "highway": "US 183",
-    "projectName": "LOSA - US 183 FR at Cameron Road",
-    "projectDescription": "install smart right turn lanes, raised concrete curb to guide vehicles at U-turns; install pedestrian ramps and crosswalks",
-    "projectType": "Highway Improvement",
-    "typeOfWork": "Highway Improvement",
-    "estimate": 303985.0,
-    "letDate": "10/05/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0151-09-152"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency - Local Funded",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00207261",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Travis%200151-09-152%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Travis%200151-09-152%20Plans.pdf"
-  },
-  {
     "projectType": "TRAFFIC CONTROL SERVICES",
     "projectDescription": "Provide traffic control services to Smith County.",
     "county": "Smith",
@@ -4112,28 +3177,6 @@
     "projectId": "A00223813",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Smith%206508-38-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Smith%206508-38-001%20Plans.pdf"
-  },
-  {
-    "csj": "0902-90-385",
-    "county": "Tarrant",
-    "highway": "Various",
-    "projectName": "Feas Study- Extension of Cotton Belt Trl",
-    "projectDescription": "CONDUCT FEASIBILITY STUDY FOR EXTENSION OF REGIONAL TRAILS INCLUDING CONNECTIONS TO RAIL STATIONS",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00217927",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Tarrant%200902-90-385%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Tarrant%200902-90-385%20Plans.pdf",
-    "estimate": 1500000.0,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0902-90-385"
-    ],
-    "subCSJCount": 1
   },
   {
     "projectType": "FLEXIBLE PAVEMENT STRUCTURE REPAIR",
@@ -4224,29 +3267,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/La%20Salle%206506-97-001%20Plans.pdf"
   },
   {
-    "csj": "0913-09-151",
-    "county": "Wharton",
-    "highway": "Various",
-    "projectName": "East Bernard Main Street Active TranPlan",
-    "projectDescription": "The Active Transportation and Safe Routes to School Plan will improve walking and biking connections across the community.  This will promote continuous and unimpeded paths and engage the community in creating a healthier env for all.",
-    "projectType": "Intermodel Transportation/Land Use Plan",
-    "typeOfWork": "Intermodel Transportation/Land Use Plan",
-    "estimate": 411000.0,
-    "letDate": "10/13/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0913-09-151"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219550",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Wharton%200913-09-151%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Wharton%200913-09-151%20Plans.pdf"
-  },
-  {
     "csj": "6512-26-001",
     "county": "Nacogdoches",
     "highway": "FM0343",
@@ -4315,29 +3335,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Hunt%206510-65-001%20Plans.pdf"
   },
   {
-    "csj": "0067-11-054",
-    "county": "Lubbock",
-    "highway": "IH 27",
-    "projectName": "IH 27 - US 82 and I27 Interchange",
-    "projectDescription": "PE development for Direct Connects at US 82 and I 27",
-    "projectType": "Interchange Improvement (New Or Update)",
-    "typeOfWork": "Interchange Improvement (New Or Update)",
-    "estimate": 2000000.0,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0067-11-054"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213944",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Lubbock%200067-11-054%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Lubbock%200067-11-054%20Plans.pdf"
-  },
-  {
     "projectType": "WINTER WEATHER MATERIAL",
     "projectDescription": "Winter Weather Material - Brine Salt",
     "county": "Denton",
@@ -4358,28 +3355,6 @@
     "projectId": "A00223365",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Denton%206506-43-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Denton%206506-43-001%20Plans.pdf"
-  },
-  {
-    "projectType": "INSTALLATION OF TRAFFIC SIGNALS",
-    "projectDescription": "This CSJ is created for AFA purposes only.  Adding a signal pole to the existing intersection of FM 1417 at Quail Run Dr.",
-    "county": "Grayson",
-    "subCSJs": [
-      "6441-27-001"
-    ],
-    "projectName": "AFA in Sherman",
-    "highway": "FM1417",
-    "subCSJCount": 1,
-    "estimate": 25000.0,
-    "letDate": "10/01/2026",
-    "typeOfWork": "INSTALLATION OF TRAFFIC SIGNALS",
-    "csj": "6441-27-001",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00195911",
-    "contractNumber": "",
-    "projectId": "A00195911",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Grayson%200410-02-047%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Grayson%200410-02-047%20Plans.pdf"
   },
   {
     "csj": "6512-11-001",
@@ -4428,29 +3403,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Cameron%201137-02-044%20Plans.pdf"
   },
   {
-    "csj": "1846-02-010",
-    "county": "Schleicher",
-    "highway": "RM 864",
-    "projectName": "ER | RM 864 AT LOW WATER CROSSING",
-    "projectDescription": "REPAIR DAMAGE CAUSED BY JULY 2026 RAIN STORMS AND FLOODING. DDIR NUMBER 07-435-001",
-    "projectType": "Maintenance & Operations Project",
-    "typeOfWork": "Maintenance & Operations Project",
-    "estimate": 13966.56,
-    "letDate": "10/16/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "1846-02-010"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224538",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Schleicher%201846-02-010%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Schleicher%201846-02-010%20Plans.pdf"
-  },
-  {
     "projectType": "METAL BEAM GUARD FENCE REPAIR",
     "projectDescription": "Guardrail, FY27, North Tarrant",
     "county": "Tarrant",
@@ -4471,29 +3423,6 @@
     "projectId": "A00223436",
     "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Tarrant%206506-90-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Tarrant%206506-90-001%20Plans.pdf"
-  },
-  {
-    "csj": "0924-06-765",
-    "county": "El Paso",
-    "highway": "Various",
-    "projectName": "Socorro Micromobility Vehicles",
-    "projectDescription": "Procurement of four (4) ADA-accessible microtransit vehicles for deployment via the Socorro microtransit municipal services",
-    "projectType": "Intersection Improvement",
-    "typeOfWork": "Intersection Improvement",
-    "estimate": 459999.0,
-    "letDate": "10/08/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0924-06-765"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00219117",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/El%20Paso%200924-06-765%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/El%20Paso%200924-06-765%20Plans.pdf"
   },
   {
     "projectType": "TRAFFIC CONTROL SERVICES",
@@ -4583,28 +3512,6 @@
     "projectId": "A00222098",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Ellis%206502-95-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Ellis%206502-95-001%20Plans.pdf"
-  },
-  {
-    "csj": "1544-01-019",
-    "county": "Kerr",
-    "highway": "FM 1338",
-    "projectName": "FM 1338-Emergency RPR-Goat Creek Rd",
-    "projectDescription": "DDIR#15-265-005 / July 2026 Flooding / Repair Pavement, Striping, Riprap, Embankment, Metal Beam Guard Fence, and Post Cable Fence",
-    "projectType": "Emergency Relief",
-    "typeOfWork": "Emergency Relief",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224156",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Kerr%201544-01-019%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Kerr%201544-01-019%20Plans.pdf",
-    "estimate": 637665.4,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "1544-01-019"
-    ],
-    "subCSJCount": 1
   },
   {
     "projectType": "BRIDGE PREVENTATIVE MAINTENANCE",
@@ -4806,29 +3713,6 @@
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Tom%20Green%206502-82-001%20Plans.pdf"
   },
   {
-    "csj": "0111-03-071",
-    "county": "Fort Bend",
-    "highway": "FM 521",
-    "projectName": "FM 521; At West Sycamore Road.",
-    "projectDescription": "Modify traffic signal at intersection (TR24040180)",
-    "projectType": "Traffic Signal Improvements",
-    "typeOfWork": "Traffic Signal Improvements",
-    "estimate": 407673.0,
-    "letDate": "10/01/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "0111-03-071"
-    ],
-    "subCSJCount": 1,
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224542",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Fort%20Bend%200111-03-071%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Fort%20Bend%200111-03-071%20Plans.pdf"
-  },
-  {
     "projectType": "HOT MIX",
     "projectDescription": "Hot Mix in Harrison County",
     "county": "Harrison",
@@ -4916,28 +3800,6 @@
     "projectId": "A00224062",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Harrison%206509-70-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Harrison%206509-70-001%20Plans.pdf"
-  },
-  {
-    "csj": "0142-08-008",
-    "county": "Kerr",
-    "highway": "FM 394",
-    "projectName": "FM 394 - Emergency RPR",
-    "projectDescription": "DDIR#15-265-004 / July 2026 Flooding / Permanent Repairs - Repair Pavement, Riprap, Embankment, Ped rail, and Bridge Rail.",
-    "projectType": "Emergency Relief",
-    "typeOfWork": "Emergency Relief",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00224155",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Kerr%200142-08-008%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Kerr%200142-08-008%20Plans.pdf",
-    "estimate": 1280047.35,
-    "letDate": "10/22/2026",
-    "subCSJs": [
-      "0142-08-008"
-    ],
-    "subCSJCount": 1
   },
   {
     "csj": "6509-19-001",
@@ -5186,29 +4048,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "1001-01-020",
-    "county": "Ward",
-    "highway": "FM 516",
-    "projectName": "2025 Replank Program, HWY, DOT 796258R",
-    "projectDescription": "2025 Railroad Crossing Replank Program",
-    "projectType": "Railroad Crossing Improvements",
-    "typeOfWork": "Railroad Crossing Improvements",
-    "estimate": 217963.0,
-    "letDate": "10/14/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "1001-01-020"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "CRX 1001-1-20",
-    "contractNumber": "",
-    "projectId": "A00209650",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Proposals/Ward%201001-01-020%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2026/10%20October/10%20Plans/Ward%201001-01-020%20Plans.pdf"
-  },
-  {
     "projectType": "ASPHALTIC PATCHING MATERIAL",
     "projectDescription": "To provide pothole materials throughout the Houston District. Counties to be delivered to: Montgomery, Harris, Waller, Brazoria, Fort Bend and Galveston.",
     "county": "Montgomery",
@@ -5229,28 +4068,5 @@
     "projectId": "A00222958",
     "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Proposal/Montgomery%206504-93-001%20Proposal.pdf",
     "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2026/10%20October/10%20Plans/Montgomery%206504-93-001%20Plans.pdf"
-  },
-  {
-    "csj": "5000-00-255",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "NEVI - West Houston",
-    "projectDescription": "Install 4 Direct Current Fast Charge ports along the Electric Alt Fuel Corridors plus 5 years of Operations and Maintenance.",
-    "projectType": "Transportation Non-Roadway",
-    "typeOfWork": "Transportation Non-Roadway",
-    "estimate": 983714.0,
-    "letDate": "10/19/2026",
-    "monthCode": "2026-10",
-    "subCSJs": [
-      "5000-00-255"
-    ],
-    "subCSJCount": 1,
-    "category": "State-Let-Maintenance",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00213764",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Proposals/Travis%205000-00-255%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2026/10%20October/10%20Plans/Travis%205000-00-255%20Plans.pdf"
   }
 ]

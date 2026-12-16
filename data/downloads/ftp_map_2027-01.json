@@ -1,1 +1,667 @@
-{}
+{
+  "0336-03-082": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Angelina%200336-03-082%20Proposal.pdf",
+    "proposalName": "Angelina 0336-03-082 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Angelina%200336-03-082%20Plans.pdf",
+    "planName": "Angelina 0336-03-082 Plans.pdf"
+  },
+  "0265-03-042": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Bastrop%200265-03-042%20Proposal.pdf",
+    "proposalName": "Bastrop 0265-03-042 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Bastrop%200265-03-042%20Plans.pdf",
+    "planName": "Bastrop 0265-03-042 Plans.pdf"
+  },
+  "0024-08-152": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Bexar%200024-08-152%20Proposal.pdf",
+    "proposalName": "Bexar 0024-08-152 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Bexar%200024-08-152%20Plans.pdf",
+    "planName": "Bexar 0024-08-152 Plans.pdf"
+  },
+  "0111-08-130": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Brazoria%200111-08-130%20Proposal.pdf",
+    "proposalName": "Brazoria 0111-08-130 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brazoria%200111-08-130%20Plans.pdf",
+    "planName": "Brazoria 0111-08-130 Plans.pdf"
+  },
+  "0179-02-092": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Brazoria%200179-02-092%20Proposal.pdf",
+    "proposalName": "Brazoria 0179-02-092 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brazoria%200179-02-092%20Plans.pdf",
+    "planName": "Brazoria 0179-02-092 Plans.pdf"
+  },
+  "0598-02-133": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Brazoria%200598-02-133%20Proposal.pdf",
+    "proposalName": "Brazoria 0598-02-133 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brazoria%200598-02-133%20Plans.pdf",
+    "planName": "Brazoria 0598-02-133 Plans.pdf"
+  },
+  "0049-09-103": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Brazos%200049-09-103%20Proposal.pdf",
+    "proposalName": "Brazos 0049-09-103 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brazos%200049-09-103%20Plans.pdf",
+    "planName": "Brazos 0049-09-103 Plans.pdf"
+  },
+  "0054-06-109": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Brown%200054-06-109%20Proposal.pdf",
+    "proposalName": "Brown 0054-06-109 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Brown%200054-06-109%20Plans.pdf",
+    "planName": "Brown 0054-06-109 Plans.pdf"
+  },
+  "0039-10-091": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Cameron%200039-10-091%20Proposal.pdf",
+    "proposalName": "Cameron 0039-10-091 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Cameron%200039-10-091%20Plans.pdf",
+    "planName": "Cameron 0039-10-091 Plans.pdf"
+  },
+  "1057-03-060": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Cameron%201057-03-060%20Proposal.pdf",
+    "proposalName": "Cameron 1057-03-060 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Cameron%201057-03-060%20Plans.pdf",
+    "planName": "Cameron 1057-03-060 Plans.pdf"
+  },
+  "0925-00-085": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Childress%200925-00-085%20Proposal.pdf",
+    "proposalName": "Childress 0925-00-085 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Childress%200925-00-085%20Plans.pdf",
+    "planName": "Childress 0925-00-085 Plans.pdf"
+  },
+  "0016-05-133": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Comal%200016-05-133%20Proposal.pdf",
+    "proposalName": "Comal 0016-05-133 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Comal%200016-05-133%20Plans.pdf",
+    "planName": "Comal 0016-05-133 Plans.pdf"
+  },
+  "1782-02-069": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Comal%201782-02-069%20Proposal.pdf",
+    "proposalName": "Comal 1782-02-069 Proposal.pdf",
+    "category": "State-Let-Construction"
+  },
+  "0918-47-586": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Dallas%200918-47-586%20Proposal.pdf",
+    "proposalName": "Dallas 0918-47-586 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Dallas%200918-47-586%20Plans.pdf",
+    "planName": "Dallas 0918-47-586 Plans.pdf"
+  },
+  "0718-01-077": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Denton%200718-01-077%20Proposal.pdf",
+    "proposalName": "Denton 0718-01-077 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Denton%200718-01-077%20Plans.pdf",
+    "planName": "Denton 0718-01-077 Plans.pdf"
+  },
+  "0906-00-273": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Ector%200906-00-273%20Proposal.pdf",
+    "proposalName": "Ector 0906-00-273 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Ector%200906-00-273%20Plans.pdf",
+    "planName": "Ector 0906-00-273 Plans.pdf"
+  },
+  "0906-00-296": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Ector%200906-00-296%20Proposal.pdf",
+    "proposalName": "Ector 0906-00-296 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Ector%200906-00-296%20Plans.pdf",
+    "planName": "Ector 0906-00-296 Plans.pdf"
+  },
+  "0001-04-109": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/El%20Paso%200001-04-109%20Proposal.pdf",
+    "proposalName": "El Paso 0001-04-109 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/El%20Paso%200001-04-109%20Plans.pdf",
+    "planName": "El Paso 0001-04-109 Plans.pdf"
+  },
+  "0527-06-022": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Fort%20Bend%200527-06-022%20Proposal.pdf",
+    "proposalName": "Fort Bend 0527-06-022 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Fort%20Bend%200527-06-022%20Plans.pdf",
+    "planName": "Fort Bend 0527-06-022 Plans.pdf"
+  },
+  "3312-02-019": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Galveston%203312-02-019%20Proposal.pdf",
+    "proposalName": "Galveston 3312-02-019 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Galveston%203312-02-019%20Plans.pdf",
+    "planName": "Galveston 3312-02-019 Plans.pdf"
+  },
+  "0445-01-072": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Gonzales%200445-01-072%20Proposal.pdf",
+    "proposalName": "Gonzales 0445-01-072 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Gonzales%200445-01-072%20Plans.pdf",
+    "planName": "Gonzales 0445-01-072 Plans.pdf"
+  },
+  "0045-19-066": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Grayson%200045-19-066%20Proposal.pdf",
+    "proposalName": "Grayson 0045-19-066 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Grayson%200045-19-066%20Plans.pdf",
+    "planName": "Grayson 0045-19-066 Plans.pdf"
+  },
+  "0389-05-134": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%200389-05-134%20Proposal.pdf",
+    "proposalName": "Harris 0389-05-134 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%200389-05-134%20Plans.pdf",
+    "planName": "Harris 0389-05-134 Plans.pdf"
+  },
+  "0508-01-401": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%200508-01-401%20Proposal.pdf",
+    "proposalName": "Harris 0508-01-401 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%200508-01-401%20Plans.pdf",
+    "planName": "Harris 0508-01-401 Plans.pdf"
+  },
+  "1062-02-030": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%201062-02-030%20Proposal.pdf",
+    "proposalName": "Harris 1062-02-030 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%201062-02-030%20Plans.pdf",
+    "planName": "Harris 1062-02-030 Plans.pdf"
+  },
+  "1685-02-058": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%201685-02-058%20Proposal.pdf",
+    "proposalName": "Harris 1685-02-058 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%201685-02-058%20Plans.pdf",
+    "planName": "Harris 1685-02-058 Plans.pdf"
+  },
+  "1685-05-141": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Harris%201685-05-141%20Proposal.pdf",
+    "proposalName": "Harris 1685-05-141 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Harris%201685-05-141%20Plans.pdf",
+    "planName": "Harris 1685-05-141 Plans.pdf"
+  },
+  "0227-06-033": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Hockley%200227-06-033%20Proposal.pdf",
+    "proposalName": "Hockley 0227-06-033 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Hockley%200227-06-033%20Plans.pdf",
+    "planName": "Hockley 0227-06-033 Plans.pdf"
+  },
+  "0069-10-003": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Howard%200069-10-003%20Proposal.pdf",
+    "proposalName": "Howard 0069-10-003 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Howard%200069-10-003%20Plans.pdf",
+    "planName": "Howard 0069-10-003 Plans.pdf"
+  },
+  "0249-07-072": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Jack%200249-07-072%20Proposal.pdf",
+    "proposalName": "Jack 0249-07-072 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Jack%200249-07-072%20Plans.pdf",
+    "planName": "Jack 0249-07-072 Plans.pdf"
+  },
+  "0136-05-049": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Lamar%200136-05-049%20Proposal.pdf",
+    "proposalName": "Lamar 0136-05-049 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Lamar%200136-05-049%20Plans.pdf",
+    "planName": "Lamar 0136-05-049 Plans.pdf"
+  },
+  "0700-04-056": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Llano%200700-04-056%20Proposal.pdf",
+    "proposalName": "Llano 0700-04-056 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planVolumes": [
+      {
+        "title": "Llano 0700-04-056 Vol.1 Plans.pdf",
+        "url": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Vol.1%20Plans.pdf"
+      },
+      {
+        "title": "Llano 0700-04-056 Vol.2 Plans.pdf",
+        "url": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Vol.2%20Plans.pdf"
+      }
+    ],
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Llano%200700-04-056%20Vol.1%20Plans.pdf",
+    "planName": "Llano 0700-04-056 Vol.1 Plans.pdf"
+  },
+  "0128-04-045": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/McCulloch%200128-04-045%20Proposal.pdf",
+    "proposalName": "McCulloch 0128-04-045 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/McCulloch%200128-04-045%20Plans.pdf",
+    "planName": "McCulloch 0128-04-045 Plans.pdf"
+  },
+  "0085-01-053": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Morris%200085-01-053%20Proposal.pdf",
+    "proposalName": "Morris 0085-01-053 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Morris%200085-01-053%20Plans.pdf",
+    "planName": "Morris 0085-01-053 Plans.pdf"
+  },
+  "0063-04-069": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Panola%200063-04-069%20Proposal.pdf",
+    "proposalName": "Panola 0063-04-069 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Panola%200063-04-069%20Plans.pdf",
+    "planName": "Panola 0063-04-069 Plans.pdf"
+  },
+  "0594-03-029": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Rusk%200594-03-029%20Proposal.pdf",
+    "proposalName": "Rusk 0594-03-029 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Rusk%200594-03-029%20Plans.pdf",
+    "planName": "Rusk 0594-03-029 Plans.pdf"
+  },
+  "1530-01-012": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Scurry%201530-01-012%20Proposal.pdf",
+    "proposalName": "Scurry 1530-01-012 Proposal.pdf",
+    "category": "State-Let-Construction"
+  },
+  "0910-00-151": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Smith%200910-00-151%20Proposal.pdf",
+    "proposalName": "Smith 0910-00-151 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Smith%200910-00-151%20Plans.pdf",
+    "planName": "Smith 0910-00-151 Plans.pdf"
+  },
+  "0910-00-170": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Smith%200910-00-170%20Proposal.pdf",
+    "proposalName": "Smith 0910-00-170 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Smith%200910-00-170%20Plans.pdf",
+    "planName": "Smith 0910-00-170 Plans.pdf"
+  },
+  "0014-01-032": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Tarrant%200014-01-032%20Proposal.pdf",
+    "proposalName": "Tarrant 0014-01-032 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Tarrant%200014-01-032%20Plans.pdf",
+    "planName": "Tarrant 0014-01-032 Plans.pdf"
+  },
+  "0172-09-047": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Tarrant%200172-09-047%20Proposal.pdf",
+    "proposalName": "Tarrant 0172-09-047 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Tarrant%200172-09-047%20Plans.pdf",
+    "planName": "Tarrant 0172-09-047 Plans.pdf"
+  },
+  "0908-00-135": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Taylor%200908-00-135%20Proposal.pdf",
+    "proposalName": "Taylor 0908-00-135 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Taylor%200908-00-135%20Plans.pdf",
+    "planName": "Taylor 0908-00-135 Plans.pdf"
+  },
+  "0914-00-510": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Travis%200914-00-510%20Proposal.pdf",
+    "proposalName": "Travis 0914-00-510 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Travis%200914-00-510%20Plans.pdf",
+    "planName": "Travis 0914-00-510 Plans.pdf"
+  },
+  "0914-00-518": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Travis%200914-00-518%20Proposal.pdf",
+    "proposalName": "Travis 0914-00-518 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Travis%200914-00-518%20Plans.pdf",
+    "planName": "Travis 0914-00-518 Plans.pdf"
+  },
+  "0914-00-584": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Travis%200914-00-584%20Proposal.pdf",
+    "proposalName": "Travis 0914-00-584 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Travis%200914-00-584%20Plans.pdf",
+    "planName": "Travis 0914-00-584 Plans.pdf"
+  },
+  "0495-03-070": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Van%20Zandt%200495-03-070%20Proposal.pdf",
+    "proposalName": "Van Zandt 0495-03-070 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Van%20Zandt%200495-03-070%20Plans.pdf",
+    "planName": "Van Zandt 0495-03-070 Plans.pdf"
+  },
+  "0922-00-092": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Webb%200922-00-092%20Proposal.pdf",
+    "proposalName": "Webb 0922-00-092 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Webb%200922-00-092%20Plans.pdf",
+    "planName": "Webb 0922-00-092 Plans.pdf"
+  },
+  "0922-33-217": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Webb%200922-33-217%20Proposal.pdf",
+    "proposalName": "Webb 0922-33-217 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Webb%200922-33-217%20Plans.pdf",
+    "planName": "Webb 0922-33-217 Plans.pdf"
+  },
+  "0922-33-246": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Webb%200922-33-246%20Proposal.pdf",
+    "proposalName": "Webb 0922-33-246 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Webb%200922-33-246%20Plans.pdf",
+    "planName": "Webb 0922-33-246 Plans.pdf"
+  },
+  "0089-15-019": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Wharton%200089-15-019%20Proposal.pdf",
+    "proposalName": "Wharton 0089-15-019 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Wharton%200089-15-019%20Plans.pdf",
+    "planName": "Wharton 0089-15-019 Plans.pdf"
+  },
+  "0440-05-015": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Williamson%200440-05-015%20Proposal.pdf",
+    "proposalName": "Williamson 0440-05-015 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Williamson%200440-05-015%20Part%202%20Plans.pdf",
+    "planName": "Williamson 0440-05-015 Part 2 Plans.pdf"
+  },
+  "0902-20-242": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Proposals/Wise%200902-20-242%20Proposal.pdf",
+    "proposalName": "Wise 0902-20-242 Proposal.pdf",
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Wise%200902-20-242%20Plans.pdf",
+    "planName": "Wise 0902-20-242 Plans.pdf"
+  },
+  "1728-02-069": {
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/*Comal%201728-02-069%20Part%202%20Plans.pdf",
+    "planName": "*Comal 1728-02-069 Part 2 Plans.pdf"
+  },
+  "1530-01-001": {
+    "category": "State-Let-Construction",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/01%20January/01%20Plans/Scurry%201530-01-0012%20Plans.pdf",
+    "planName": "Scurry 1530-01-0012 Plans.pdf"
+  },
+  "6510-03-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Atascosa%206510-03-001%20Proposal.pdf",
+    "proposalName": "Atascosa 6510-03-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Atascosa%206510-03-001%20Plans.pdf",
+    "planName": "Atascosa 6510-03-001 Plans.pdf"
+  },
+  "6512-37-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Bell%206512-37-001%20Proposal.pdf",
+    "proposalName": "Bell 6512-37-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Bell%206512-37-001%20Plans.pdf",
+    "planName": "Bell 6512-37-001 Plans.pdf"
+  },
+  "6496-57-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Blanco%206496-57-001%20Proposal.pdf",
+    "proposalName": "Blanco 6496-57-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Blanco%206496-57-001%20Plans.pdf",
+    "planName": "Blanco 6496-57-001 Plans.pdf"
+  },
+  "6512-38-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Bosque%206512-38-001%20Proposal.pdf",
+    "proposalName": "Bosque 6512-38-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Bosque%206512-38-001%20Plans.pdf",
+    "planName": "Bosque 6512-38-001 Plans.pdf"
+  },
+  "6509-80-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Bowie%206509-80-001%20Proposal.pdf",
+    "proposalName": "Bowie 6509-80-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Bowie%206509-80-001%20Plans.pdf",
+    "planName": "Bowie 6509-80-001 Plans.pdf"
+  },
+  "6496-63-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Burnet%206496-63-001%20Proposal.pdf",
+    "proposalName": "Burnet 6496-63-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Burnet%206496-63-001%20Plans.pdf",
+    "planName": "Burnet 6496-63-001 Plans.pdf"
+  },
+  "6513-36-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Cameron%206513-36-001%20Proposal.pdf",
+    "proposalName": "Cameron 6513-36-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Cameron%206513-36-001%20Plans.pdf",
+    "planName": "Cameron 6513-36-001 Plans.pdf"
+  },
+  "6512-35-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Falls%206512-35-001%20Proposal.pdf",
+    "proposalName": "Falls 6512-35-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Falls%206512-35-001%20Plans.pdf",
+    "planName": "Falls 6512-35-001 Plans.pdf"
+  },
+  "6513-45-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Gray%206513-45-001%20Proposal.pdf",
+    "proposalName": "Gray 6513-45-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Gray%206513-45-001%20Plans.pdf",
+    "planName": "Gray 6513-45-001 Plans.pdf"
+  },
+  "6513-53-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Guadalupe%206513-53-001%20Proposal.pdf",
+    "proposalName": "Guadalupe 6513-53-001 Proposal.pdf",
+    "category": "State-Let-Maintenance"
+  },
+  "6508-48-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Hall%206508-48-001%20Proposal.pdf",
+    "proposalName": "Hall 6508-48-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Hall%206508-48-001%20Plans.pdf",
+    "planName": "Hall 6508-48-001 Plans.pdf"
+  },
+  "6511-68-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Hidalgo%206511-68-001%20Proposal.pdf",
+    "proposalName": "Hidalgo 6511-68-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Hidalgo%206511-68-001%20Plans.pdf",
+    "planName": "Hidalgo 6511-68-001 Plans.pdf"
+  },
+  "6513-03-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Hill%206513-03-001%20Proposal.pdf",
+    "proposalName": "Hill 6513-03-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Hill%206513-03-001%20Plans.pdf",
+    "planName": "Hill 6513-03-001 Plans.pdf"
+  },
+  "6513-47-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Hutchinson%206513-47-001%20Proposal.pdf",
+    "proposalName": "Hutchinson 6513-47-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Huchinson%206513-47-001%20Plans.pdf",
+    "planName": "Huchinson 6513-47-001 Plans.pdf"
+  },
+  "6503-99-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Jefferson%206503-99-001%20Proposal.pdf",
+    "proposalName": "Jefferson 6503-99-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Jefferson%206503-99-001%20Plans.pdf",
+    "planName": "Jefferson 6503-99-001 Plans.pdf"
+  },
+  "6513-38-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Jefferson%206513-38-001%20Proposal.pdf",
+    "proposalName": "Jefferson 6513-38-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Jefferson%206513-38-001%20Plans.pdf",
+    "planName": "Jefferson 6513-38-001 Plans.pdf"
+  },
+  "6506-09-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Kaufman%206506-09-001%20Proposal.pdf",
+    "proposalName": "Kaufman 6506-09-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Kaufman%206506-09-001%20Plans.pdf",
+    "planName": "Kaufman 6506-09-001 Plans.pdf"
+  },
+  "6510-46-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/McLennan%206510-46-001%20Proposal.pdf",
+    "proposalName": "McLennan 6510-46-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/McLennan%206510-46-001%20Plans.pdf",
+    "planName": "McLennan 6510-46-001 Plans.pdf"
+  },
+  "6512-36-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/McLennan%206512-36-001%20Proposal.pdf",
+    "proposalName": "McLennan 6512-36-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/McLennan%206512-36-001%20Plans.pdf",
+    "planName": "McLennan 6512-36-001 Plans.pdf"
+  },
+  "6510-01-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Medina%206510-01-001%20Proposal.pdf",
+    "proposalName": "Medina 6510-01-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Medina%206510-01-001%20Plans.pdf",
+    "planName": "Medina 6510-01-001 Plans.pdf"
+  },
+  "6513-51-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Nolan%206513-51-001%20Proposal.pdf",
+    "proposalName": "Nolan 6513-51-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Nolan%206513-51-001%20Plans.pdf",
+    "planName": "Nolan 6513-51-001 Plans.pdf"
+  },
+  "6513-12-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Starr%206513-12-001%20Proposal.pdf",
+    "proposalName": "Starr 6513-12-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Starr%206513-12-001%20Plans.pdf",
+    "planName": "Starr 6513-12-001 Plans.pdf"
+  },
+  "6510-29-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Tarrant%206510-29-001%20Proposal.pdf",
+    "proposalName": "Tarrant 6510-29-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Tarrant%206510-29-001%20Plans.pdf",
+    "planName": "Tarrant 6510-29-001 Plans.pdf"
+  },
+  "6513-05-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Titus%206513-05-001%20Proposal.pdf",
+    "proposalName": "Titus 6513-05-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Titus%206513-05-001%20Plans.pdf",
+    "planName": "Titus 6513-05-001 Plans.pdf"
+  },
+  "6496-54-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Travis%206496-54-001%20Proposal.pdf",
+    "proposalName": "Travis 6496-54-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Travis%206496-54-001%20Plans.pdf",
+    "planName": "Travis 6496-54-001 Plans.pdf"
+  },
+  "6510-10-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Uvalde%206510-10-001%20Proposal.pdf",
+    "proposalName": "Uvalde 6510-10-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Uvalde%206510-10-001%20Plans.pdf",
+    "planName": "Uvalde 6510-10-001 Plans.pdf"
+  },
+  "6512-39-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Washington%206512-39-001%20Proposal.pdf",
+    "proposalName": "Washington 6512-39-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Washington%206512-39-001%20Plans.pdf",
+    "planName": "Washington 6512-39-001 Plans.pdf"
+  },
+  "6510-11-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Wilson%206510-11-001%20Proposal.pdf",
+    "proposalName": "Wilson 6510-11-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Wilson%206510-11-001%20Plans.pdf",
+    "planName": "Wilson 6510-11-001 Plans.pdf"
+  },
+  "6510-28-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Proposals/Wise%206510-28-001%20Proposal.pdf",
+    "proposalName": "Wise 6510-28-001 Proposal.pdf",
+    "category": "State-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/01%20January/01%20Plans/Wise%206510-28-001%20Plans.pdf",
+    "planName": "Wise 6510-28-001 Plans.pdf"
+  },
+  "6491-32-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Chambers%206491-32-001%20Proposal.pdf",
+    "proposalName": "Chambers 6491-32-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Chambers%206491-32-001%20Plans.pdf",
+    "planName": "Chambers 6491-32-001 Plans.pdf"
+  },
+  "6510-32-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Cooke%206510-32-001%20Proposal.pdf",
+    "proposalName": "Cooke 6510-32-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Cooke%206510-32-001%20Plans.pdf",
+    "planName": "Cooke 6510-32-001 Plans.pdf"
+  },
+  "6513-71-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Ector%206513-71-001%20Proposal.pdf",
+    "proposalName": "Ector 6513-71-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Ector%206513-71-001%20Plans.pdf",
+    "planName": "Ector 6513-71-001 Plans.pdf"
+  },
+  "6512-51-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/El%20Paso%206512-51-001%20Proposal.pdf",
+    "proposalName": "El Paso 6512-51-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/El%20Paso%206512-51-001%20Plans.pdf",
+    "planName": "El Paso 6512-51-001 Plans.pdf"
+  },
+  "6512-52-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/El%20Paso%206512-52-001%20Proposal.pdf",
+    "proposalName": "El Paso 6512-52-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/El%20Paso%206512-52-001%20Plans.pdf",
+    "planName": "El Paso 6512-52-001 Plans.pdf"
+  },
+  "6487-46-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Jasper%206487-46-001%20Proposal.pdf",
+    "proposalName": "Jasper 6487-46-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Jasper%206487-46-001%20Plans.pdf",
+    "planName": "Jasper 6487-46-001 Plans.pdf"
+  },
+  "6513-17-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Midland%206513-17-001%20Proposal.pdf",
+    "proposalName": "Midland 6513-17-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Midland%206513-17-001%20Plans.pdf",
+    "planName": "Midland 6513-17-001 Plans.pdf"
+  },
+  "6513-57-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Midland%206513-57-001%20Proposal.pdf",
+    "proposalName": "Midland 6513-57-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Midland%206513-57-001%20Plans.pdf",
+    "planName": "Midland 6513-57-001 Plans.pdf"
+  },
+  "6505-32-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Pecos%206505-32-001%20Proposal.pdf",
+    "proposalName": "Pecos 6505-32-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Pecos%206505-32-001%20Plans.pdf",
+    "planName": "Pecos 6505-32-001 Plans.pdf"
+  },
+  "6513-88-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Pecos%206513-88-001%20Proposal.pdf",
+    "proposalName": "Pecos 6513-88-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Pecos%206513-88-001%20Plans.pdf",
+    "planName": "Pecos 6513-88-001 Plans.pdf"
+  },
+  "6495-76-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Potter%206495-76-001%20Proposal.pdf",
+    "proposalName": "Potter 6495-76-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Potter%206495-76-001%20Plans.pdf",
+    "planName": "Potter 6495-76-001 Plans.pdf"
+  },
+  "6513-48-001": {
+    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Proposals/Randall%206513-48-001%20Proposal.pdf",
+    "proposalName": "Randall 6513-48-001 Proposal.pdf",
+    "category": "Local-Let-Maintenance",
+    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/01%20January/01%20Plans/Randall%206513-48-001%20Plans.pdf",
+    "planName": "Randall 6513-48-001 Plans.pdf"
+  }
+}

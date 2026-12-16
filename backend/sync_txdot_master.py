@@ -140,9 +140,42 @@ def process_month(month_code, start_date, end_date):
             pass
 
     master_list = []
+    skipped_counts = defaultdict(int)
     for ccsj, group in ccsj_groups.items():
         ctrl_row = next((r for r in group if r.get('control_section_job_csj') == ccsj), group[0])
         sub_csjs = sorted(list(set(r.get('control_section_job_csj') for r in group if r.get('control_section_job_csj'))))
+
+        in_ftp = ccsj in ftp_map
+
+        # 1. Strict Effective Letting Month Check (prevents rescheduled projects from duplicating into old months)
+        eff_iso = ctrl_row.get('bid_received_until_date_and') or ctrl_row.get('project_approved_let_date') or ctrl_row.get('project_estimated_let_date') or ''
+        eff_month = eff_iso[:7]
+        if eff_month and eff_month != month_code:
+            skipped_counts['rescheduled_other_month'] += 1
+            continue
+
+        # 2. Exclude Closed / Cancelled / Inactive records
+        status_low = (ctrl_row.get('project_status') or 'Active').strip().lower()
+        if status_low in ('closed', 'cancelled', 'canceled', 'inactive', 'deleted'):
+            skipped_counts['inactive_or_closed'] += 1
+            continue
+
+        # 3. Exclude Non-Let / Donation / Transfer / Feasibility / Local Agency (Non-TxDOT) projects
+        raw_proj_type = (ctrl_row.get('project_type') or '').strip()
+        raw_let_type = (ctrl_row.get('let_type_description') or '').strip()
+        raw_stage = (ctrl_row.get('project_stage') or '').strip()
+        has_bid_until = bool(ctrl_row.get('bid_received_until_date_and'))
+
+        if not in_ftp:
+            if raw_proj_type not in ('Construction', 'Maintenance'):
+                skipped_counts[f'non_biddable_type:{raw_proj_type or "NONE"}'] += 1
+                continue
+            if raw_let_type not in ('Statewide Let', 'Local District Let'):
+                skipped_counts[f'non_txdot_let:{raw_let_type or "UNASSIGNED"}'] += 1
+                continue
+            if raw_stage in ('Initiate', 'Planning') and not has_bid_until:
+                skipped_counts[f'draft_stage:{raw_stage}'] += 1
+                continue
         
         # Best estimate across bundled sections
         est = 0.0
@@ -302,6 +335,8 @@ def process_month(month_code, start_date, end_date):
             })
 
     total_sub = sum(p.get('subCSJCount', 1) for p in master_list)
+    if skipped_counts:
+        print(f"Filtered out non-biddable/draft/rescheduled rows ({month_code}): {dict(skipped_counts)}")
     print(f"Result for {month_code}: {len(master_list)} Master Contracts ({total_sub} TxDOT Projects)")
 
     for d in DOWNLOADS_DIRS:

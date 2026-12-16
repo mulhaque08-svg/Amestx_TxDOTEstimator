@@ -26,28 +26,6 @@
     "subCSJCount": 5
   },
   {
-    "csj": "6513-87-001",
-    "county": "Burnet",
-    "highway": "US0281",
-    "projectName": "FY 27 Striping Burnet AO",
-    "projectDescription": "Pavement Markings",
-    "projectType": "PAVEMENT MARKINGS",
-    "typeOfWork": "PAVEMENT MARKINGS",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00225799",
-    "contractNumber": "",
-    "projectId": "A00225799",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Burnet%206513-87-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Burnet%206513-87-001%20Plans.pdf",
-    "estimate": 950000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6513-87-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0406-02-035",
     "county": "Coke",
     "highway": "SH 158",
@@ -293,50 +271,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6513-70-001",
-    "county": "Newton",
-    "highway": "SH0012",
-    "projectName": "SH 12 Base Repair and Overlay",
-    "projectDescription": "2\" SP-C Overlay, Full Depth Base Repairs, and Restripe",
-    "projectType": "BASE REPAIR WITH SEAL COAT AND/OR OVERLAY",
-    "typeOfWork": "BASE REPAIR WITH SEAL COAT AND/OR OVERLAY",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00225736",
-    "contractNumber": "",
-    "projectId": "A00225736",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Newton%206513-70-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Newton%206513-70-001%20Plans.pdf",
-    "estimate": 2000000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6513-70-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0910-00-139",
-    "county": "Smith",
-    "highway": "Various",
-    "projectName": "Survey Staking & BRDG Scour RPT SVCS",
-    "projectDescription": "Surveying and line staking services in support of ROW and utility clearing operations and bridge scour reports on various road widening projects and Railroad Crossing Surveys across the Tyler District.",
-    "projectType": "Widen Road - Add Lanes",
-    "typeOfWork": "Widen Road - Add Lanes",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00196315",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Proposals/Smith%200910-00-139%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Plans/Smith%200910-00-139%20Plans.pdf",
-    "estimate": 0.0,
-    "letDate": "04/25/2027",
-    "subCSJs": [
-      "0910-00-139"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0069-02-033",
     "county": "Glasscock",
     "highway": "US 87",
@@ -378,72 +312,6 @@
     "letDate": "04/20/2027",
     "subCSJs": [
       "6505-97-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0005-02-132",
-    "county": "Midland",
-    "highway": "BI 20E",
-    "projectName": "BI20_CR1297_INTERSECTION_IMPROVEMENTS",
-    "projectDescription": "DESIGN AND CONSTRUCTION OF INTERSECTION IMPROVEMENTS, INCLUDING A GREEN-T CONFIGURATION, SIGNALS, SIGNAGE, PAVEMENT MARKINGS, AND ROADWAY/DRAINAGE UPGRADES",
-    "projectType": "Interchange Improvement",
-    "typeOfWork": "Interchange Improvement",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00221711",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Midland%200005-02-132%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Midland%200005-02-132%20Plans.pdf",
-    "estimate": 1740802.91,
-    "letDate": "04/28/2027",
-    "subCSJs": [
-      "0005-02-132"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6508-88-001",
-    "county": "Jefferson",
-    "highway": "SH0073",
-    "projectName": "SH73 Increase Superelevation",
-    "projectDescription": "Mill, Increase superelevation, level-up, and overlay",
-    "projectType": "ASPHALT PAVEMENT REPAIR",
-    "typeOfWork": "ASPHALT PAVEMENT REPAIR",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00223926",
-    "contractNumber": "",
-    "projectId": "A00223926",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Jefferson%206508-88-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Jefferson%206508-88-001%20Plans.pdf",
-    "estimate": 1.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6508-88-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6496-73-001",
-    "county": "Caldwell",
-    "highway": "US0183",
-    "projectName": "FY 27 Caldwell Lockhart Maint. Mowing",
-    "projectDescription": "Mowing ROW",
-    "projectType": "MOWING HIGHWAY RIGHT OF WAY",
-    "typeOfWork": "MOWING HIGHWAY RIGHT OF WAY",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219466",
-    "contractNumber": "",
-    "projectId": "A00219466",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Caldwell%206496-73-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Caldwell%206496-73-001%20Plans.pdf",
-    "estimate": 340000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6496-73-001"
     ],
     "subCSJCount": 1
   },
@@ -520,50 +388,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6508-72-001",
-    "county": "Harris",
-    "highway": "SH 99",
-    "projectName": "SH 99 FAM 1",
-    "projectDescription": "Flexible Asset Maintenance of Highways",
-    "projectType": "Performance Based Contract",
-    "typeOfWork": "Performance Based Contract",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00223879",
-    "contractNumber": "",
-    "projectId": "A00223879",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Harris%206508-72-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Harris%206508-72-001%20Plans.pdf",
-    "estimate": 25000000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6508-72-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5500-00-159",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "US 90-A Signal",
-    "projectDescription": "Turn Lane",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223817",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Travis%205500-00-159%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Travis%205500-00-159%20Plans.pdf",
-    "estimate": 2707.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "5500-00-159"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0905-00-143",
     "county": "Lubbock",
     "highway": "Various",
@@ -582,28 +406,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0905-00-143"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0502-01-252",
-    "county": "Harris",
-    "highway": "SH 225",
-    "projectName": "SH 225, At Goodyear Drive",
-    "projectDescription": "Non-Preemption project to include Exhibit A. Install new 6x8 standard cabin and traffic signal devices (no gates). The signal cabin to interface with traffic signal arrangement for crossing warning system. Traffic signals to be maintained by others.",
-    "projectType": "Railroad Crossing Improvements",
-    "typeOfWork": "Railroad Crossing Improvements",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00214932",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Proposals/Harris%200502-01-252%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Plans/Harris%200502-01-252%20Plans.pdf",
-    "estimate": 600000.0,
-    "letDate": "04/15/2027",
-    "subCSJs": [
-      "0502-01-252"
     ],
     "subCSJCount": 1
   },
@@ -657,28 +459,6 @@
     "subCSJCount": 5
   },
   {
-    "csj": "0440-06-027",
-    "county": "Travis",
-    "highway": "SH 130",
-    "projectName": "SH 130 Traffic and Revenue Study",
-    "projectDescription": "Traffic and revenue study for proposed improvements (frontage roads, ramps, u-turns, bridge widening, etc.).",
-    "projectType": "Highway Operations Program",
-    "typeOfWork": "Highway Operations Program",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00188122",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Travis%200440-06-027%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Travis%200440-06-027%20Plans.pdf",
-    "estimate": 40000.0,
-    "letDate": "04/01/2027",
-    "subCSJs": [
-      "0440-06-027"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "1392-01-059",
     "county": "Collin",
     "highway": "FM 1378",
@@ -720,50 +500,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0015-10-073"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0915-00-249",
-    "county": "Bexar",
-    "highway": "Various",
-    "projectName": "VA: 0915-00-249; HERO",
-    "projectDescription": "Safety Service Patrol on Controlled Access Highways in Bexar, Comal and Kendall Counties-FY 2027",
-    "projectType": "Hero Program",
-    "typeOfWork": "Hero Program",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00184263",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Proposals/Bexar%200915-00-249%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Plans/Bexar%200915-00-249%20Plans.pdf",
-    "estimate": 8387386.0,
-    "letDate": "04/01/2027",
-    "subCSJs": [
-      "0915-00-249"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6497-16-001",
-    "county": "Lubbock",
-    "highway": "US0082",
-    "projectName": "FY27 Lubbock Concrete Repair",
-    "projectDescription": "FY27 Lubbock Concrete Repair",
-    "projectType": "CURB & GUTTER MAINT",
-    "typeOfWork": "CURB & GUTTER MAINT",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219547",
-    "contractNumber": "",
-    "projectId": "A00219547",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Lubbock%206497-16-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Lubbock%206497-16-001%20Plans.pdf",
-    "estimate": 500000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6497-16-001"
     ],
     "subCSJCount": 1
   },
@@ -932,28 +668,6 @@
     "subCSJCount": 2
   },
   {
-    "csj": "6502-87-001",
-    "county": "Harris",
-    "highway": "IH0010",
-    "projectName": "FY27 Diamond Grind IH 10",
-    "projectDescription": "Diamond Grind Outside Lanes Only.",
-    "projectType": "SKID RESTORATION (NON-REHAB)",
-    "typeOfWork": "SKID RESTORATION (NON-REHAB)",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00222011",
-    "contractNumber": "",
-    "projectId": "A00222011",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Harris%206502-87-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Harris%206502-87-001%20Plans.pdf",
-    "estimate": 400000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6502-87-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "1179-03-012",
     "county": "Parker",
     "highway": "FM 2552",
@@ -998,28 +712,6 @@
       "0187-01-060"
     ],
     "subCSJCount": 3
-  },
-  {
-    "csj": "6503-70-001",
-    "county": "Galveston",
-    "highway": "FM0518",
-    "projectName": "Milling and Overlay remove Wide Flange",
-    "projectDescription": "Milling and Overlay",
-    "projectType": "MILL AND INLAY",
-    "typeOfWork": "MILL AND INLAY",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00222455",
-    "contractNumber": "",
-    "projectId": "A00222455",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Galveston%206503-70-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Galveston%206503-70-001%20Plans.pdf",
-    "estimate": 2200000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6503-70-001"
-    ],
-    "subCSJCount": 1
   },
   {
     "csj": "0918-46-372",
@@ -1128,28 +820,6 @@
     "letDate": "04/20/2027",
     "subCSJs": [
       "6505-99-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0912-00-672",
-    "county": "Harris",
-    "highway": "Various",
-    "projectName": "SH 99, Seg H & I2 (Studies)",
-    "projectDescription": "Traffic signal studies, traffic signal designs and reviews, speed zone studies, and miscellaneous traffic items",
-    "projectType": "Engineering Design/Study",
-    "typeOfWork": "Engineering Design/Study",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "C 912-00-672",
-    "contractNumber": "",
-    "projectId": "A00187768",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Proposals/Harris%200912-00-672%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Plans/Harris%200912-00-672%20Plans.pdf",
-    "estimate": 3000000.0,
-    "letDate": "04/15/2027",
-    "subCSJs": [
-      "0912-00-672"
     ],
     "subCSJCount": 1
   },
@@ -1432,50 +1102,6 @@
     "subCSJCount": 2
   },
   {
-    "csj": "2851-01-057",
-    "county": "Brazos",
-    "highway": "FM 2818",
-    "projectName": "FM 2818: Smith Lake Blvd Signal- DA FY26",
-    "projectDescription": "Installation of Traffic Signal",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00220885",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Brazos%202851-01-057%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Brazos%202851-01-057%20Plans.pdf",
-    "estimate": 374852.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "2851-01-057"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6496-67-001",
-    "county": "Travis",
-    "highway": "IH0035",
-    "projectName": "FY27 Signal Repair with Emer Call Outs",
-    "projectDescription": "Signal repair with emergency call outs",
-    "projectType": "TRAFFIC SIGNAL MAINTENANCE",
-    "typeOfWork": "TRAFFIC SIGNAL MAINTENANCE",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219460",
-    "contractNumber": "",
-    "projectId": "A00219460",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Travis%206496-67-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Travis%206496-67-001%20Plans.pdf",
-    "estimate": 1200000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6496-67-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "6511-54-001",
     "county": "Dallas",
     "highway": "IH0030",
@@ -1560,50 +1186,6 @@
     "letDate": "04/20/2027",
     "subCSJs": [
       "6506-04-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0720-01-049",
-    "county": "Grimes",
-    "highway": "FM 149",
-    "projectName": "FM 149 Rd E: L Turn Ln - LOSA FY26",
-    "projectDescription": "Construct left turn lane",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency - Local Funded",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00220948",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Grimes%200720-01-049%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Grimes%200720-01-049%20Plans.pdf",
-    "estimate": 474183.65,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "0720-01-049"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6511-48-001",
-    "county": "Dallas",
-    "highway": "US0080",
-    "projectName": "APS Push Button Components 2027",
-    "projectDescription": "Polara APS Push Button and components",
-    "projectType": "ROW Traffic Materials",
-    "typeOfWork": "ROW Traffic Materials",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "TMC - A00224487",
-    "contractNumber": "",
-    "projectId": "A00224487",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Dallas%206511-48-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Dallas%206511-48-001%20Plans.pdf",
-    "estimate": 149950.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6511-48-001"
     ],
     "subCSJCount": 1
   },
@@ -1764,28 +1346,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6511-92-001",
-    "county": "Gregg",
-    "highway": "IH0020",
-    "projectName": "FY 27 IH 20 Total Maintenance",
-    "projectDescription": "For the total maintenance of IH 29 in the Tyler District.",
-    "projectType": "Total Maintenance",
-    "typeOfWork": "Total Maintenance",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00224592",
-    "contractNumber": "",
-    "projectId": "A00224592",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Gregg%206511-92-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Gregg%206511-92-001%20Plans.pdf",
-    "estimate": 5200000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6511-92-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0720-02-114",
     "county": "Montgomery",
     "highway": "FM 149",
@@ -1848,50 +1408,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "1139-02-024"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6463-73-001",
-    "county": "Montgomery",
-    "highway": "IH0069",
-    "projectName": "Bridge Maintenance RMC 6463-73-001",
-    "projectDescription": "Bridge Repair and Maintenance throughout Montgomery County.",
-    "projectType": "BRIDGE REPAIR",
-    "typeOfWork": "BRIDGE REPAIR",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00207276",
-    "contractNumber": "",
-    "projectId": "A00207276",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Montgomery%206463-73-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Montgomery%206463-73-001%20Plans.pdf",
-    "estimate": 700000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6463-73-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6514-01-001",
-    "county": "Denton",
-    "highway": "US0380",
-    "projectName": "04 Flexible Base - 04/2027",
-    "projectDescription": "Flexible Base",
-    "projectType": "FLEXIBLE BASE",
-    "typeOfWork": "FLEXIBLE BASE",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "MMC - A00225836",
-    "contractNumber": "",
-    "projectId": "A00225836",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Denton%206514-01-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Denton%206514-01-001%20Plans.pdf",
-    "estimate": 112500.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6514-01-001"
     ],
     "subCSJCount": 1
   },
@@ -2029,29 +1545,6 @@
     "subCSJCount": 2
   },
   {
-    "csj": "0002-14-048",
-    "county": "El Paso",
-    "highway": "FM 258",
-    "projectName": "TA23PDNTSocorroActTransportPH1",
-    "projectDescription": "Construct on FM258 (Socorro Rd) sidewalk from Nicholas Rd to Cougar Park Access Rd and SUP from Franklin Drain to Glorietta Rd. Will include ped crossings, signage, lighting and pave markings.",
-    "projectType": "Bicycle And Pedestrian Improvements",
-    "typeOfWork": "Bicycle And Pedestrian Improvements",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00207016",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/El%20Paso%200002-14-048%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/El%20Paso%200002-14-048%20Plans.pdf",
-    "estimate": 6166337.98,
-    "letDate": "04/02/2027",
-    "subCSJs": [
-      "0002-14-048",
-      "0924-06-769"
-    ],
-    "subCSJCount": 2
-  },
-  {
     "csj": "6514-03-001",
     "county": "Denton",
     "highway": "US0380",
@@ -2092,28 +1585,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "1415-02-054"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6508-12-001",
-    "county": "Dallas",
-    "highway": "US0080",
-    "projectName": "Battery Back-Up System APC 2027",
-    "projectDescription": "Battery Back-Up (BBU) System Components (Materials Only)",
-    "projectType": "ROW Traffic Materials",
-    "typeOfWork": "ROW Traffic Materials",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "TMC - A00223722",
-    "contractNumber": "",
-    "projectId": "A00223722",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Dallas%206508-12-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Dallas%206508-12-001%20Plans.pdf",
-    "estimate": 150000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6508-12-001"
     ],
     "subCSJCount": 1
   },
@@ -2275,28 +1746,6 @@
     "subCSJCount": 2
   },
   {
-    "csj": "6496-70-001",
-    "county": "Hays",
-    "highway": "FM2001",
-    "projectName": "FY 27 South Austin MBGF",
-    "projectDescription": "Repair, replace, and upgrade MBGF",
-    "projectType": "METAL BEAM GUARD FENCE REPAIR",
-    "typeOfWork": "METAL BEAM GUARD FENCE REPAIR",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219463",
-    "contractNumber": "",
-    "projectId": "A00219463",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Hays%206496-70-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Hays%206496-70-001%20Plans.pdf",
-    "estimate": 1500000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6496-70-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "6509-95-001",
     "county": "Jefferson",
     "highway": "IH0010",
@@ -2341,50 +1790,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6513-11-001",
-    "county": "Collin",
-    "highway": "US0075",
-    "projectName": "ATTENUATOR 07 04.27",
-    "projectDescription": "CRASH CUSHION ATTENUATOR REPAIR",
-    "projectType": "CRASH CUSHION ATTENUATOR REPAIR",
-    "typeOfWork": "CRASH CUSHION ATTENUATOR REPAIR",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00225328",
-    "contractNumber": "",
-    "projectId": "A00225328",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Collin%206513-11-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Collin%206513-11-001%20Plans.pdf",
-    "estimate": 150000.0,
-    "letDate": "04/14/2027",
-    "subCSJs": [
-      "6513-11-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "0916-00-282",
-    "county": "Nueces",
-    "highway": "HOLLY RD",
-    "projectName": "L_3CRP_CorpusChristi1HollyRdTourismTrail",
-    "projectDescription": "The project will construct a 15-foot-wide shared-use path and a new pedestrian bridge across Oso Bay. The project will renovate the existing train trestle bridge and connect the Holly Road and Flour Bluff Drive shared-use paths.",
-    "projectType": "Construct Pedestrian Infrastructure",
-    "typeOfWork": "Construct Pedestrian Infrastructure",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local Agency Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00206954",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Nueces%200916-00-282%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Nueces%200916-00-282%20Plans.pdf",
-    "estimate": 9480737.0,
-    "letDate": "04/01/2027",
-    "subCSJs": [
-      "0916-00-282"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "2552-03-071",
     "county": "El Paso",
     "highway": "SL 375",
@@ -2403,28 +1808,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "2552-03-071"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6513-86-001",
-    "county": "Bastrop",
-    "highway": "FM0535",
-    "projectName": "FY 27 Striping Bastrop AO",
-    "projectDescription": "Pavement Markings",
-    "projectType": "PAVEMENT MARKINGS",
-    "typeOfWork": "PAVEMENT MARKINGS",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00225798",
-    "contractNumber": "",
-    "projectId": "A00225798",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Bastrop%206513-86-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Bastrop%206513-86-001%20Plans.pdf",
-    "estimate": 950000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6513-86-001"
     ],
     "subCSJCount": 1
   },
@@ -2492,28 +1875,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0055-08-120"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6509-91-001",
-    "county": "San Jacinto",
-    "highway": "SH0150",
-    "projectName": "FY 27 San Jacinto Tree Trimming",
-    "projectDescription": "Tree Trimming and Brush Removal in Trinity County.",
-    "projectType": "TREE TRIMMING AND BRUSH REMOVAL",
-    "typeOfWork": "TREE TRIMMING AND BRUSH REMOVAL",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00224089",
-    "contractNumber": "",
-    "projectId": "A00224089",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/San%20Jacinto%206509-91-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/San%20Jacinto%206509-91-001%20Plans.pdf",
-    "estimate": 184235.0,
-    "letDate": "04/21/2027",
-    "subCSJs": [
-      "6509-91-001"
     ],
     "subCSJCount": 1
   },
@@ -2628,28 +1989,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6496-66-001",
-    "county": "Travis",
-    "highway": "US0290",
-    "projectName": "FY 27 Travis South Maint Mowing",
-    "projectDescription": "Mowing ROW",
-    "projectType": "MOWING HIGHWAY RIGHT OF WAY",
-    "typeOfWork": "MOWING HIGHWAY RIGHT OF WAY",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219459",
-    "contractNumber": "",
-    "projectId": "A00219459",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Travis%206496-66-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Travis%206496-66-001%20Plans.pdf",
-    "estimate": 230000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6496-66-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0976-03-125",
     "county": "Galveston",
     "highway": "FM 518",
@@ -2712,28 +2051,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0907-00-246"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "5500-00-158",
-    "county": "Travis",
-    "highway": "Various",
-    "projectName": "US 59 Postel Porter North Manufacturing",
-    "projectDescription": "Turn Lane",
-    "projectType": "Donation",
-    "typeOfWork": "Donation",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00223714",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Travis%205500-00-158%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Travis%205500-00-158%20Plans.pdf",
-    "estimate": 16529.9,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "5500-00-158"
     ],
     "subCSJCount": 1
   },
@@ -2958,50 +2275,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6496-65-001",
-    "county": "Lee",
-    "highway": "US0290",
-    "projectName": "FY 27 Lee Co. Mowing",
-    "projectDescription": "Mowing Hwy ROW",
-    "projectType": "MOWING HIGHWAY RIGHT OF WAY",
-    "typeOfWork": "MOWING HIGHWAY RIGHT OF WAY",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219458",
-    "contractNumber": "",
-    "projectId": "A00219458",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Lee%206496-65-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Lee%206496-65-001%20Plans.pdf",
-    "estimate": 450000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6496-65-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "3292-01-018",
-    "county": "Bell",
-    "highway": "FM 93",
-    "projectName": "LOSA | IOI | FM 93 | At Hartrick Bluff",
-    "projectDescription": "Widen roadway to add left turn lane and install signals.",
-    "projectType": "Intersection Improvement",
-    "typeOfWork": "Intersection Improvement",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00221225",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Bell%203292-01-018%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Bell%203292-01-018%20Plans.pdf",
-    "estimate": 1900000.0,
-    "letDate": "04/01/2027",
-    "subCSJs": [
-      "3292-01-018"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "2374-01-197",
     "county": "Dallas",
     "highway": "IH 635",
@@ -3180,72 +2453,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "6509-11-001",
-    "county": "Galveston",
-    "highway": "FM0518",
-    "projectName": "RMC 6509-11-001 Full Depth Repair",
-    "projectDescription": "Full Depth Repairs on Various Highways in Galveston County.",
-    "projectType": "FULL DEPTH CONCRETE REPAIR",
-    "typeOfWork": "FULL DEPTH CONCRETE REPAIR",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00223967",
-    "contractNumber": "",
-    "projectId": "A00223967",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Galveston%206509-11-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Galveston%206509-11-001%20Plans.pdf",
-    "estimate": 922000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6509-11-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6506-93-001",
-    "county": "Harris",
-    "highway": "IH0610",
-    "projectName": "RMC 6506-93-001 Maint of Illum. Syst",
-    "projectDescription": "Maintenance of Illumination Systems",
-    "projectType": "ILLUMINATION MAINTENANCE",
-    "typeOfWork": "ILLUMINATION MAINTENANCE",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00223444",
-    "contractNumber": "",
-    "projectId": "A00223444",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Harris%206506-93-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Harris%206506-93-001%20Plans.pdf",
-    "estimate": 2671630.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6506-93-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6506-94-001",
-    "county": "Harris",
-    "highway": "IH0610",
-    "projectName": "loop det",
-    "projectDescription": "Loop Detector Repair and/or Replacement",
-    "projectType": "TRAFFIC SIGNAL MAINTENANCE",
-    "typeOfWork": "TRAFFIC SIGNAL MAINTENANCE",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00223446",
-    "contractNumber": "",
-    "projectId": "A00223446",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Harris%206506-94-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Harris%206506-94-001%20Plans.pdf",
-    "estimate": 1127272.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6506-94-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0915-00-289",
     "county": "Bexar",
     "highway": "Various",
@@ -3290,28 +2497,6 @@
     "subCSJCount": 1
   },
   {
-    "csj": "0912-00-671",
-    "county": "Harris",
-    "highway": "Various",
-    "projectName": "SH 99, Seg D, E, F1, F2 & G (Studies)",
-    "projectDescription": "Traffic signal studies, traffic signal designs and reviews, speed zone studies, and miscellaneous traffic items",
-    "projectType": "Engineering Design/Study",
-    "typeOfWork": "Engineering Design/Study",
-    "category": "State-Let-Construction",
-    "letType": "Non-Let and Values",
-    "stateProjectNumber": "C 912-00-671",
-    "contractNumber": "",
-    "projectId": "A00187765",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Proposals/Harris%200912-00-671%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Construction/2027/04%20April/04%20Plans/Harris%200912-00-671%20Plans.pdf",
-    "estimate": 5000000.0,
-    "letDate": "04/15/2027",
-    "subCSJs": [
-      "0912-00-671"
-    ],
-    "subCSJCount": 1
-  },
-  {
     "csj": "0545-05-018",
     "county": "Rusk",
     "highway": "FM 839",
@@ -3352,28 +2537,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0919-00-101"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6483-62-001",
-    "county": "Hunt",
-    "highway": "IH0030",
-    "projectName": "AFA in Hunt Co.",
-    "projectDescription": "The CSJ created for AFA purposes only for sign replacement per East Texas A&M in Hunt County.  Requested by Doug Miller, and approved by Darius Samuels.",
-    "projectType": "LARGE SIGN REPLACEMENT",
-    "typeOfWork": "LARGE SIGN REPLACEMENT",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00215224",
-    "contractNumber": "",
-    "projectId": "A00215224",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Hunt%206483-62-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Hunt%206483-62-001%20Plans.pdf",
-    "estimate": 16000.0,
-    "letDate": "04/01/2027",
-    "subCSJs": [
-      "6483-62-001"
     ],
     "subCSJCount": 1
   },
@@ -3440,50 +2603,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0291-01-053"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "3128-01-015",
-    "county": "Coryell",
-    "highway": "FM 116",
-    "projectName": "LOSA | FM 116 | US190 to Commerce",
-    "projectDescription": "WIDEN PAVEMENT TO CONSTRUCT DEDICATED SOUTBOUND TURN LANE",
-    "projectType": "Intersection Improvements With Right And/Or Left T",
-    "typeOfWork": "Intersection Improvements With Right And/Or Left T",
-    "category": "Local-Let-Maintenance",
-    "letType": "Non-Let Local Donate",
-    "stateProjectNumber": "",
-    "contractNumber": "",
-    "projectId": "A00221493",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Coryell%203128-01-015%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Coryell%203128-01-015%20Plans.pdf",
-    "estimate": 992012.5,
-    "letDate": "04/01/2027",
-    "subCSJs": [
-      "3128-01-015"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6509-46-001",
-    "county": "Harris",
-    "highway": "SL0008",
-    "projectName": "RMC 6509-46-001 CCA Repair",
-    "projectDescription": "CCA Repair/Replacement on Various Highways in South Harris County.",
-    "projectType": "CRASH CUSHION ATTENUATOR REPAIR",
-    "typeOfWork": "CRASH CUSHION ATTENUATOR REPAIR",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00224011",
-    "contractNumber": "",
-    "projectId": "A00224011",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Harris%206509-46-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Harris%206509-46-001%20Plans.pdf",
-    "estimate": 750000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6509-46-001"
     ],
     "subCSJCount": 1
   },
@@ -3572,116 +2691,6 @@
     "letDate": "04/06/2027",
     "subCSJs": [
       "0914-00-599"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6513-54-001",
-    "county": "Denton",
-    "highway": "IH0035",
-    "projectName": "Sweeping Debris 04 0426",
-    "projectDescription": "Sweeping and Debris Removal",
-    "projectType": "SWEEPING AND DEBRIS REMOVAL",
-    "typeOfWork": "SWEEPING AND DEBRIS REMOVAL",
-    "category": "Local-Let-Maintenance",
-    "letType": "Local District Let",
-    "stateProjectNumber": "RMC - A00225602",
-    "contractNumber": "",
-    "projectId": "A00225602",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Denton%206513-54-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Denton%206513-54-001%20Plans.pdf",
-    "estimate": 850000.0,
-    "letDate": "04/14/2027",
-    "subCSJs": [
-      "6513-54-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6506-92-001",
-    "county": "Harris",
-    "highway": "IH0610",
-    "projectName": "RMC 6506-92-001 Prevt Mnt of Sgnl Equip",
-    "projectDescription": "Preventative Maintenance of Signal Equipment",
-    "projectType": "TRAFFIC SIGNAL MAINTENANCE",
-    "typeOfWork": "TRAFFIC SIGNAL MAINTENANCE",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00223441",
-    "contractNumber": "",
-    "projectId": "A00223441",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Harris%206506-92-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Harris%206506-92-001%20Plans.pdf",
-    "estimate": 1678290.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6506-92-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6511-47-001",
-    "county": "Dallas",
-    "highway": "US0080",
-    "projectName": "Traffic Signal Cabinet & Components 2027",
-    "projectDescription": "Henke Traffic Signal Controller Cabinet and Components (Materials Only)",
-    "projectType": "ROW Traffic Materials",
-    "typeOfWork": "ROW Traffic Materials",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "TMC - A00224486",
-    "contractNumber": "",
-    "projectId": "A00224486",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Dallas%206511-47-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Dallas%206511-47-001%20Plans.pdf",
-    "estimate": 150000.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6511-47-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6496-64-001",
-    "county": "Travis",
-    "highway": "FM0973",
-    "projectName": "FY 27 Travis Central Maint. Mowing",
-    "projectDescription": "Mowing ROW",
-    "projectType": "MOWING HIGHWAY RIGHT OF WAY",
-    "typeOfWork": "MOWING HIGHWAY RIGHT OF WAY",
-    "category": "State-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "RMC - A00219457",
-    "contractNumber": "",
-    "projectId": "A00219457",
-    "proposalUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Proposals/Travis%206496-64-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/State-Let-Maintenance/2027/04%20April/04%20Plans/Travis%206496-64-001%20Plans.pdf",
-    "estimate": 260000.0,
-    "letDate": "04/07/2027",
-    "subCSJs": [
-      "6496-64-001"
-    ],
-    "subCSJCount": 1
-  },
-  {
-    "csj": "6510-54-001",
-    "county": "Dallas",
-    "highway": "IH0030",
-    "projectName": "Flashing Beacon (Materials Only)",
-    "projectDescription": "Furnish Flashing Beacon Assemblies (Materials Only)",
-    "projectType": "ROW Traffic Materials",
-    "typeOfWork": "ROW Traffic Materials",
-    "category": "Local-Let-Maintenance",
-    "letType": "Statewide Let",
-    "stateProjectNumber": "TMC - A00224249",
-    "contractNumber": "",
-    "projectId": "A00224249",
-    "proposalUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Proposals/Dallas%206510-54-001%20Proposal.pdf",
-    "planUrl": "https://ftp.txdot.gov/plans/Local-Let-Maintenance/2027/04%20April/04%20Plans/Dallas%206510-54-001%20Plans.pdf",
-    "estimate": 26075.0,
-    "letDate": "04/06/2027",
-    "subCSJs": [
-      "6510-54-001"
     ],
     "subCSJCount": 1
   },
