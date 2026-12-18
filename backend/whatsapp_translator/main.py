@@ -57,7 +57,7 @@ PUBLIC_BASE_URL = os.environ.get("PUBLIC_BASE_URL", "https://amestx-translator-8
 TELNYX_API_KEY = os.environ.get("TELNYX_API_KEY", "")
 TELNYX_MESSAGING_PROFILE_ID = os.environ.get("TELNYX_MESSAGING_PROFILE_ID", "4001a219-04c1-46fb-a83d-b27a4ac40ba1")
 TELNYX_TEXML_APP_ID = os.environ.get("TELNYX_TEXML_APP_ID", "3101859461770249628")
-TELNYX_DEFAULT_NUMBER = os.environ.get("TELNYX_DEFAULT_NUMBER", "+13466880017")
+TELNYX_DEFAULT_NUMBER = os.environ.get("TELNYX_DEFAULT_NUMBER", "+18445438844")
 
 speech_client = None
 tts_client = None
@@ -349,7 +349,7 @@ def send_telnyx_sms(to_number: str, from_number: Optional[str] = None, text: str
     sender = TELNYX_DEFAULT_NUMBER
     if from_number:
         clean_from = "+" + normalize_phone(from_number)
-        if "3466880017" in clean_from:
+        if any(n in clean_from for n in ("8445438844", "3466880017", "8329407003", "7132508692", "3467608647", "4698980915", "5129578724")):
             sender = clean_from
 
     payload = {
