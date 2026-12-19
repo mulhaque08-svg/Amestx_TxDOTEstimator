@@ -3652,7 +3652,7 @@
                         AV
                     </div>
                     <div class="text-right">
-                        <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-xs text-left leading-relaxed">
+                        <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-sm text-left leading-relaxed">
                             <div>${escapeHtml(msg.body)}</div>
                         </div>
                         <div class="text-[10px] text-slate-400 mt-1 font-mono">${timeTxt} &bull; ${escapeHtml(deliveryLabel)}</div>
@@ -3660,19 +3660,22 @@
                 `;
             } else {
                 const recvLine = formatSmsPhoneHyphen(msg.to || '+18445438844') || '(844)-543-8844';
+                const hasTranslation = !!(msg.translation && msg.translation.trim() && msg.translation.trim().toLowerCase() !== String(msg.body || '').trim().toLowerCase());
                 bubble.className = "flex items-start gap-3 max-w-lg animate-in fade-in slide-in-from-bottom-2";
                 bubble.innerHTML = `
                     <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
                         CL
                     </div>
                     <div>
-                        <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200 text-xs text-slate-800 leading-relaxed">
-                            <div>${escapeHtml(msg.body)}</div>
-                            ${msg.translation ? `
-                            <div class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-purple-700 flex items-center gap-1 font-medium">
-                                <span>🌐 AI Translation:</span>
-                                <em>"${escapeHtml(msg.translation)}"</em>
-                            </div>` : ''}
+                        <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200 text-slate-900 leading-relaxed">
+                            ${hasTranslation ? `
+                            <div class="text-[15px] font-semibold text-slate-900 leading-snug">
+                                <span class="text-purple-600 mr-1">🌐</span>${escapeHtml(msg.translation)}
+                            </div>
+                            <div class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-slate-500 font-medium">
+                                Original: <em>"${escapeHtml(msg.body)}"</em>
+                            </div>` : `
+                            <div class="text-[15px] font-semibold text-slate-900 leading-snug">${escapeHtml(msg.body)}</div>`}
                         </div>
                         <div class="text-[10px] text-slate-400 mt-1 font-mono">${timeTxt} &bull; SMS received on ${escapeHtml(recvLine)}</div>
                     </div>
