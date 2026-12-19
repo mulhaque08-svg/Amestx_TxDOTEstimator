@@ -905,25 +905,26 @@
             <!-- VIEW 4: INTERACTIVE 2-WAY SMS & TEXT MESSENGER (ZERO POPUPS) -->
             <div id="viewText" class="hidden flex-1 flex flex-col h-full bg-slate-50">
                 <!-- Text Messenger Header -->
-                <div class="p-4 bg-white border-b border-slate-200 flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-500/20">
+                <div class="p-3 sm:p-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-500/20 flex-shrink-0">
                             💬
                         </div>
-                        <div>
+                        <div class="min-w-0">
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-extrabold text-slate-900">SMS to:</span>
-                                <input id="smsRecipientInput" type="tel" value="8323908863" placeholder="Enter cell number..." class="font-mono text-sm font-bold text-blue-700 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500">
+                                <input id="smsRecipientInput" type="tel" value="8323908863" placeholder="Enter cell number..." class="font-mono text-sm font-bold text-blue-700 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500 w-36 sm:w-44">
                             </div>
                             <div class="text-[11px] text-slate-500 font-medium">From Amestx Business Line: <strong class="text-slate-800" id="smsFromLineDisplay">(844) 543-8844</strong></div>
                         </div>
                     </div>
 
-                    <!-- AI Translation Badge -->
-                    <div class="flex items-center gap-2 bg-purple-50 text-purple-700 border border-purple-200 px-3 py-1 rounded-full text-xs font-bold">
-                        <span class="w-2 h-2 rounded-full bg-purple-600 animate-pulse"></span>
-                        <span>Spanish AI Translation: ACTIVE</span>
-                    </div>
+                    <!-- 1-Tap AI Translation Toggle -->
+                    <button id="smsAiTranslateBtn" type="button" onclick="toggleSmsAiTranslation()" aria-pressed="true" title="Tap to toggle Spanish AI translation ON or OFF"
+                        class="flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
+                        <span id="smsAiTranslateDot" class="w-2 h-2 rounded-full bg-purple-600 animate-pulse"></span>
+                        <span id="smsAiTranslateLabel">AI Translate: ON</span>
+                    </button>
                 </div>
 
                 <!-- Chat Messages Stream -->
@@ -937,11 +938,11 @@
                             <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200 text-xs text-slate-800 leading-relaxed">
                                 Good morning! Can you confirm if our subcontractor crew can start at highway 290 site tomorrow?
                             </div>
-                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Today, 9:15 AM &bull; SMS received on (844) 826-3789</div>
+                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Today, 9:15 AM &bull; SMS received on (844) 543-8844</div>
                         </div>
                     </div>
 
-                    <!-- Sent by Amestx with Spanish Translation -->
+                    <!-- Sent by Amestx (Sender sees only their untranslated message) -->
                     <div class="flex items-start gap-3 max-w-lg ml-auto flex-row-reverse">
                         <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
                             AV
@@ -949,12 +950,8 @@
                         <div class="text-right">
                             <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-xs text-left leading-relaxed">
                                 <div>Yes, the TxDOT clearance is approved. Crew is scheduled for 7:00 AM.</div>
-                                <div class="mt-2 pt-2 border-t border-blue-500/60 text-[11px] text-blue-100 flex items-center gap-1 font-medium">
-                                    <span>🌐 AI Spanish Auto-Sent:</span>
-                                    <em>"Sí, la autorización de TxDOT está aprobada. La cuadrilla está programada para las 7:00 AM."</em>
-                                </div>
                             </div>
-                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Today, 9:18 AM &bull; Delivered via Amestx Line</div>
+                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Today, 9:18 AM &bull; Sent in Spanish via (844) 543-8844</div>
                         </div>
                     </div>
                 </div>
@@ -962,7 +959,7 @@
                 <!-- SMS Composer Bar -->
                 <div class="p-4 bg-white border-t border-slate-200">
                     <form onsubmit="handleSendSms(event)" class="flex items-center gap-3">
-                        <input id="smsMessageInput" type="text" placeholder="Type text message to client or crew (instant Spanish translation)..." class="flex-1 px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
+                        <input id="smsMessageInput" type="text" placeholder="Type text message (sent in Spanish to recipient)..." class="flex-1 px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:bg-white transition">
                         <button id="smsSendBtn" type="submit" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold rounded-2xl transition shadow-md shadow-blue-500/20 flex items-center gap-1.5 flex-shrink-0">
                             <span id="smsSendBtnText">Send SMS</span>
                             <span id="smsSendBtnIcon">&rarr;</span>
@@ -998,7 +995,7 @@
                     <div class="flex items-center justify-between">
                         <div>
                             <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Active Caller ID</div>
-                            <div id="settingsActiveLineDisplay" class="text-base font-black text-slate-900 tabular-nums mt-0.5">(346) 688-0017</div>
+                            <div id="settingsActiveLineDisplay" class="text-base font-black text-slate-900 tabular-nums mt-0.5">(844) 543-8844</div>
                         </div>
                         <button type="button" onclick="openPurchaseNumberModal()" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-xs transition">
                             + Add Line
@@ -3089,6 +3086,48 @@
 
         const displayedSmsIds = new Set();
 
+        function isSmsAiTranslateEnabled() {
+            const saved = localStorage.getItem('amestx_sms_translate');
+            return saved === null ? true : saved === 'true';
+        }
+
+        function renderSmsAiToggleUI() {
+            const enabled = isSmsAiTranslateEnabled();
+            const btn = document.getElementById('smsAiTranslateBtn');
+            const dot = document.getElementById('smsAiTranslateDot');
+            const label = document.getElementById('smsAiTranslateLabel');
+            const inp = document.getElementById('smsMessageInput');
+            if (btn) {
+                btn.setAttribute('aria-pressed', String(enabled));
+                btn.className = enabled
+                    ? 'flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0'
+                    : 'flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 px-3 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0';
+            }
+            if (dot) {
+                dot.className = enabled
+                    ? 'w-2 h-2 rounded-full bg-purple-600 animate-pulse'
+                    : 'w-2 h-2 rounded-full bg-slate-400';
+            }
+            if (label) {
+                label.textContent = enabled ? 'AI Translate: ON' : 'Direct SMS (No AI)';
+            }
+            if (inp) {
+                inp.placeholder = enabled
+                    ? 'Type text message (sent in Spanish to recipient)...'
+                    : 'Type plain SMS (no translation)...';
+            }
+        }
+
+        function toggleSmsAiTranslation() {
+            const next = !isSmsAiTranslateEnabled();
+            localStorage.setItem('amestx_sms_translate', String(next));
+            renderSmsAiToggleUI();
+            showNotification(next
+                ? '🌐 SMS AI Translate ON — recipient gets Spanish only'
+                : '💬 Direct SMS Mode — sends your exact text (no translation)');
+        }
+        document.addEventListener('DOMContentLoaded', renderSmsAiToggleUI);
+
         async function handleSendSms(e) {
             if (e) e.preventDefault();
             const inp = document.getElementById('smsMessageInput');
@@ -3102,6 +3141,7 @@
             if (!inp || !inp.value.trim()) return;
 
             const text = inp.value.trim();
+            const shouldTranslate = isSmsAiTranslateEnabled();
             let toNum = recip ? recip.value.trim() : '8323908863';
             if (!toNum) toNum = '8323908863';
 
@@ -3122,7 +3162,7 @@
                         to: toNum,
                         from: activeLine.phone,
                         message: text,
-                        translate: true
+                        translate: shouldTranslate
                     })
                 });
 
@@ -3135,12 +3175,9 @@
                 if (data.success) {
                     if (data.sid) displayedSmsIds.add(data.sid);
                     const sidShort = data.sid ? ` (SID: ${data.sid.slice(-6)})` : '';
-                    const translationHtml = data.translation ? `
-                        <div class="mt-2 pt-2 border-t border-blue-500/60 text-[11px] text-blue-100 flex items-center gap-1 font-medium">
-                            <span>🌐 AI Spanish Auto-Sent:</span>
-                            <em>"${escapeHtml(data.translation)}"</em>
-                        </div>
-                    ` : '';
+                    const deliveryLabel = (shouldTranslate && data.translated !== false && data.translation)
+                        ? `Sent in Spanish via ${activeLine.friendly}${sidShort}`
+                        : `Direct SMS via ${activeLine.friendly}${sidShort}`;
 
                     const bubble = document.createElement('div');
                     bubble.className = "flex items-start gap-3 max-w-lg ml-auto flex-row-reverse animate-in fade-in slide-in-from-bottom-2";
@@ -3151,9 +3188,8 @@
                         <div class="text-right">
                             <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-xs text-left leading-relaxed">
                                 <div>${escapeHtml(text)}</div>
-                                ${translationHtml}
                             </div>
-                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Just now &bull; Delivered via ${activeLine.friendly}${sidShort}</div>
+                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Just now &bull; ${deliveryLabel}</div>
                         </div>
                     `;
                     if (stream) {

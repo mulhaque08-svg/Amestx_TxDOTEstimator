@@ -1336,20 +1336,20 @@ async def send_sms_outbound(request: Request):
             elif from_number.startswith("+"):
                 outbound_from = from_number
 
-        # Bilingual Translation:
-        # Detect language of message:
-        # If English, translate to Spanish and attach translation.
-        # If Spanish, translate to English and attach translation.
+        # Cost-Optimized Translation:
+        # When translate=True, send ONLY the translated message to the recipient
+        # (cuts carrier SMS segments in half vs sending both languages).
+        # When translate=False, send the raw original message (cheapest 1-segment SMS).
         translation_text = ""
         full_body = message_text
         if translate:
             src_lang = detect_language(message_text)
-            if src_lang == "es":
-                translation_text = translate_text(message_text, "es", "en")
-                full_body = f"{message_text}\n\n[Traducción EN]: {translation_text}"
+            if src_lang != "en":
+                translation_text = translate_text(message_text, "auto", "en")
             else:
                 translation_text = translate_text(message_text, "en", "es")
-                full_body = f"{message_text}\n\n[Traducción ES]: {translation_text}"
+            if translation_text:
+                full_body = translation_text
 
         # 1. Primary Attempt via Telnyx (Active carrier while Twilio 10DLC is under review)
         carrier_used = "telnyx"
@@ -1411,7 +1411,8 @@ async def send_sms_outbound(request: Request):
             "to": clean_to,
             "status": msg_status,
             "original": message_text,
-            "translation": translation_text
+            "translation": translation_text,
+            "translated": bool(translate and translation_text)
         }
     except Exception as e:
         logger.error(f"Error sending outbound SMS: {e}")
@@ -1846,9 +1847,9 @@ def forward_sms_to_cell(from_number: str, to_number: str, message_body: str, tra
             return
 
         target_fwd = f"+{clean_target}"
-        fwd_text = f"📩 [Amestx SMS to {to_number} from {from_number}]:\n\"{message_body}\""
-        if translation:
-            fwd_text += f"\n\n[Translation]:\n\"{translation}\""
+        fwd_text = f"[Amestx SMS from {from_number}]: {message_body}"
+        if translation and translation.strip().lower() != message_body.strip().lower():
+            fwd_text += f"\n[EN]: {translation}"
 
         logger.info(f"Forwarding inbound SMS from {from_number} to Cell {target_fwd}...")
 
@@ -1887,12 +1888,10 @@ async def sms_inbound(request: Request):
 
     clean_from_digits = normalize_phone(from_number)
     lang = detect_language(body_text)
-    if lang == "es":
-        trans = translate_text(body_text, "es", "en")
-        reply = f"[Amestx Voice Translation]\n🇺🇸 EN: \"{trans}\""
+    if lang != "en":
+        trans = translate_text(body_text, "auto", "en")
     else:
         trans = translate_text(body_text, "en", "es")
-        reply = f"[Amestx Voice Translation]\n🇲🇽 ES: \"{trans}\""
 
     logger.info(f"SMS from {from_number} to {to_number}: '{body_text}' -> '{trans}'")
 
@@ -1906,10 +1905,11 @@ async def sms_inbound(request: Request):
         status="received"
     )
 
-    # Automatically forward to configured cell phone (+18323908863)
+    # Automatically forward to configured cell phone (if enabled)
     forward_sms_to_cell(from_number, to_number, body_text, trans)
 
-    return PlainResponse(content=build_twiml(reply), media_type="application/xml")
+    # Cost-Saver: Do not bounce back a paid auto-reply SMS to the sender
+    return PlainResponse(content="<Response></Response>", media_type="application/xml")
 
 @app.post("/telnyx/sms")
 async def telnyx_inbound_sms(request: Request):
@@ -1948,10 +1948,8 @@ async def telnyx_inbound_sms(request: Request):
         src_lang = detect_language(message_body)
         if src_lang != "en":
             translated_text = translate_text(message_body, "auto", "en")
-            reply_text = f"🇺🇸 English Translation:\n\"{translated_text}\""
         else:
             translated_text = translate_text(message_body, "en", "es")
-            reply_text = f"🇲🇽 Traducción al Español:\n\"{translated_text}\""
 
         record_sms_message(
             direction="inbound",
@@ -1962,11 +1960,11 @@ async def telnyx_inbound_sms(request: Request):
             sid=payload.get("id", f"TLX_IN_{uuid.uuid4().hex[:6]}")
         )
 
-        # Automatically forward to configured cell phone (+18323908863)
+        # Automatically forward to configured cell phone (if enabled)
         forward_sms_to_cell(clean_from, clean_to, message_body, translated_text)
 
-        # Reply back via Telnyx
-        send_telnyx_sms(to_number=clean_from, from_number=clean_to, text=reply_text)
+        # Cost-Saver: Do NOT send a paid bounce-back translation SMS to the sender.
+        # The English translation is shown directly inside the Amestx Voice app.
         return {"status": "success", "carrier": "telnyx"}
     except Exception as e:
         logger.error(f"Error handling Telnyx inbound SMS: {e}")
