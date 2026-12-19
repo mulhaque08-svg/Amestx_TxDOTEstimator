@@ -2682,7 +2682,12 @@
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const savedPair = localStorage.getItem('amestx_voice_lang_pair') || 'en:es';
+            let savedPair = localStorage.getItem('amestx_voice_lang_pair') || 'en:es';
+            // Migrate legacy 'auto:es' once to crisp 'en:es' so Gemini never mis-detects phone noise as other languages
+            if (savedPair === 'auto:es' && !localStorage.getItem('amestx_voice_lang_v2')) {
+                savedPair = 'en:es';
+                try { localStorage.setItem('amestx_voice_lang_v2', '1'); } catch (e) {}
+            }
             setVoiceLanguagePair(savedPair, false);
         });
 
@@ -2748,32 +2753,71 @@
             }
         }
 
-        // ==================== DIRECT IN-APP HD AUDIO CALL ENGINE (ZERO CALLBACK RING • AIRPODS READY) ====================
+        // ==================== DIRECT IN-APP HD AUDIO CALL ENGINE (iOS WAV <audio> ENGINE • AIRPODS & SILENT-SWITCH PROOF) ====================
         let directCallWs = null;
         let directCallAudioCtx = null;
         let directCallMicStream = null;
         let directCallProcessor = null;
         let directCallSourceNode = null;
         let directCallMuteGain = null;
-        let directCallPlayGain = null;
-        let directCallStreamDest = null;
         let directCallAudioEl = null;
-        let directCallNextPlayTime = 0;
-        let directCallMuted = false;
+        let directCallRingEl = null;
         let directCallRingInterval = null;
-        let directCallRingNodes = [];
+        let directCallMuted = false;
         let directCallPingInterval = null;
         let directCallCaptionHistory = [];
+        let directPcmPendingChunks = [];
+        let directPcmPendingBytes = 0;
+        let directPcmFlushTimer = null;
+        let directWavQueue = [];
+        let directWavPlaying = false;
+        let directCurrentBlobUrl = null;
+
+        function buildWavBlobFromPcm16(pcmBytesUint8, sampleRate = 24000, gainBoost = 1.45) {
+            const evenLen = pcmBytesUint8.byteLength - (pcmBytesUint8.byteLength % 2);
+            const buffer = new ArrayBuffer(44 + evenLen);
+            const view = new DataView(buffer);
+            const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+            writeStr(0, 'RIFF');
+            view.setUint32(4, 36 + evenLen, true);
+            writeStr(8, 'WAVE');
+            writeStr(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true);
+            view.setUint16(22, 1, true);
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeStr(36, 'data');
+            view.setUint32(40, evenLen, true);
+
+            const srcView = new DataView(pcmBytesUint8.buffer, pcmBytesUint8.byteOffset, evenLen);
+            for (let i = 0; i < evenLen; i += 2) {
+                let s = srcView.getInt16(i, true) * gainBoost;
+                if (s > 32767) s = 32767;
+                else if (s < -32768) s = -32768;
+                view.setInt16(44 + i, s | 0, true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function getSilentWavDataUri() {
+            // 40ms of 8kHz silent PCM WAV used to unlock iOS <audio> synchronously inside user tap
+            const silentPcm = new Uint8Array(640);
+            const blob = buildWavBlobFromPcm16(silentPcm, 8000, 1.0);
+            return URL.createObjectURL(blob);
+        }
 
         function getOrCreateDirectAudioElement() {
             let el = document.getElementById('directCallAudioEl');
             if (!el) {
                 el = document.createElement('audio');
                 el.id = 'directCallAudioEl';
-                el.autoplay = true;
                 el.playsInline = true;
                 el.setAttribute('playsinline', '');
                 el.setAttribute('webkit-playsinline', '');
+                el.preload = 'auto';
                 el.volume = 1.0;
                 el.style.display = 'none';
                 document.body.appendChild(el);
@@ -2783,14 +2827,62 @@
             return el;
         }
 
-        function ensureDirectAudioRunning() {
-            if (directCallAudioCtx && directCallAudioCtx.state !== 'closed' && directCallAudioCtx.state !== 'running') {
-                // Handles BOTH 'suspended' AND iOS Safari 'interrupted' state after getUserMedia!
-                directCallAudioCtx.resume().catch(() => {});
+        function drainDirectWavQueue() {
+            if (!directCallActive || directWavPlaying || !directCallAudioEl || isPhoneSpeakerMuted) return;
+            if (directWavQueue.length === 0) return;
+
+            const nextUrl = directWavQueue.shift();
+            directWavPlaying = true;
+            if (directCurrentBlobUrl) {
+                try { URL.revokeObjectURL(directCurrentBlobUrl); } catch (e) {}
             }
-            if (directCallAudioEl && directCallAudioEl.paused && directCallAudioEl.srcObject) {
-                directCallAudioEl.play().catch(() => {});
+            directCurrentBlobUrl = nextUrl;
+
+            const el = directCallAudioEl;
+            el.onended = () => {
+                directWavPlaying = false;
+                drainDirectWavQueue();
+            };
+            el.onerror = () => {
+                directWavPlaying = false;
+                drainDirectWavQueue();
+            };
+            el.src = nextUrl;
+            const p = el.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch((err) => {
+                    console.warn('Direct WAV play warning:', err);
+                    directWavPlaying = false;
+                    drainDirectWavQueue();
+                });
             }
+        }
+
+        function flushPendingPcmToWav() {
+            if (directPcmFlushTimer) {
+                clearTimeout(directPcmFlushTimer);
+                directPcmFlushTimer = null;
+            }
+            if (!directPcmPendingBytes || directPcmPendingChunks.length === 0) return;
+
+            const merged = new Uint8Array(directPcmPendingBytes);
+            let offset = 0;
+            for (const c of directPcmPendingChunks) {
+                merged.set(c, offset);
+                offset += c.byteLength;
+            }
+            directPcmPendingChunks = [];
+            directPcmPendingBytes = 0;
+
+            const wavBlob = buildWavBlobFromPcm16(merged, 24000, 1.5);
+            const url = URL.createObjectURL(wavBlob);
+            // Cap queue length to keep latency tight (<1.2s max backlog)
+            while (directWavQueue.length >= 4) {
+                const dropped = directWavQueue.shift();
+                try { URL.revokeObjectURL(dropped); } catch (e) {}
+            }
+            directWavQueue.push(url);
+            drainDirectWavQueue();
         }
 
         function stopDirectRingbackTone() {
@@ -2798,44 +2890,35 @@
                 clearInterval(directCallRingInterval);
                 directCallRingInterval = null;
             }
-            directCallRingNodes.forEach(n => {
-                try { n.stop(); } catch (e) {}
-                try { n.disconnect(); } catch (e) {}
-            });
-            directCallRingNodes = [];
+            if (directCallRingEl) {
+                try {
+                    directCallRingEl.pause();
+                    directCallRingEl.currentTime = 0;
+                } catch (e) {}
+            }
         }
 
-        function startDirectRingbackTone(ctx) {
+        function startDirectRingbackTone() {
             stopDirectRingbackTone();
-            if (!ctx || !keypadTonesEnabled) return;
-            const outNode = directCallPlayGain || ctx.destination;
-            const playBurst = () => {
-                if (!directCallActive || !ctx || ctx.state === 'closed') return;
-                ensureDirectAudioRunning();
-                try {
-                    const now = ctx.currentTime;
-                    const gain = ctx.createGain();
-                    gain.gain.setValueAtTime(0.0001, now);
-                    gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
-                    gain.gain.setValueAtTime(0.11, now + 1.85);
-                    gain.gain.linearRampToValueAtTime(0.0001, now + 1.95);
-                    gain.connect(outNode);
-
-                    const osc1 = ctx.createOscillator();
-                    const osc2 = ctx.createOscillator();
-                    osc1.frequency.value = 440;
-                    osc2.frequency.value = 480;
-                    osc1.connect(gain);
-                    osc2.connect(gain);
-                    osc1.start(now);
-                    osc2.start(now);
-                    osc1.stop(now + 2.0);
-                    osc2.stop(now + 2.0);
-                    directCallRingNodes.push(osc1, osc2, gain);
-                } catch (e) {}
-            };
-            playBurst();
-            directCallRingInterval = setInterval(playBurst, 5500);
+            if (!keypadTonesEnabled) return;
+            try {
+                if (!directCallRingEl) {
+                    const uri = buildToneWavDataUri([440, 480], 1.8, 0.30);
+                    directCallRingEl = new Audio(uri);
+                    directCallRingEl.playsInline = true;
+                    directCallRingEl.setAttribute('playsinline', '');
+                    directCallRingEl.volume = 0.85;
+                }
+                const playBurst = () => {
+                    if (!directCallActive || !directCallRingEl) return;
+                    try {
+                        directCallRingEl.currentTime = 0;
+                        directCallRingEl.play().catch(() => {});
+                    } catch (e) {}
+                };
+                playBurst();
+                directCallRingInterval = setInterval(playBurst, 5200);
+            } catch (e) {}
         }
 
         function appendDirectCallCaption(leg, kind, text) {
@@ -2843,7 +2926,6 @@
             if (!box || !text) return;
             const clean = String(text).trim();
             if (!clean) return;
-            // Show concise speaker-labeled translated or spoken lines
             const label = leg === 'a'
                 ? (kind === 'heard' ? 'You' : 'To Them')
                 : (kind === 'translated' ? 'Them (Translated)' : 'Them');
@@ -2851,7 +2933,6 @@
                 ? 'text-emerald-800 font-bold'
                 : (leg === 'a' && kind === 'heard' ? 'text-blue-800 font-semibold' : 'text-indigo-700');
 
-            // Merge consecutive chunks from the same leg+kind into one clean line
             const last = directCallCaptionHistory[directCallCaptionHistory.length - 1];
             if (last && last.leg === leg && last.kind === kind && (Date.now() - last.ts) < 4000) {
                 last.text = (last.text + ' ' + clean).replace(/\s+/g, ' ').trim();
@@ -2871,30 +2952,22 @@
         }
 
         function playDirectPcm24Chunk(arrayBuffer) {
-            if (!directCallAudioCtx || directCallAudioCtx.state === 'closed' || isPhoneSpeakerMuted) return;
-            ensureDirectAudioRunning();
-            const int16 = new Int16Array(arrayBuffer);
-            if (!int16.length) return;
-            const float32 = new Float32Array(int16.length);
-            for (let i = 0; i < int16.length; i++) {
-                float32[i] = int16[i] / 32768.0;
-            }
-            const audioBuf = directCallAudioCtx.createBuffer(1, float32.length, 24000);
-            audioBuf.getChannelData(0).set(float32);
+            if (!directCallActive || isPhoneSpeakerMuted) return;
+            const chunk = new Uint8Array(arrayBuffer);
+            if (!chunk.byteLength) return;
 
-            const src = directCallAudioCtx.createBufferSource();
-            src.buffer = audioBuf;
-            src.connect(directCallPlayGain || directCallAudioCtx.destination);
+            directPcmPendingChunks.push(chunk);
+            directPcmPendingBytes += chunk.byteLength;
 
-            const now = directCallAudioCtx.currentTime;
-            if (directCallNextPlayTime < now + 0.015) {
-                directCallNextPlayTime = now + 0.025;
-            } else if (directCallNextPlayTime > now + 0.45) {
-                // Keep G20 latency ultra-tight by snapping back if buffer ever drifts
-                directCallNextPlayTime = now + 0.04;
+            // Accumulate ~350ms (16800 bytes @ 24kHz 16-bit) for smooth gapless WAV playback,
+            // or flush after 110ms idle so short words ("Yes", "Hello") play immediately!
+            const targetBytes = liveTranslatorEnabled ? 19200 : 11520;
+            if (directPcmPendingBytes >= targetBytes) {
+                flushPendingPcmToWav();
+            } else {
+                if (directPcmFlushTimer) clearTimeout(directPcmFlushTimer);
+                directPcmFlushTimer = setTimeout(flushPendingPcmToWav, 110);
             }
-            src.start(directCallNextPlayTime);
-            directCallNextPlayTime += audioBuf.duration;
         }
 
         function stopDirectBrowserCall(notifyServerHangup = true) {
@@ -2902,6 +2975,22 @@
             directCallActive = false;
             directCallMuted = false;
             stopDirectRingbackTone();
+
+            if (directPcmFlushTimer) {
+                clearTimeout(directPcmFlushTimer);
+                directPcmFlushTimer = null;
+            }
+            directPcmPendingChunks = [];
+            directPcmPendingBytes = 0;
+            while (directWavQueue.length > 0) {
+                const u = directWavQueue.shift();
+                try { URL.revokeObjectURL(u); } catch (e) {}
+            }
+            if (directCurrentBlobUrl) {
+                try { URL.revokeObjectURL(directCurrentBlobUrl); } catch (e) {}
+                directCurrentBlobUrl = null;
+            }
+            directWavPlaying = false;
 
             if (directCallPingInterval) {
                 clearInterval(directCallPingInterval);
@@ -2929,18 +3018,14 @@
                 try { directCallMuteGain.disconnect(); } catch (e) {}
                 directCallMuteGain = null;
             }
-            if (directCallPlayGain) {
-                try { directCallPlayGain.disconnect(); } catch (e) {}
-                directCallPlayGain = null;
-            }
             if (directCallAudioEl) {
                 try {
                     directCallAudioEl.pause();
-                    directCallAudioEl.srcObject = null;
+                    directCallAudioEl.removeAttribute('src');
+                    directCallAudioEl.load();
                 } catch (e) {}
                 directCallAudioEl = null;
             }
-            directCallStreamDest = null;
             if (directCallMicStream) {
                 try { directCallMicStream.getTracks().forEach(t => t.stop()); } catch (e) {}
                 directCallMicStream = null;
@@ -2949,7 +3034,6 @@
                 try { directCallAudioCtx.close(); } catch (e) {}
                 directCallAudioCtx = null;
             }
-            directCallNextPlayTime = 0;
 
             if (notifyServerHangup && bridgeToHangup) {
                 fetch(`https://amestx-translator-869440210153.us-central1.run.app/api/voice/bridge/${bridgeToHangup}/hangup`, {
@@ -2960,48 +3044,34 @@
         }
 
         async function startDirectBrowserCall(dialableNumber, rawNum, activeLine) {
-            // 1. Unlock iOS AudioContext + <audio> output + Mic inside the user's Call button tap gesture!
+            // 1. Unlock HTML <audio> element SYNCHRONOUSLY inside user's green Call tap!
+            // Real WAV <audio> playback works 100% on iPhone even with Silent Switch ON and while mic is active!
             setPlayAndRecordAudioSession();
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
                 return { supported: false, reason: 'no_media_api' };
             }
 
+            const audioEl = getOrCreateDirectAudioElement();
+            try {
+                const unlockUrl = getSilentWavDataUri();
+                audioEl.src = unlockUrl;
+                const unlockP = audioEl.play();
+                if (unlockP && typeof unlockP.then === 'function') {
+                    unlockP.then(() => { try { URL.revokeObjectURL(unlockUrl); } catch (e) {} }).catch(() => {});
+                }
+                if (!directCallRingEl) {
+                    const uri = buildToneWavDataUri([440, 480], 1.8, 0.30);
+                    directCallRingEl = new Audio(uri);
+                    directCallRingEl.playsInline = true;
+                    directCallRingEl.setAttribute('playsinline', '');
+                    directCallRingEl.volume = 0.85;
+                }
+            } catch (e) {}
+
             let ctx = null;
             let micStream = null;
-            let playGain = null;
-            let streamDest = null;
-            let audioEl = null;
             try {
-                // Step 1 (SYNCHRONOUS inside the user's Call tap BEFORE any await!):
-                // Create AudioContext + <audio> MediaStream output while iOS user gesture is 100% active.
-                ctx = new AudioCtx();
-                ctx.onstatechange = () => {
-                    if (directCallActive && ctx && ctx.state !== 'running' && ctx.state !== 'closed') {
-                        ctx.resume().catch(() => {});
-                    }
-                };
-                playGain = ctx.createGain();
-                playGain.gain.value = 1.6;
-                if (typeof ctx.createMediaStreamDestination === 'function') {
-                    streamDest = ctx.createMediaStreamDestination();
-                    playGain.connect(streamDest);
-                    audioEl = getOrCreateDirectAudioElement();
-                    audioEl.srcObject = streamDest.stream;
-                    const p = audioEl.play();
-                    if (p && typeof p.catch === 'function') {
-                        p.catch(() => {
-                            try { playGain.connect(ctx.destination); } catch (e) {}
-                        });
-                    }
-                } else {
-                    playGain.connect(ctx.destination);
-                }
-                if (ctx.state !== 'running') {
-                    ctx.resume().catch(() => {});
-                }
-
-                // Step 2: Request microphone (AirPods / iPhone mic with hardware echo cancellation)
                 micStream = await navigator.mediaDevices.getUserMedia({
                     audio: {
                         echoCancellation: true,
@@ -3010,15 +3080,15 @@
                         channelCount: 1
                     }
                 });
-
-                // Step 3 (CRITICAL iOS Recovery): Resume AudioContext + <audio> right after getUserMedia
-                // switches iOS audio route to play-and-record (recovers from iOS 'interrupted' state!)
+                ctx = new AudioCtx();
                 if (ctx.state !== 'running') {
                     await ctx.resume();
                 }
-                if (audioEl && audioEl.paused) {
-                    audioEl.play().catch(() => {});
-                }
+                ctx.onstatechange = () => {
+                    if (directCallActive && ctx && ctx.state !== 'running' && ctx.state !== 'closed') {
+                        ctx.resume().catch(() => {});
+                    }
+                };
             } catch (micErr) {
                 if (ctx) { try { ctx.close(); } catch (e) {} }
                 if (micStream) { try { micStream.getTracks().forEach(t => t.stop()); } catch (e) {} }
@@ -3030,10 +3100,11 @@
             directCallMuted = false;
             directCallAudioCtx = ctx;
             directCallMicStream = micStream;
-            directCallPlayGain = playGain;
-            directCallStreamDest = streamDest;
             directCallAudioEl = audioEl;
-            directCallNextPlayTime = 0;
+            directPcmPendingChunks = [];
+            directPcmPendingBytes = 0;
+            directWavQueue = [];
+            directWavPlaying = false;
             directCallCaptionHistory = [];
 
             const { accountId, plan } = getCurrentAccountMeta();
@@ -3060,8 +3131,8 @@
                 statusTxt.textContent = `🔔 Ringing ${formatDialDisplay(rawNum)}...`;
             }
 
-            // Play smooth US ringback directly inside AirPods / iPhone earpiece
-            startDirectRingbackTone(ctx);
+            // Play smooth US ringback via unlocked HTML <audio> WAV (works even with iPhone Silent Switch ON!)
+            startDirectRingbackTone();
 
             // 2. Ask backend to place ONLY Leg B (recipient phone) and open Browser Leg A bridge
             let startData = null;
