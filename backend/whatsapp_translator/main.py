@@ -22,6 +22,8 @@ from live_voice_bridge import (
     create_bridge,
     get_account_usage,
     handle_telnyx_translate_ws,
+    handle_browser_call_ws,
+    hangup_telnyx_texml_call,
     initiate_telnyx_texml_call,
     record_call_minutes,
     set_account_plan,
@@ -675,15 +677,20 @@ async def api_topup_minutes(request: Request):
 @app.post("/api/voice/call/start")
 async def api_start_telnyx_call(request: Request):
     """
-    Initiates a 2-phone business call via Telnyx TeXML:
-    - translate_enabled=False -> Direct Real Voice (unlimited* fair use, zero AI cost)
-    - translate_enabled=True  -> Live 2-way Gemini Live Audio English <-> Spanish interpreter
+    Initiates a business call via Telnyx TeXML:
+    - leg_a_mode="browser" (DEFAULT G20 HD Mode):
+        Browser/AirPods streams directly over WSS (ZERO callback ring on your phone, 50% lower carrier cost!).
+        Works for BOTH G20 AI Simultaneous Translation AND Direct Real Voice ($0 AI cost).
+    - leg_a_mode="telnyx" (Legacy 2-Phone Callback Mode):
+        Dials both your cell phone and destination number via Telnyx.
     """
     data = await request.json()
     account_id = (data.get("account_id") or "default_owner").strip()
     plan = (data.get("plan") or "pro_bilingual").strip().lower()
     translate_enabled = bool(data.get("translate_enabled", True))
-    my_language = (data.get("my_language") or "auto").strip().lower()
+    my_language = (data.get("my_language") or "en").strip().lower()
+    remote_language = (data.get("remote_language") or "es").strip().lower()
+    leg_a_mode = (data.get("leg_a_mode") or "telnyx").strip().lower()
 
     raw_from = (data.get("from_line") or TELNYX_DEFAULT_NUMBER).strip()
     raw_my_phone = (data.get("my_phone") or "").strip()
@@ -701,7 +708,77 @@ async def api_start_telnyx_call(request: Request):
     my_phone = _to_e164(raw_my_phone)
     target_phone = _to_e164(raw_target)
 
-    if not target_phone or not my_phone:
+    if not target_phone:
+        return {"success": False, "error": "Destination phone number is required."}
+
+    # Block emergency dialing
+    if re.sub(r"[^0-9]", "", target_phone)[-3:] in ("911", "933"):
+        return {"success": False, "error": "Emergency 911 calls are not supported."}
+
+    # ================================================================
+    # DIRECT IN-APP HD BROWSER / AIRPODS MODE (ZERO CALLBACK RING!)
+    # ================================================================
+    if leg_a_mode == "browser":
+        if translate_enabled and not os.environ.get("GEMINI_API_KEY", "").strip():
+            return {"success": False, "error": "GEMINI_API_KEY is not configured on the backend server."}
+
+        bridge, usage = create_bridge(
+            account_id=account_id,
+            from_line=from_line,
+            leg_a_phone="browser_hd",
+            leg_b_phone=target_phone,
+            my_language=my_language,
+            remote_language=remote_language,
+            plan=plan,
+            leg_a_mode="browser",
+            translate_enabled=translate_enabled,
+        )
+        if bridge is None:
+            return {
+                "success": False,
+                "quota_exceeded": True,
+                "usage": usage,
+                "error": "Your AI translation minutes are used up. Top up (+200 mins for $20) or switch toggle to Direct Real Voice.",
+            }
+
+        url_b = f"{PUBLIC_BASE_URL}/voice/bridge-texml/{bridge.bridge_id}/b"
+        ok_b, res_b = initiate_telnyx_texml_call(
+            TELNYX_API_KEY, TELNYX_TEXML_APP_ID, target_phone, from_line, url_b
+        )
+        if not ok_b:
+            ACTIVE_BRIDGES.pop(bridge.bridge_id, None)
+            return {
+                "success": False,
+                "error": f"Telnyx outbound call failed: {res_b.get('error') if isinstance(res_b, dict) else res_b}",
+                "details": res_b,
+            }
+
+        if isinstance(res_b, dict):
+            bridge.leg_b_call_sid = (
+                res_b.get("sid")
+                or (res_b.get("data", {}) or {}).get("sid")
+                or (res_b.get("data", {}) or {}).get("call_sid")
+            )
+
+        ws_base = PUBLIC_BASE_URL.replace("https://", "wss://").replace("http://", "ws://")
+        return {
+            "success": True,
+            "mode": "browser_hd_ai" if translate_enabled else "browser_hd_direct",
+            "bridge_id": bridge.bridge_id,
+            "ws_url": f"{ws_base}/ws/browser-call/{bridge.bridge_id}",
+            "from_line": from_line,
+            "target_phone": target_phone,
+            "my_language": bridge.my_language,
+            "remote_language": bridge.remote_language,
+            "translate_enabled": bridge.translate_enabled,
+            "usage": usage,
+            "message": f"Calling {target_phone} directly from your app ({from_line})...",
+        }
+
+    # ================================================================
+    # LEGACY 2-PHONE CALLBACK MODE (Fallback if mic is blocked)
+    # ================================================================
+    if not my_phone:
         return {
             "success": False,
             "error": "Both your mobile phone (Forwarding Cell) and the destination number are required.",
@@ -713,12 +790,7 @@ async def api_start_telnyx_call(request: Request):
             "error": f"Destination {target_phone} matches your Forwarding Cell ({my_phone}). Set YOUR phone in the Forward tab or dial a different number.",
         }
 
-    # Block emergency dialing
-    if re.sub(r"[^0-9]", "", target_phone)[-3:] in ("911", "933"):
-        return {"success": False, "error": "Emergency 911 calls are not supported."}
-
     if not translate_enabled:
-        # DIRECT REAL VOICE MODE (No AI translation, zero AI cost)
         direct_url = (
             f"{PUBLIC_BASE_URL}/voice/direct-texml?"
             f"to={urllib.parse.quote(target_phone)}&from_line={urllib.parse.quote(from_line)}"
@@ -737,7 +809,6 @@ async def api_start_telnyx_call(request: Request):
             "message": f"Direct Real Voice call ringing your cell {my_phone}, then connecting {target_phone}.",
         }
 
-    # LIVE AI TRANSLATED CALL MODE (Gemini Live Audio)
     if not os.environ.get("GEMINI_API_KEY", "").strip():
         return {"success": False, "error": "GEMINI_API_KEY is not configured on the backend server."}
 
@@ -747,7 +818,10 @@ async def api_start_telnyx_call(request: Request):
         leg_a_phone=my_phone,
         leg_b_phone=target_phone,
         my_language=my_language,
+        remote_language=remote_language,
         plan=plan,
+        leg_a_mode="telnyx",
+        translate_enabled=True,
     )
     if bridge is None:
         return {
@@ -775,6 +849,7 @@ async def api_start_telnyx_call(request: Request):
         "my_phone": my_phone,
         "target_phone": target_phone,
         "my_language": bridge.my_language,
+        "remote_language": bridge.remote_language,
         "usage": usage,
         "message": f"Live AI Translator call started! Ringing {my_phone} and {target_phone} from {from_line}.",
     }
@@ -797,6 +872,19 @@ async def voice_bridge_texml(bridge_id: str, leg: str):
     ws_base = PUBLIC_BASE_URL.replace("https://", "wss://").replace("http://", "ws://")
     leg_lower = leg.lower()
     ws_url = f"{ws_base}/ws/translate/{bridge_id}/{leg_lower}"
+    bridge = ACTIVE_BRIDGES.get(bridge_id)
+
+    # For Direct In-App Browser/AirPods calls, connect Leg B's stream IMMEDIATELY on answer
+    # (eliminates the 3-second <Say> greeting delay so the very first "Hello?" is heard & translated instantly!)
+    if bridge and bridge.leg_a_mode == "browser":
+        twiml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<Response>
+    <Connect>
+        <Stream url="{ws_url}" track="inbound_track" bidirectionalMode="rtp" bidirectionalCodec="PCMU" bidirectionalSamplingRate="8000" />
+    </Connect>
+</Response>"""
+        return PlainResponse(content=twiml, media_type="application/xml")
+
     prompt_text = (
         "Connecting your Amestx translated call."
         if leg_lower == "a"
@@ -815,6 +903,29 @@ async def voice_bridge_texml(bridge_id: str, leg: str):
 @app.websocket("/ws/translate/{bridge_id}/{leg}")
 async def ws_translate_endpoint(websocket: WebSocket, bridge_id: str, leg: str):
     await handle_telnyx_translate_ws(websocket, bridge_id, leg)
+
+
+@app.websocket("/ws/browser-call/{bridge_id}")
+async def ws_browser_call_endpoint(websocket: WebSocket, bridge_id: str):
+    await handle_browser_call_ws(websocket, bridge_id)
+
+
+@app.post("/api/voice/bridge/{bridge_id}/hangup")
+async def api_hangup_bridge(bridge_id: str):
+    bridge = ACTIVE_BRIDGES.get(bridge_id)
+    if not bridge:
+        return {"ok": True, "already_closed": True}
+    bridge.closed = True
+    if bridge.leg_b_call_sid:
+        hangup_telnyx_texml_call(TELNYX_API_KEY, TELNYX_TEXML_APP_ID, bridge.leg_b_call_sid)
+    for ws in (bridge.leg_a_ws, bridge.leg_b_ws):
+        if ws is not None:
+            try:
+                await ws.close()
+            except Exception:
+                pass
+    ACTIVE_BRIDGES.pop(bridge_id, None)
+    return {"ok": True, "bridge_id": bridge_id}
 
 
 @app.get("/api/voice/bridge/{bridge_id}/status")

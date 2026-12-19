@@ -288,29 +288,41 @@
                         </div>
                         <div class="flex items-center gap-1.5 flex-shrink-0">
                             <select id="myVoiceLanguageSelect" onchange="handleMyLanguageChange(this.value)" class="bg-white/10 text-[10px] font-bold text-white rounded-lg px-1.5 py-0.5 border border-white/20 outline-none cursor-pointer md:hidden">
-                                <option value="auto" class="text-slate-900">EN↔ES</option>
-                                <option value="en" class="text-slate-900">EN</option>
-                                <option value="es" class="text-slate-900">ES</option>
+                                <option value="en:es" class="text-slate-900">EN→ES</option>
+                                <option value="es:en" class="text-slate-900">ES→EN</option>
+                                <option value="en:zh" class="text-slate-900">EN→ZH</option>
+                                <option value="zh:en" class="text-slate-900">ZH→EN</option>
+                                <option value="en:ur" class="text-slate-900">EN→UR</option>
+                                <option value="en:hi" class="text-slate-900">EN→HI</option>
+                                <option value="en:ar" class="text-slate-900">EN→AR</option>
+                                <option value="en:fr" class="text-slate-900">EN→FR</option>
+                                <option value="auto:es" class="text-slate-900">Auto</option>
                             </select>
                             <span id="aiMinutesBadge" class="text-[10px] font-extrabold text-amber-300 bg-amber-400/15 border border-amber-400/30 px-1.5 py-0.5 rounded-full whitespace-nowrap">
                                 ⚡ 20.0 AI mins
                             </span>
-                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0" title="Toggle between Live AI Translator (EN <-> ES) and Direct Real Voice (Same Language)">
+                            <label class="relative inline-flex items-center cursor-pointer flex-shrink-0" title="Toggle between Live AI Translator and Direct Real Voice (Same Language)">
                                 <input id="aiVoiceToggleSwitch" type="checkbox" checked onchange="toggleLiveVoiceTranslator(this.checked)" class="sr-only peer">
                                 <div class="w-8 h-4 md:w-9 md:h-5 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 md:after:h-4 md:after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
                             </label>
                         </div>
                     </div>
                     <div id="voiceModeSubtext" class="hidden md:block text-[10px] text-cyan-200 mt-0.5 leading-snug">
-                        Gemini Live (~1s): Auto EN ↔ ES voice translation
+                        Direct In-App HD (AirPods Ready • Zero Callback Ring)
                     </div>
                     <div class="hidden md:flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-white/10">
                         <select id="myVoiceLanguageSelectDesktop" onchange="syncLanguageSelect(this.value)" class="bg-white/10 text-[10px] font-bold text-white rounded-lg px-2 py-1 border border-white/20 outline-none cursor-pointer">
-                            <option value="auto" class="text-slate-900">🌐 Auto (EN ↔ ES)</option>
-                            <option value="en" class="text-slate-900">🇺🇸 My Lang: English</option>
-                            <option value="es" class="text-slate-900">🇲🇽 Mi Idioma: Español</option>
+                            <option value="en:es" class="text-slate-900">🇺🇸 English ↔ 🇲🇽 Spanish</option>
+                            <option value="es:en" class="text-slate-900">🇲🇽 Spanish ↔ 🇺🇸 English</option>
+                            <option value="en:zh" class="text-slate-900">🇺🇸 English ↔ 🇨🇳 Mandarin Chinese</option>
+                            <option value="zh:en" class="text-slate-900">🇨🇳 Chinese ↔ 🇺🇸 English</option>
+                            <option value="en:ur" class="text-slate-900">🇺🇸 English ↔ 🇵🇰 Urdu</option>
+                            <option value="en:hi" class="text-slate-900">🇺🇸 English ↔ 🇮🇳 Hindi</option>
+                            <option value="en:ar" class="text-slate-900">🇺🇸 English ↔ 🇸🇦 Arabic</option>
+                            <option value="en:fr" class="text-slate-900">🇺🇸 English ↔ 🇫🇷 French</option>
+                            <option value="auto:es" class="text-slate-900">🌐 Auto-Detect (EN ↔ ES)</option>
                         </select>
-                        <span class="text-[10px] text-slate-300 font-semibold">Live Translation</span>
+                        <span class="text-[10px] text-emerald-300 font-semibold">🎧 AirPods HD</span>
                     </div>
                 </div>
 
@@ -433,11 +445,11 @@
                 <div id="keypadActiveCallView" class="hidden flex-1 flex flex-col justify-between py-6 px-5 text-center bg-gradient-to-b from-slate-50 to-white">
                     <div>
                         <div class="text-[11px] font-bold text-slate-500 uppercase tracking-widest">Connected Line</div>
-                        <div id="activeCallConnectedLineName" class="text-xs font-bold text-slate-700 mt-0.5">Amestx (844) 826-3789</div>
+                        <div id="activeCallConnectedLineName" class="text-xs font-bold text-slate-700 mt-0.5">Amestx (844)-543-8844</div>
 
                         <!-- Callee Number -->
                         <div id="activeCallNumberDisplay" class="text-3xl md:text-2xl font-black text-slate-900 mt-5 tracking-tight tabular-nums">
-                            (832) 390-8863
+                            (832)-390-8863
                         </div>
 
                         <!-- Active Pulsing Call Badge -->
@@ -451,13 +463,15 @@
                             00:00
                         </div>
 
-                        <!-- AI Translation Live Indicator -->
+                        <!-- Live G20 Simultaneous Interpreter Subtitles -->
                         <div class="mt-4 p-3 rounded-2xl bg-indigo-50 border border-indigo-100 text-left">
-                            <div class="flex items-center justify-between text-xs font-bold text-indigo-900 mb-1">
-                                <span>✨ Bilingual AI Bridge</span>
-                                <span class="text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-black">LIVE</span>
+                            <div class="flex items-center justify-between text-xs font-bold text-indigo-900 mb-1.5">
+                                <span id="activeCallBridgeTitle">🎧 Direct HD Interpreter</span>
+                                <span id="activeCallBridgeBadge" class="text-[10px] bg-indigo-600 text-white px-2 py-0.5 rounded-full font-black">LIVE</span>
                             </div>
-                            <p class="text-[11px] text-indigo-700">Spanish ↔ English translation is active on this call in real time.</p>
+                            <div id="activeCallLiveCaptions" class="text-[11px] text-indigo-800 space-y-1 max-h-28 overflow-y-auto leading-snug">
+                                <p class="text-indigo-600">Wear AirPods or hold phone normally. Live translation &amp; captions appear here once connected.</p>
+                            </div>
                         </div>
                     </div>
 
@@ -469,7 +483,7 @@
                                     <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
                                     <span>INCOMING CALL</span>
                                 </span>
-                                <span class="text-[10px] font-bold text-blue-200 bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">(844) 826-3789</span>
+                                <span class="text-[10px] font-bold text-blue-200 bg-blue-900/60 px-2 py-0.5 rounded-full font-mono">(844)-543-8844</span>
                             </div>
                             <div id="sidebarBoxCallerNumber" class="text-lg font-black text-white font-mono tracking-tight">
                                 +1 (832) 390-8863
@@ -1383,11 +1397,8 @@
                     liveTranslatorEnabled = srv.ai;
                 }
                 if (srv.my_language) {
-                    myVoiceLanguage = srv.my_language;
-                    const mobLang = document.getElementById('myVoiceLanguageSelect');
-                    const deskLang = document.getElementById('myVoiceLanguageSelectDesktop');
-                    if (mobLang) mobLang.value = myVoiceLanguage;
-                    if (deskLang) deskLang.value = myVoiceLanguage;
+                    const pairVal = srv.my_language.includes(':') ? srv.my_language : (srv.my_language === 'es' ? 'es:en' : (srv.my_language === 'auto' ? 'auto:es' : 'en:es'));
+                    setVoiceLanguagePair(pairVal, false);
                 }
 
                 // Update UI controls with hydrated forwarding config
@@ -1656,10 +1667,21 @@
             return dtmfAudioPool[key];
         }
 
+        let directCallActive = false;
+
         function setPlaybackAudioSession() {
+            if (directCallActive) return; // Never interrupt live AirPods play-and-record duplex call!
             try {
                 if (navigator.audioSession && navigator.audioSession.type !== 'playback') {
                     navigator.audioSession.type = 'playback';
+                }
+            } catch (e) {}
+        }
+
+        function setPlayAndRecordAudioSession() {
+            try {
+                if (navigator.audioSession && navigator.audioSession.type !== 'play-and-record') {
+                    navigator.audioSession.type = 'play-and-record';
                 }
             } catch (e) {}
         }
@@ -2626,13 +2648,55 @@
             syncVoiceModeToBackend();
         }
 
-        function handleMyLanguageChange(lang) {
-            myVoiceLanguage = lang || 'auto';
+        let remoteVoiceLanguage = localStorage.getItem('amestx_remote_voice_lang') || 'es';
+
+        function parseVoiceLanguagePair(rawVal) {
+            const val = String(rawVal || 'en:es').trim().toLowerCase();
+            if (val.includes(':')) {
+                const [mine, theirs] = val.split(':');
+                return { myLang: mine || 'en', remoteLang: theirs || 'es', pair: `${mine || 'en'}:${theirs || 'es'}` };
+            }
+            if (val === 'es') return { myLang: 'es', remoteLang: 'en', pair: 'es:en' };
+            if (val === 'auto') return { myLang: 'auto', remoteLang: 'es', pair: 'auto:es' };
+            return { myLang: 'en', remoteLang: 'es', pair: 'en:es' };
+        }
+
+        function setVoiceLanguagePair(rawVal, notifyUser = true) {
+            const parsed = parseVoiceLanguagePair(rawVal);
+            myVoiceLanguage = parsed.myLang;
+            remoteVoiceLanguage = parsed.remoteLang;
+            try {
+                localStorage.setItem('amestx_my_voice_lang', myVoiceLanguage);
+                localStorage.setItem('amestx_remote_voice_lang', remoteVoiceLanguage);
+                localStorage.setItem('amestx_voice_lang_pair', parsed.pair);
+            } catch (e) {}
             const mob = document.getElementById('myVoiceLanguageSelect');
             const desk = document.getElementById('myVoiceLanguageSelectDesktop');
-            if (mob && mob.value !== myVoiceLanguage) mob.value = myVoiceLanguage;
-            if (desk && desk.value !== myVoiceLanguage) desk.value = myVoiceLanguage;
-            showNotification(lang === 'en' ? '🇺🇸 Your Language: English' : (lang === 'es' ? '🇲🇽 Tu Idioma: Español' : '🌐 Language: Auto-Detect (EN ↔ ES)'));
+            if (mob && mob.value !== parsed.pair) mob.value = parsed.pair;
+            if (desk && desk.value !== parsed.pair) desk.value = parsed.pair;
+            if (notifyUser) {
+                const labels = {
+                    'en:es': '🇺🇸 English ↔ 🇲🇽 Spanish',
+                    'es:en': '🇲🇽 Spanish ↔ 🇺🇸 English',
+                    'en:zh': '🇺🇸 English ↔ 🇨🇳 Mandarin Chinese',
+                    'zh:en': '🇨🇳 Chinese ↔ 🇺🇸 English',
+                    'en:ur': '🇺🇸 English ↔ 🇵🇰 Urdu',
+                    'en:hi': '🇺🇸 English ↔ 🇮🇳 Hindi',
+                    'en:ar': '🇺🇸 English ↔ 🇸🇦 Arabic',
+                    'en:fr': '🇺🇸 English ↔ 🇫🇷 French',
+                    'auto:es': '🌐 Auto-Detect (EN ↔ ES)'
+                };
+                showNotification(`🎧 Interpreter: ${labels[parsed.pair] || parsed.pair.toUpperCase()}`);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedPair = localStorage.getItem('amestx_voice_lang_pair') || 'en:es';
+            setVoiceLanguagePair(savedPair, false);
+        });
+
+        function handleMyLanguageChange(lang) {
+            setVoiceLanguagePair(lang, true);
             syncVoiceModeToBackend();
         }
 
@@ -2693,6 +2757,398 @@
             }
         }
 
+        // ==================== DIRECT IN-APP HD AUDIO CALL ENGINE (ZERO CALLBACK RING • AIRPODS READY) ====================
+        let directCallWs = null;
+        let directCallAudioCtx = null;
+        let directCallMicStream = null;
+        let directCallProcessor = null;
+        let directCallSourceNode = null;
+        let directCallMuteGain = null;
+        let directCallNextPlayTime = 0;
+        let directCallMuted = false;
+        let directCallRingInterval = null;
+        let directCallRingNodes = [];
+        let directCallPingInterval = null;
+        let directCallCaptionHistory = [];
+
+        function stopDirectRingbackTone() {
+            if (directCallRingInterval) {
+                clearInterval(directCallRingInterval);
+                directCallRingInterval = null;
+            }
+            directCallRingNodes.forEach(n => {
+                try { n.stop(); } catch (e) {}
+                try { n.disconnect(); } catch (e) {}
+            });
+            directCallRingNodes = [];
+        }
+
+        function startDirectRingbackTone(ctx) {
+            stopDirectRingbackTone();
+            if (!ctx || !keypadTonesEnabled) return;
+            const playBurst = () => {
+                if (!directCallActive || !ctx || ctx.state === 'closed') return;
+                try {
+                    const now = ctx.currentTime;
+                    const gain = ctx.createGain();
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.linearRampToValueAtTime(0.09, now + 0.03);
+                    gain.gain.setValueAtTime(0.09, now + 1.85);
+                    gain.gain.linearRampToValueAtTime(0.0001, now + 1.95);
+                    gain.connect(ctx.destination);
+
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    osc1.frequency.value = 440;
+                    osc2.frequency.value = 480;
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    osc1.start(now);
+                    osc2.start(now);
+                    osc1.stop(now + 2.0);
+                    osc2.stop(now + 2.0);
+                    directCallRingNodes.push(osc1, osc2, gain);
+                } catch (e) {}
+            };
+            playBurst();
+            directCallRingInterval = setInterval(playBurst, 5500);
+        }
+
+        function appendDirectCallCaption(leg, kind, text) {
+            const box = document.getElementById('activeCallLiveCaptions');
+            if (!box || !text) return;
+            const clean = String(text).trim();
+            if (!clean) return;
+            // Show concise speaker-labeled translated or spoken lines
+            const label = leg === 'a'
+                ? (kind === 'heard' ? 'You' : 'To Them')
+                : (kind === 'translated' ? 'Them (Translated)' : 'Them');
+            const colorCls = leg === 'b' && kind === 'translated'
+                ? 'text-emerald-800 font-bold'
+                : (leg === 'a' && kind === 'heard' ? 'text-blue-800 font-semibold' : 'text-indigo-700');
+
+            // Merge consecutive chunks from the same leg+kind into one clean line
+            const last = directCallCaptionHistory[directCallCaptionHistory.length - 1];
+            if (last && last.leg === leg && last.kind === kind && (Date.now() - last.ts) < 4000) {
+                last.text = (last.text + ' ' + clean).replace(/\s+/g, ' ').trim();
+                last.ts = Date.now();
+            } else {
+                directCallCaptionHistory.push({ leg, kind, label, colorCls, text: clean, ts: Date.now() });
+                if (directCallCaptionHistory.length > 8) directCallCaptionHistory.shift();
+            }
+
+            box.innerHTML = directCallCaptionHistory.slice(-4).map(item => `
+                <div class="${item.colorCls}">
+                    <span class="opacity-70 text-[10px] uppercase tracking-wide mr-1">${escapeHtml(item.label)}:</span>
+                    <span>${escapeHtml(item.text)}</span>
+                </div>
+            `).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function playDirectPcm24Chunk(arrayBuffer) {
+            if (!directCallAudioCtx || directCallAudioCtx.state === 'closed' || isPhoneSpeakerMuted) return;
+            if (directCallAudioCtx.state === 'suspended') {
+                directCallAudioCtx.resume().catch(() => {});
+            }
+            const int16 = new Int16Array(arrayBuffer);
+            if (!int16.length) return;
+            const float32 = new Float32Array(int16.length);
+            for (let i = 0; i < int16.length; i++) {
+                float32[i] = int16[i] / 32768.0;
+            }
+            const audioBuf = directCallAudioCtx.createBuffer(1, float32.length, 24000);
+            audioBuf.getChannelData(0).set(float32);
+
+            const src = directCallAudioCtx.createBufferSource();
+            src.buffer = audioBuf;
+            src.connect(directCallAudioCtx.destination);
+
+            const now = directCallAudioCtx.currentTime;
+            if (directCallNextPlayTime < now + 0.015) {
+                directCallNextPlayTime = now + 0.025;
+            } else if (directCallNextPlayTime > now + 0.45) {
+                // Keep G20 latency ultra-tight by snapping back if buffer ever drifts
+                directCallNextPlayTime = now + 0.04;
+            }
+            src.start(directCallNextPlayTime);
+            directCallNextPlayTime += audioBuf.duration;
+        }
+
+        function stopDirectBrowserCall(notifyServerHangup = true) {
+            const bridgeToHangup = currentBridgeId;
+            directCallActive = false;
+            directCallMuted = false;
+            stopDirectRingbackTone();
+
+            if (directCallPingInterval) {
+                clearInterval(directCallPingInterval);
+                directCallPingInterval = null;
+            }
+            if (directCallWs) {
+                try {
+                    if (directCallWs.readyState === WebSocket.OPEN) {
+                        directCallWs.send(JSON.stringify({ type: 'hangup' }));
+                    }
+                    directCallWs.close();
+                } catch (e) {}
+                directCallWs = null;
+            }
+            if (directCallProcessor) {
+                try { directCallProcessor.disconnect(); } catch (e) {}
+                directCallProcessor.onaudioprocess = null;
+                directCallProcessor = null;
+            }
+            if (directCallSourceNode) {
+                try { directCallSourceNode.disconnect(); } catch (e) {}
+                directCallSourceNode = null;
+            }
+            if (directCallMuteGain) {
+                try { directCallMuteGain.disconnect(); } catch (e) {}
+                directCallMuteGain = null;
+            }
+            if (directCallMicStream) {
+                try { directCallMicStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+                directCallMicStream = null;
+            }
+            if (directCallAudioCtx) {
+                try { directCallAudioCtx.close(); } catch (e) {}
+                directCallAudioCtx = null;
+            }
+            directCallNextPlayTime = 0;
+
+            if (notifyServerHangup && bridgeToHangup) {
+                fetch(`https://amestx-translator-869440210153.us-central1.run.app/api/voice/bridge/${bridgeToHangup}/hangup`, {
+                    method: 'POST'
+                }).catch(() => {});
+            }
+            currentBridgeId = null;
+        }
+
+        async function startDirectBrowserCall(dialableNumber, rawNum, activeLine) {
+            // 1. Unlock iOS AudioContext + Mic inside the user's Call button tap gesture!
+            setPlayAndRecordAudioSession();
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                return { supported: false, reason: 'no_media_api' };
+            }
+
+            let ctx = null;
+            let micStream = null;
+            try {
+                ctx = new AudioCtx();
+                if (ctx.state === 'suspended') {
+                    await ctx.resume();
+                }
+                // Unlock iOS audio output synchronously inside user gesture
+                const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate);
+                const silentSrc = ctx.createBufferSource();
+                silentSrc.buffer = silentBuf;
+                silentSrc.connect(ctx.destination);
+                silentSrc.start(0);
+
+                micStream = await navigator.mediaDevices.getUserMedia({
+                    audio: {
+                        echoCancellation: true,
+                        noiseSuppression: true,
+                        autoGainControl: true,
+                        channelCount: 1
+                    }
+                });
+            } catch (micErr) {
+                if (ctx) { try { ctx.close(); } catch (e) {} }
+                console.warn('Direct browser mic unavailable:', micErr);
+                return { supported: false, reason: 'mic_denied', error: micErr };
+            }
+
+            directCallActive = true;
+            directCallMuted = false;
+            directCallAudioCtx = ctx;
+            directCallMicStream = micStream;
+            directCallNextPlayTime = 0;
+            directCallCaptionHistory = [];
+
+            const { accountId, plan } = getCurrentAccountMeta();
+            startActiveCallScreen(rawNum);
+            const statusTxt = document.getElementById('activeCallStatusText');
+            const titleEl = document.getElementById('activeCallBridgeTitle');
+            const badgeEl = document.getElementById('activeCallBridgeBadge');
+            const capBox = document.getElementById('activeCallLiveCaptions');
+
+            if (titleEl) {
+                titleEl.textContent = liveTranslatorEnabled
+                    ? `🎧 G20 Live Interpreter (${myVoiceLanguage.toUpperCase()} ↔ ${remoteVoiceLanguage.toUpperCase()})`
+                    : '🎧 Direct HD Phone Call (No AI)';
+            }
+            if (badgeEl) {
+                badgeEl.textContent = liveTranslatorEnabled ? 'AI LIVE' : 'DIRECT';
+            }
+            if (capBox) {
+                capBox.innerHTML = liveTranslatorEnabled
+                    ? '<p class="text-indigo-600">Ringing recipient directly from your app — zero callback ring. Speak naturally once answered!</p>'
+                    : '<p class="text-indigo-600">Direct HD Voice active (zero AI cost). Ringing recipient now...</p>';
+            }
+            if (statusTxt) {
+                statusTxt.textContent = `🔔 Ringing ${formatDialDisplay(rawNum)}...`;
+            }
+
+            // Play smooth US ringback directly inside AirPods / iPhone earpiece
+            startDirectRingbackTone(ctx);
+
+            // 2. Ask backend to place ONLY Leg B (recipient phone) and open Browser Leg A bridge
+            let startData = null;
+            try {
+                const res = await fetch('https://amestx-translator-869440210153.us-central1.run.app/api/voice/call/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        account_id: accountId,
+                        plan: plan,
+                        from_line: activeLine.phone,
+                        target_phone: dialableNumber,
+                        leg_a_mode: 'browser',
+                        translate_enabled: liveTranslatorEnabled,
+                        my_language: myVoiceLanguage,
+                        remote_language: remoteVoiceLanguage
+                    })
+                });
+                startData = await res.json();
+            } catch (netErr) {
+                stopDirectBrowserCall(false);
+                showNotification('⚠️ Could not reach Amestx voice server. Check internet.');
+                endActiveCall(true);
+                return { supported: true, started: false };
+            }
+
+            if (!startData || !startData.success || !startData.ws_url) {
+                stopDirectBrowserCall(false);
+                showNotification(`⚠️ ${(startData && startData.error) || 'Call could not be started.'}`);
+                if (startData && startData.quota_exceeded) {
+                    alert("⚠️ Your AI translation minutes are used up.\n\nSwitch the toggle to 'Direct Real Voice' for same-language calls, or upgrade / top up!");
+                }
+                endActiveCall(true);
+                refreshAiMinuteUsage();
+                return { supported: true, started: false };
+            }
+
+            currentBridgeId = startData.bridge_id;
+
+            // 3. Connect HD Binary WebSocket directly to our bridge!
+            const ws = new WebSocket(startData.ws_url);
+            ws.binaryType = 'arraybuffer';
+            directCallWs = ws;
+            let connectedTimerStarted = false;
+
+            ws.onopen = () => {
+                // Start 16kHz Int16 40ms mic streaming (resampling smoothly from iPhone/AirPods native rate)
+                try {
+                    const source = ctx.createMediaStreamSource(micStream);
+                    const processor = ctx.createScriptProcessor(2048, 1, 1);
+                    const muteGain = ctx.createGain();
+                    muteGain.gain.value = 0;
+
+                    const srcRate = ctx.sampleRate || 48000;
+                    const dstRate = 16000;
+                    const ratio = srcRate / dstRate;
+                    let phase = 0;
+                    const pcm16Chunk = new Int16Array(640); // 40ms @ 16kHz = 1280 bytes
+                    let chunkIdx = 0;
+
+                    processor.onaudioprocess = (ev) => {
+                        if (!directCallActive || directCallMuted || !directCallWs || directCallWs.readyState !== WebSocket.OPEN) {
+                            return;
+                        }
+                        const input = ev.inputBuffer.getChannelData(0);
+                        const len = input.length;
+                        while (phase < len) {
+                            const i0 = Math.floor(phase);
+                            const i1 = Math.min(i0 + 1, len - 1);
+                            const frac = phase - i0;
+                            const sample = input[i0] + (input[i1] - input[i0]) * frac;
+                            const clamped = Math.max(-1, Math.min(1, sample));
+                            pcm16Chunk[chunkIdx++] = clamped < 0 ? clamped * 0x8000 : clamped * 0x7fff;
+                            phase += ratio;
+
+                            if (chunkIdx >= 640) {
+                                try {
+                                    directCallWs.send(pcm16Chunk.buffer.slice(0));
+                                } catch (e) {}
+                                chunkIdx = 0;
+                            }
+                        }
+                        phase -= len;
+                    };
+
+                    source.connect(processor);
+                    processor.connect(muteGain);
+                    muteGain.connect(ctx.destination);
+                    directCallSourceNode = source;
+                    directCallProcessor = processor;
+                    directCallMuteGain = muteGain;
+
+                    directCallPingInterval = setInterval(() => {
+                        if (directCallWs && directCallWs.readyState === WebSocket.OPEN) {
+                            try { directCallWs.send(JSON.stringify({ type: 'ping' })); } catch (e) {}
+                        }
+                    }, 15000);
+                } catch (audioErr) {
+                    console.error('Direct audio capture error:', audioErr);
+                }
+            };
+
+            ws.onmessage = (evt) => {
+                if (!directCallActive) return;
+                if (evt.data instanceof ArrayBuffer) {
+                    stopDirectRingbackTone();
+                    playDirectPcm24Chunk(evt.data);
+                    return;
+                }
+                if (typeof evt.data === 'string') {
+                    try {
+                        const msg = JSON.parse(evt.data);
+                        if (msg.type === 'status') {
+                            const sEl = document.getElementById('activeCallStatusText');
+                            if (msg.state === 'connected') {
+                                stopDirectRingbackTone();
+                                if (!connectedTimerStarted) {
+                                    connectedTimerStarted = true;
+                                    beginCallTimer();
+                                    showNotification(liveTranslatorEnabled
+                                        ? `🎧 Connected — Live ${myVoiceLanguage.toUpperCase()} ↔ ${remoteVoiceLanguage.toUpperCase()} Interpreter!`
+                                        : `🎧 Connected — Direct HD Voice!`);
+                                }
+                                if (sEl) {
+                                    sEl.textContent = liveTranslatorEnabled
+                                        ? `🎧 LIVE ${myVoiceLanguage.toUpperCase()} ↔ ${remoteVoiceLanguage.toUpperCase()}`
+                                        : '🎧 Connected • Direct HD Voice';
+                                }
+                            } else if (msg.state === 'ringing') {
+                                if (sEl) sEl.textContent = `🔔 Ringing ${formatDialDisplay(rawNum)}...`;
+                            } else if (msg.state === 'ended') {
+                                endActiveCall(false);
+                            }
+                        } else if (msg.type === 'transcript') {
+                            appendDirectCallCaption(msg.leg, msg.kind, msg.text);
+                        }
+                    } catch (e) {}
+                }
+            };
+
+            ws.onclose = () => {
+                if (directCallActive) {
+                    endActiveCall(false);
+                }
+                refreshAiMinuteUsage();
+            };
+
+            ws.onerror = (err) => {
+                console.error('Direct browser call WS error:', err);
+            };
+
+            refreshAiMinuteUsage();
+            return { supported: true, started: true };
+        }
+
         async function makeCallFromKeypad() {
             const inp = document.getElementById('keypadNumberInput');
             const activeLine = getActiveCallerId();
@@ -2736,7 +3192,16 @@
                 durationSeconds: 0
             });
 
-            // TELNYX LIVE 2-WAY GEMINI TRANSLATOR OR DIRECT VOICE CALL BRIDGE
+            // PRIMARY MODE: DIRECT IN-APP HD AUDIO / AIRPODS CALL (ZERO CALLBACK RING ON YOUR PHONE!)
+            const directAttempt = await startDirectBrowserCall(dialableNumber, rawNum, activeLine);
+            if (directAttempt && directAttempt.supported) {
+                return;
+            }
+            if (directAttempt && directAttempt.reason === 'mic_denied') {
+                showNotification("⚠️ Mic permission needed for direct AirPods calling — trying cell callback bridge...");
+            }
+
+            // FALLBACK: LEGACY 2-PHONE CALLBACK BRIDGE (only if mic permission is blocked)
             let myCell = (fwdState.phone || (document.getElementById('forwardPhoneInput') ? document.getElementById('forwardPhoneInput').value : '') || '').trim();
             if (!myCell) {
                 const srvCfg = await loadServerForwardingConfig();
@@ -2926,7 +3391,7 @@
         }
 
         function startActiveCallScreen(num) {
-            const formatted = formatPhoneNumber(num);
+            const formatted = formatSmsPhoneHyphen(num) || formatPhoneNumber(num);
             const dialView = document.getElementById('keypadDialView');
             const callView = document.getElementById('keypadActiveCallView');
             const numDisp = document.getElementById('activeCallNumberDisplay');
@@ -2937,7 +3402,7 @@
             if (numDisp) numDisp.textContent = formatted;
             if (statusTxt) statusTxt.textContent = `Connecting to ${formatted}...`;
             const connLine = document.getElementById('activeCallConnectedLineName');
-            if (connLine) connLine.textContent = `Amestx ${activeLine.friendly}`;
+            if (connLine) connLine.textContent = `Amestx ${formatSmsPhoneHyphen(activeLine.phone) || activeLine.friendly}`;
             if (dialView) dialView.classList.add('hidden');
             if (callView) callView.classList.remove('hidden');
 
@@ -2947,9 +3412,12 @@
             if (ringingControls) ringingControls.classList.add('hidden');
             if (connectedControls) connectedControls.classList.remove('hidden');
 
-            // Pre-seed SMS recipient too so user can seamlessly text them
+            // Pre-seed SMS recipient in clean (xxx)-xxx-xxxx format so user can seamlessly text them
             const smsRecip = document.getElementById('smsRecipientInput');
-            if (smsRecip) smsRecip.value = num;
+            if (smsRecip) {
+                smsRecip.value = formatted;
+                syncSmsRecipientClearBtn();
+            }
 
             // Timer stays at 00:00 while dialing - ONLY begins when answered!
             callSeconds = 0;
@@ -2965,6 +3433,7 @@
         function endActiveCall(silentToast = false) {
             stopIncomingRingtone();
             stopOutboundRingback();
+            stopDirectBrowserCall(true);
             // floating banner removed from header
             if (activeTwilioCall) {
                 try { activeTwilioCall.disconnect(); } catch (e) {}
@@ -2985,6 +3454,11 @@
                 });
                 currentCallLogId = null;
             }
+            // Reset mute button state cleanly
+            const micBtn = document.getElementById('inCallMicBtn');
+            if (micBtn) {
+                micBtn.classList.remove('bg-rose-100', 'text-rose-700');
+            }
             const dialView = document.getElementById('keypadDialView');
             const callView = document.getElementById('keypadActiveCallView');
             if (callView) callView.classList.add('hidden');
@@ -2996,6 +3470,7 @@
                 kpInput.value = '';
             }
             updateCallsBadgeAndQuickStrip();
+            refreshAiMinuteUsage();
 
             if (!silentToast) {
                 showNotification("Call ended — tap ↺ Redial to call again");
@@ -3006,6 +3481,10 @@
             if (!btn) return;
             const isMuted = btn.classList.toggle('bg-rose-100');
             btn.classList.toggle('text-rose-700');
+            directCallMuted = isMuted;
+            if (directCallWs && directCallWs.readyState === WebSocket.OPEN) {
+                try { directCallWs.send(JSON.stringify({ type: 'mute', muted: isMuted })); } catch (e) {}
+            }
             showNotification(isMuted ? "🔇 Microphone Muted" : "🎤 Microphone Active");
         }
 
