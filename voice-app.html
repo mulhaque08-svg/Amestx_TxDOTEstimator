@@ -904,36 +904,41 @@
 
             <!-- VIEW 4: INTERACTIVE 2-WAY SMS & TEXT MESSENGER (ZERO POPUPS) -->
             <div id="viewText" class="hidden flex-1 flex flex-col h-full bg-slate-50">
-                <!-- Text Messenger Header -->
-                <div class="p-3 sm:p-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 relative z-20">
-                    <div class="flex items-center gap-3 min-w-0 flex-1">
-                        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-500/20 flex-shrink-0">
+                <!-- Text Messenger Header (Clean 3-Row Layout) -->
+                <div class="px-4 py-3 bg-white border-b border-slate-200 space-y-2.5 relative z-20">
+                    <!-- Row 1: Full-width Recipient Input -->
+                    <div class="flex items-center gap-2.5 w-full">
+                        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-500/20 flex-shrink-0">
                             💬
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <div class="flex items-center gap-2 relative">
-                                <span class="text-xs font-extrabold text-slate-900 flex-shrink-0">SMS to:</span>
-                                <div class="relative flex items-center">
-                                    <input id="smsRecipientInput" type="tel" value="" placeholder="(xxx)-xxx-xxxx" autocomplete="off" inputmode="tel"
-                                        oninput="handleSmsRecipientInput(event)"
-                                        onfocus="openSmsRecentPopup()"
-                                        class="font-mono text-sm font-bold text-blue-700 bg-slate-50 pl-2.5 pr-7 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500 focus:bg-white w-40 sm:w-48 transition">
-                                    <button id="smsRecipientClearBtn" type="button" onclick="clearSmsRecipientInput()" title="Clear number" aria-label="Clear number"
-                                        class="hidden absolute right-1.5 w-5 h-5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center text-xs font-bold leading-none">&times;</button>
-                                    <!-- Autocomplete Dropdown for Recent SMS & Call Numbers -->
-                                    <div id="smsRecentPopup" class="hidden absolute left-0 top-full mt-1.5 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"></div>
-                                </div>
-                            </div>
-                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">From Amestx Business Line: <strong class="text-slate-800" id="smsFromLineDisplay">(844) 543-8844</strong></div>
+                        <span class="text-xs font-extrabold text-slate-900 flex-shrink-0">SMS to:</span>
+                        <div class="relative flex-1 min-w-0 flex items-center">
+                            <input id="smsRecipientInput" type="tel" value="" placeholder="(xxx)-xxx-xxxx" autocomplete="off" inputmode="tel"
+                                oninput="handleSmsRecipientInput(event)"
+                                onfocus="openSmsRecentPopup()"
+                                class="w-full font-mono text-[15px] font-bold text-blue-700 bg-slate-50 pl-3 pr-8 py-1.5 rounded-xl border border-slate-300 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:bg-white transition">
+                            <button id="smsRecipientClearBtn" type="button" onclick="clearSmsRecipientInput()" title="Clear number" aria-label="Clear number"
+                                class="hidden absolute right-2 w-5 h-5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center text-sm font-bold leading-none">&times;</button>
+                            <!-- Autocomplete Dropdown for Recent SMS & Call Numbers -->
+                            <div id="smsRecentPopup" class="hidden absolute left-0 right-0 top-full mt-1.5 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"></div>
                         </div>
                     </div>
 
-                    <!-- 1-Tap AI Translation Toggle -->
-                    <button id="smsAiTranslateBtn" type="button" onclick="toggleSmsAiTranslation()" aria-pressed="true" title="Tap to toggle Spanish AI translation ON or OFF"
-                        class="flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
-                        <span id="smsAiTranslateDot" class="w-2 h-2 rounded-full bg-purple-600 animate-pulse"></span>
-                        <span id="smsAiTranslateLabel">AI Translate: ON</span>
-                    </button>
+                    <!-- Row 2: Single-Line Business Line Display -->
+                    <div class="text-xs text-slate-500 font-medium whitespace-nowrap overflow-hidden text-ellipsis flex items-center gap-1.5">
+                        <span>From Amestx Business Line:</span>
+                        <strong class="text-slate-900 font-mono font-extrabold" id="smsFromLineDisplay">(844)-543-8844</strong>
+                    </div>
+
+                    <!-- Row 3: AI Translate ON/OFF Control -->
+                    <div class="flex items-center justify-between gap-2 pt-0.5">
+                        <button id="smsAiTranslateBtn" type="button" onclick="toggleSmsAiTranslation()" aria-pressed="true" title="Tap to toggle Spanish AI translation ON or OFF"
+                            class="flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0">
+                            <span id="smsAiTranslateDot" class="w-2 h-2 rounded-full bg-purple-600 animate-pulse"></span>
+                            <span id="smsAiTranslateLabel">AI Translate: ON</span>
+                        </button>
+                        <span id="smsAiTranslateHint" class="text-[11px] text-slate-500 font-medium truncate">Recipient receives Spanish</span>
+                    </div>
                 </div>
 
                 <!-- Chat Messages Stream (Loaded dynamically per contact) -->
@@ -1167,7 +1172,7 @@
 
             // 3. SMS header display
             const smsDisp = document.getElementById('smsFromLineDisplay');
-            if (smsDisp) smsDisp.textContent = activeLine.friendly;
+            if (smsDisp) smsDisp.textContent = formatSmsPhoneHyphen(activeLine.phone) || activeLine.friendly;
 
             // 3b. Voicemail active line label
             const vmDisp = document.getElementById('voicemailActiveLineLabel');
@@ -3484,12 +3489,13 @@
             const btn = document.getElementById('smsAiTranslateBtn');
             const dot = document.getElementById('smsAiTranslateDot');
             const label = document.getElementById('smsAiTranslateLabel');
+            const hint = document.getElementById('smsAiTranslateHint');
             const inp = document.getElementById('smsMessageInput');
             if (btn) {
                 btn.setAttribute('aria-pressed', String(enabled));
                 btn.className = enabled
-                    ? 'flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-3 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0'
-                    : 'flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 px-3 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0';
+                    ? 'flex items-center gap-2 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0'
+                    : 'flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-300 px-3.5 py-1.5 rounded-full text-xs font-bold transition active:scale-95 cursor-pointer flex-shrink-0';
             }
             if (dot) {
                 dot.className = enabled
@@ -3498,6 +3504,9 @@
             }
             if (label) {
                 label.textContent = enabled ? 'AI Translate: ON' : 'Direct SMS (No AI)';
+            }
+            if (hint) {
+                hint.textContent = enabled ? 'Recipient receives Spanish' : 'Sends plain text (no AI)';
             }
             if (inp) {
                 inp.placeholder = enabled
