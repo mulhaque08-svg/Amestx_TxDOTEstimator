@@ -905,17 +905,26 @@
             <!-- VIEW 4: INTERACTIVE 2-WAY SMS & TEXT MESSENGER (ZERO POPUPS) -->
             <div id="viewText" class="hidden flex-1 flex flex-col h-full bg-slate-50">
                 <!-- Text Messenger Header -->
-                <div class="p-3 sm:p-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex items-center gap-3 min-w-0">
+                <div class="p-3 sm:p-4 bg-white border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 relative z-20">
+                    <div class="flex items-center gap-3 min-w-0 flex-1">
                         <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md shadow-blue-500/20 flex-shrink-0">
                             💬
                         </div>
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-extrabold text-slate-900">SMS to:</span>
-                                <input id="smsRecipientInput" type="tel" value="8323908863" placeholder="Enter cell number..." class="font-mono text-sm font-bold text-blue-700 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500 w-36 sm:w-44">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-2 relative">
+                                <span class="text-xs font-extrabold text-slate-900 flex-shrink-0">SMS to:</span>
+                                <div class="relative flex items-center">
+                                    <input id="smsRecipientInput" type="tel" value="" placeholder="(xxx)-xxx-xxxx" autocomplete="off" inputmode="tel"
+                                        oninput="handleSmsRecipientInput(event)"
+                                        onfocus="openSmsRecentPopup()"
+                                        class="font-mono text-sm font-bold text-blue-700 bg-slate-50 pl-2.5 pr-7 py-1 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500 focus:bg-white w-40 sm:w-48 transition">
+                                    <button id="smsRecipientClearBtn" type="button" onclick="clearSmsRecipientInput()" title="Clear number" aria-label="Clear number"
+                                        class="hidden absolute right-1.5 w-5 h-5 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-200 flex items-center justify-center text-xs font-bold leading-none">&times;</button>
+                                    <!-- Autocomplete Dropdown for Recent SMS & Call Numbers -->
+                                    <div id="smsRecentPopup" class="hidden absolute left-0 top-full mt-1.5 w-72 sm:w-80 bg-white rounded-2xl shadow-xl border border-slate-200 z-50 overflow-hidden"></div>
+                                </div>
                             </div>
-                            <div class="text-[11px] text-slate-500 font-medium">From Amestx Business Line: <strong class="text-slate-800" id="smsFromLineDisplay">(844) 543-8844</strong></div>
+                            <div class="text-[11px] text-slate-500 font-medium mt-0.5">From Amestx Business Line: <strong class="text-slate-800" id="smsFromLineDisplay">(844) 543-8844</strong></div>
                         </div>
                     </div>
 
@@ -927,33 +936,9 @@
                     </button>
                 </div>
 
-                <!-- Chat Messages Stream -->
-                <div id="smsChatStream" class="flex-1 p-6 space-y-4 overflow-y-auto custom-scrollbar">
-                    <!-- Received from client -->
-                    <div class="flex items-start gap-3 max-w-lg">
-                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
-                            CL
-                        </div>
-                        <div>
-                            <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200 text-xs text-slate-800 leading-relaxed">
-                                Good morning! Can you confirm if our subcontractor crew can start at highway 290 site tomorrow?
-                            </div>
-                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Today, 9:15 AM &bull; SMS received on (844) 543-8844</div>
-                        </div>
-                    </div>
-
-                    <!-- Sent by Amestx (Sender sees only their untranslated message) -->
-                    <div class="flex items-start gap-3 max-w-lg ml-auto flex-row-reverse">
-                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
-                            AV
-                        </div>
-                        <div class="text-right">
-                            <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-xs text-left leading-relaxed">
-                                <div>Yes, the TxDOT clearance is approved. Crew is scheduled for 7:00 AM.</div>
-                            </div>
-                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Today, 9:18 AM &bull; Sent in Spanish via (844) 543-8844</div>
-                        </div>
-                    </div>
+                <!-- Chat Messages Stream (Loaded dynamically per contact) -->
+                <div id="smsChatStream" class="flex-1 p-4 sm:p-6 space-y-4 overflow-y-auto custom-scrollbar">
+                    <!-- Rendered dynamically by renderSmsThreadForCurrentRecipient() -->
                 </div>
 
                 <!-- SMS Composer Bar -->
@@ -1552,6 +1537,7 @@
                 }
             });
             if (pane === 'settings') syncSettingsViewUI();
+            if (pane === 'text') onOpenSmsTab();
         }
 
         function switchRightTab(tab, triggerMobile = true) {
@@ -1565,6 +1551,7 @@
                 if (t === tab) {
                     if (btn) btn.className = "px-2.5 sm:px-3 py-1 bg-blue-50 text-blue-700 rounded-lg text-xs font-bold transition flex-shrink-0";
                     if (view) view.classList.remove('hidden');
+                    if (tab === 'text') onOpenSmsTab();
                 } else {
                     if (btn) btn.className = "px-2.5 sm:px-3 py-1 text-slate-600 hover:text-slate-900 rounded-lg text-xs font-semibold transition flex-shrink-0";
                     if (view) view.classList.add('hidden');
@@ -1788,7 +1775,7 @@
 
             if (digits.length === 11 && digits.startsWith('1')) {
                 const us = digits.slice(1);
-                return `(${us.slice(0, 3)}) ${us.slice(3, 6)}-${us.slice(6)}`;
+                return `(${us.slice(0, 3)})-${us.slice(3, 6)}-${us.slice(6)}`;
             }
 
             if (hasLeadingPlus) {
@@ -1799,10 +1786,10 @@
                 return digits;
             }
             if (digits.length <= 6) {
-                return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+                return `(${digits.slice(0, 3)})-${digits.slice(3)}`;
             }
             if (digits.length <= 10) {
-                return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
+                return `(${digits.slice(0, 3)})-${digits.slice(3, 6)}-${digits.slice(6)}`;
             }
             return digits;
         }
@@ -2224,10 +2211,12 @@
         }
 
         function smsNumberFromHistory(num) {
-            const recip = document.getElementById('smsRecipientInput');
-            if (recip) recip.value = String(num).replace(/\D/g, '').slice(-10);
+            const digits10 = normalizeUsTenDigits(num);
             showMobilePane('text');
-            showNotification(`💬 SMS ready for ${formatDialDisplay(num)}`);
+            if (digits10) {
+                selectSmsRecipientSuggestion(digits10);
+                showNotification(`💬 SMS ready for ${formatSmsPhoneHyphen(digits10)}`);
+            }
         }
 
         function setCallsFilter(filter) {
@@ -3084,7 +3073,406 @@
             return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
+        // ==================== SMS THREAD STORAGE, FORMATTING & AUTOCOMPLETE ====================
+        const SMS_THREADS_STORAGE_KEY = 'amestx_sms_threads_v1';
+        const SMS_LAST_RECIPIENT_KEY = 'amestx_last_sms_phone';
         const displayedSmsIds = new Set();
+        let smsPopupDismissedFor = '';
+        let smsInitialServerSyncDone = false;
+
+        function formatSmsPhoneHyphen(raw) {
+            let digits = String(raw || '').replace(/\D/g, '');
+            if (digits.length === 11 && digits.startsWith('1')) {
+                digits = digits.slice(1);
+            }
+            if (digits.length > 10) {
+                digits = digits.slice(0, 10);
+            }
+            if (digits.length === 0) return '';
+            if (digits.length <= 3) return digits;
+            if (digits.length <= 6) return `(${digits.slice(0, 3)})-${digits.slice(3)}`;
+            return `(${digits.slice(0, 3)})-${digits.slice(3, 6)}-${digits.slice(6, 10)}`;
+        }
+
+        function getSmsThreadsMap() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(SMS_THREADS_STORAGE_KEY) || '{}');
+                return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveSmsThreadsMap(map) {
+            try {
+                localStorage.setItem(SMS_THREADS_STORAGE_KEY, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function upsertSmsThreadMessage(phoneRaw, msgObj) {
+            const key10 = normalizeUsTenDigits(phoneRaw);
+            if (!key10 || key10.length !== 10) return false;
+            const map = getSmsThreadsMap();
+            const list = Array.isArray(map[key10]) ? map[key10] : [];
+            const msgId = msgObj.id || `${msgObj.direction}_${msgObj.timestamp || Date.now()}_${(msgObj.body || '').slice(0, 20)}`;
+            const existingIdx = list.findIndex(m => m.id === msgId);
+            const normalized = {
+                id: msgId,
+                direction: msgObj.direction || 'outbound',
+                from: msgObj.from || '',
+                to: msgObj.to || '',
+                body: msgObj.body || '',
+                translation: msgObj.translation || '',
+                translated: msgObj.translated,
+                timestamp: msgObj.timestamp || new Date().toISOString()
+            };
+            if (existingIdx >= 0) {
+                list[existingIdx] = { ...list[existingIdx], ...normalized };
+                map[key10] = list.slice(-100);
+                saveSmsThreadsMap(map);
+                return false;
+            }
+            list.push(normalized);
+            list.sort((a, b) => new Date(a.timestamp || 0) - new Date(b.timestamp || 0));
+            map[key10] = list.slice(-100);
+            saveSmsThreadsMap(map);
+            return true;
+        }
+
+        function formatSmsBubbleTime(ts) {
+            if (!ts) return 'Just now';
+            const d = new Date(ts);
+            if (isNaN(d.getTime())) return 'Just now';
+            const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+            if (diffSec < 60) return 'Just now';
+            const now = new Date();
+            const isToday = d.toDateString() === now.toDateString();
+            const timeStr = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+            if (isToday) return `Today, ${timeStr}`;
+            return `${d.toLocaleDateString([], { month: 'short', day: 'numeric' })}, ${timeStr}`;
+        }
+
+        function buildSmsBubbleElement(msg) {
+            const bubble = document.createElement('div');
+            const timeTxt = escapeHtml(formatSmsBubbleTime(msg.timestamp));
+            if (msg.direction === 'outbound') {
+                const sidShort = (msg.id && !String(msg.id).startsWith('local_')) ? ` (SID: ${String(msg.id).slice(-6)})` : '';
+                const viaLine = formatSmsPhoneHyphen(msg.from || getActiveCallerId().phone) || '(844)-543-8844';
+                const isSpanish = msg.translated !== false && !!msg.translation;
+                const deliveryLabel = isSpanish
+                    ? `Sent in Spanish via ${viaLine}${sidShort}`
+                    : `Direct SMS via ${viaLine}${sidShort}`;
+                bubble.className = "flex items-start gap-3 max-w-lg ml-auto flex-row-reverse animate-in fade-in slide-in-from-bottom-2";
+                bubble.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+                        AV
+                    </div>
+                    <div class="text-right">
+                        <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-xs text-left leading-relaxed">
+                            <div>${escapeHtml(msg.body)}</div>
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1 font-mono">${timeTxt} &bull; ${escapeHtml(deliveryLabel)}</div>
+                    </div>
+                `;
+            } else {
+                const recvLine = formatSmsPhoneHyphen(msg.to || '+18445438844') || '(844)-543-8844';
+                bubble.className = "flex items-start gap-3 max-w-lg animate-in fade-in slide-in-from-bottom-2";
+                bubble.innerHTML = `
+                    <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                        CL
+                    </div>
+                    <div>
+                        <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200 text-xs text-slate-800 leading-relaxed">
+                            <div>${escapeHtml(msg.body)}</div>
+                            ${msg.translation ? `
+                            <div class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-purple-700 flex items-center gap-1 font-medium">
+                                <span>🌐 AI Translation:</span>
+                                <em>"${escapeHtml(msg.translation)}"</em>
+                            </div>` : ''}
+                        </div>
+                        <div class="text-[10px] text-slate-400 mt-1 font-mono">${timeTxt} &bull; SMS received on ${escapeHtml(recvLine)}</div>
+                    </div>
+                `;
+            }
+            return bubble;
+        }
+
+        function renderSmsThreadForCurrentRecipient(alsoFetchServer = false) {
+            const recip = document.getElementById('smsRecipientInput');
+            const stream = document.getElementById('smsChatStream');
+            if (!stream) return;
+
+            const key10 = normalizeUsTenDigits(recip ? recip.value : '');
+            displayedSmsIds.clear();
+            stream.innerHTML = '';
+
+            if (!key10 || key10.length < 10) {
+                stream.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center px-6 py-10 text-slate-400">
+                        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl mb-3">💬</div>
+                        <div class="text-sm font-bold text-slate-700">Enter or Pick a Number to Text</div>
+                        <div class="text-xs text-slate-500 mt-1 max-w-xs">Start typing any digit (like <strong>8</strong> or <strong>7</strong>) above to pick from your previously texted or called numbers and view your past conversation.</div>
+                    </div>
+                `;
+                return;
+            }
+
+            const threads = getSmsThreadsMap();
+            const msgs = Array.isArray(threads[key10]) ? threads[key10] : [];
+
+            if (msgs.length === 0) {
+                stream.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center px-6 py-10 text-slate-400">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 flex items-center justify-center text-xl mb-3">📱</div>
+                        <div class="text-sm font-bold text-slate-700">${escapeHtml(formatSmsPhoneHyphen(key10))}</div>
+                        <div class="text-xs text-slate-500 mt-1">No previous messages yet. Type below to start this conversation.</div>
+                    </div>
+                `;
+            } else {
+                msgs.forEach(m => {
+                    if (m.id) displayedSmsIds.add(m.id);
+                    stream.appendChild(buildSmsBubbleElement(m));
+                });
+                stream.scrollTop = stream.scrollHeight;
+            }
+
+            if (alsoFetchServer) {
+                checkIncomingSms(true);
+            }
+        }
+
+        function syncSmsRecipientClearBtn() {
+            const recip = document.getElementById('smsRecipientInput');
+            const clr = document.getElementById('smsRecipientClearBtn');
+            if (!recip || !clr) return;
+            if (recip.value.trim().length > 0) {
+                clr.classList.remove('hidden');
+            } else {
+                clr.classList.add('hidden');
+            }
+        }
+
+        function clearSmsRecipientInput() {
+            const recip = document.getElementById('smsRecipientInput');
+            if (!recip) return;
+            recip.value = '';
+            smsPopupDismissedFor = '';
+            syncSmsRecipientClearBtn();
+            renderSmsThreadForCurrentRecipient(false);
+            recip.focus();
+            updateSmsRecentPopup(true);
+        }
+
+        function getCombinedSmsSuggestions() {
+            const threads = getSmsThreadsMap();
+            const calls = getRecentCalls();
+            const byNum = new Map();
+
+            Object.entries(threads).forEach(([num10, msgs]) => {
+                if (!num10 || num10.length !== 10 || !Array.isArray(msgs) || msgs.length === 0) return;
+                const last = msgs[msgs.length - 1];
+                const ts = new Date(last.timestamp || 0).getTime() || 0;
+                const previewPrefix = last.direction === 'outbound' ? 'You: ' : '';
+                const previewBody = (last.direction === 'inbound' && last.translation) ? last.translation : last.body;
+                byNum.set(num10, {
+                    num10,
+                    timestamp: last.timestamp || '',
+                    tsMs: ts,
+                    source: 'sms',
+                    preview: previewPrefix + String(previewBody || '').slice(0, 42),
+                    count: msgs.length
+                });
+            });
+
+            calls.forEach(c => {
+                const num10 = normalizeUsTenDigits(c.number || c.display);
+                if (!num10 || num10.length !== 10) return;
+                const ts = new Date(c.timestamp || 0).getTime() || 0;
+                if (!byNum.has(num10)) {
+                    byNum.set(num10, {
+                        num10,
+                        timestamp: c.timestamp || '',
+                        tsMs: ts,
+                        source: 'call',
+                        preview: 'Recent call',
+                        count: 0
+                    });
+                }
+            });
+
+            return Array.from(byNum.values()).sort((a, b) => b.tsMs - a.tsMs);
+        }
+
+        function hideSmsRecentPopup(rememberDismiss = false) {
+            const popup = document.getElementById('smsRecentPopup');
+            const recip = document.getElementById('smsRecipientInput');
+            if (rememberDismiss) {
+                smsPopupDismissedFor = normalizeUsTenDigits(recip ? recip.value : '');
+            }
+            if (popup) {
+                popup.classList.add('hidden');
+                popup.innerHTML = '';
+            }
+        }
+
+        function openSmsRecentPopup() {
+            smsPopupDismissedFor = '';
+            updateSmsRecentPopup(true);
+        }
+
+        function updateSmsRecentPopup(showWhenEmpty = false) {
+            const popup = document.getElementById('smsRecentPopup');
+            const recip = document.getElementById('smsRecipientInput');
+            if (!popup || !recip) return;
+
+            const typedDigits = normalizeUsTenDigits(recip.value);
+            if (!showWhenEmpty && (!typedDigits || typedDigits.length === 0)) {
+                hideSmsRecentPopup(false);
+                return;
+            }
+            if (typedDigits && typedDigits === smsPopupDismissedFor) {
+                hideSmsRecentPopup(false);
+                return;
+            }
+
+            const allContacts = getCombinedSmsSuggestions();
+            const matches = [];
+            for (const c of allContacts) {
+                if (typedDigits.length === 0) {
+                    matches.push(c);
+                } else {
+                    if (typedDigits.length === 10 && c.num10 === typedDigits && !showWhenEmpty) continue;
+                    const isMatch = c.num10.startsWith(typedDigits) || (typedDigits.length >= 3 && c.num10.includes(typedDigits));
+                    if (isMatch) matches.push(c);
+                }
+                if (matches.length >= 5) break;
+            }
+
+            if (matches.length === 0) {
+                hideSmsRecentPopup(false);
+                return;
+            }
+
+            popup.classList.remove('hidden');
+            popup.innerHTML = `
+                <div class="px-3 py-1.5 bg-slate-50 border-b border-slate-100 flex items-center justify-between">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">${typedDigits ? 'Matching Numbers' : 'Recent Conversations'}</span>
+                    <button type="button" onclick="hideSmsRecentPopup(true)" class="text-xs font-bold text-slate-400 hover:text-slate-700 px-1 leading-none" aria-label="Dismiss">&times;</button>
+                </div>
+                <div class="divide-y divide-slate-100 max-h-64 overflow-y-auto">
+                    ${matches.map(c => {
+                        const disp = formatSmsPhoneHyphen(c.num10);
+                        const highlighted = typedDigits ? highlightMatchedDigits(disp, typedDigits) : escapeHtml(disp);
+                        const timeTxt = c.timestamp ? escapeHtml(formatRelativeCallTime(c.timestamp)) : '';
+                        const icon = c.source === 'sms' ? '💬' : '📞';
+                        return `
+                            <button type="button" onmousedown="event.preventDefault()" onclick="selectSmsRecipientSuggestion('${c.num10}')"
+                                class="w-full px-3 py-2.5 flex items-center gap-2.5 bg-white hover:bg-blue-50/70 transition text-left">
+                                <span class="w-8 h-8 rounded-full ${c.source === 'sms' ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'} flex items-center justify-center text-sm flex-shrink-0">${icon}</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-sm font-extrabold text-slate-900 tabular-nums truncate">${highlighted}</span>
+                                        <span class="text-[10px] text-slate-400 font-medium flex-shrink-0">${timeTxt}</span>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500 truncate mt-0.5">${escapeHtml(c.preview)}</div>
+                                </div>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function selectSmsRecipientSuggestion(num10) {
+            const recip = document.getElementById('smsRecipientInput');
+            const clean10 = normalizeUsTenDigits(num10);
+            if (recip && clean10) {
+                recip.value = formatSmsPhoneHyphen(clean10);
+                try { localStorage.setItem(SMS_LAST_RECIPIENT_KEY, clean10); } catch (e) {}
+            }
+            syncSmsRecipientClearBtn();
+            hideSmsRecentPopup(false);
+            renderSmsThreadForCurrentRecipient(true);
+        }
+
+        function handleSmsRecipientInput(e) {
+            const recip = e ? e.target : document.getElementById('smsRecipientInput');
+            if (!recip) return;
+            const rawDigits = normalizeUsTenDigits(recip.value);
+            const formatted = formatSmsPhoneHyphen(rawDigits);
+            if (recip.value !== formatted) {
+                recip.value = formatted;
+            }
+            smsPopupDismissedFor = '';
+            syncSmsRecipientClearBtn();
+
+            if (rawDigits.length === 10) {
+                try { localStorage.setItem(SMS_LAST_RECIPIENT_KEY, rawDigits); } catch (err) {}
+                hideSmsRecentPopup(false);
+                renderSmsThreadForCurrentRecipient(true);
+            } else {
+                updateSmsRecentPopup(true);
+                renderSmsThreadForCurrentRecipient(false);
+            }
+        }
+
+        async function syncAllRecentSmsFromServer() {
+            try {
+                const res = await fetch('https://amestx-translator-869440210153.us-central1.run.app/sms/history');
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || !Array.isArray(data.messages)) return;
+                let latestPeer10 = '';
+                data.messages.forEach(msg => {
+                    const peerRaw = msg.direction === 'outbound' ? msg.to : msg.from;
+                    const peer10 = normalizeUsTenDigits(peerRaw);
+                    if (peer10 && peer10.length === 10) {
+                        upsertSmsThreadMessage(peer10, msg);
+                        latestPeer10 = peer10;
+                    }
+                });
+                const recip = document.getElementById('smsRecipientInput');
+                if (recip && !normalizeUsTenDigits(recip.value) && latestPeer10) {
+                    recip.value = formatSmsPhoneHyphen(latestPeer10);
+                    try { localStorage.setItem(SMS_LAST_RECIPIENT_KEY, latestPeer10); } catch (e) {}
+                    syncSmsRecipientClearBtn();
+                }
+                renderSmsThreadForCurrentRecipient(false);
+            } catch (e) {
+                // silent
+            }
+        }
+
+        function onOpenSmsTab() {
+            const recip = document.getElementById('smsRecipientInput');
+            if (recip) {
+                const current10 = normalizeUsTenDigits(recip.value);
+                if (current10) {
+                    recip.value = formatSmsPhoneHyphen(current10);
+                } else {
+                    const savedLast = normalizeUsTenDigits(localStorage.getItem(SMS_LAST_RECIPIENT_KEY) || '');
+                    if (savedLast) {
+                        recip.value = formatSmsPhoneHyphen(savedLast);
+                    }
+                }
+                syncSmsRecipientClearBtn();
+            }
+            renderSmsThreadForCurrentRecipient(true);
+            if (!smsInitialServerSyncDone) {
+                smsInitialServerSyncDone = true;
+                syncAllRecentSmsFromServer();
+            }
+        }
+
+        document.addEventListener('click', (evt) => {
+            const popup = document.getElementById('smsRecentPopup');
+            const recip = document.getElementById('smsRecipientInput');
+            const clr = document.getElementById('smsRecipientClearBtn');
+            if (!popup || popup.classList.contains('hidden')) return;
+            if (!popup.contains(evt.target) && evt.target !== recip && evt.target !== clr) {
+                hideSmsRecentPopup(false);
+            }
+        });
 
         function isSmsAiTranslateEnabled() {
             const saved = localStorage.getItem('amestx_sms_translate');
@@ -3126,13 +3514,15 @@
                 ? '🌐 SMS AI Translate ON — recipient gets Spanish only'
                 : '💬 Direct SMS Mode — sends your exact text (no translation)');
         }
-        document.addEventListener('DOMContentLoaded', renderSmsAiToggleUI);
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSmsAiToggleUI();
+            onOpenSmsTab();
+        });
 
         async function handleSendSms(e) {
             if (e) e.preventDefault();
             const inp = document.getElementById('smsMessageInput');
             const recip = document.getElementById('smsRecipientInput');
-            const stream = document.getElementById('smsChatStream');
             const btn = document.getElementById('smsSendBtn');
             const btnText = document.getElementById('smsSendBtnText');
             const btnIcon = document.getElementById('smsSendBtnIcon');
@@ -3140,17 +3530,28 @@
 
             if (!inp || !inp.value.trim()) return;
 
+            const toDigits10 = normalizeUsTenDigits(recip ? recip.value : '');
+            if (!toDigits10 || toDigits10.length < 10) {
+                showNotification('⚠️ Please enter a 10-digit recipient phone number first');
+                if (recip) recip.focus();
+                return;
+            }
+
+            const formattedTo = formatSmsPhoneHyphen(toDigits10);
+            if (recip) recip.value = formattedTo;
+            try { localStorage.setItem(SMS_LAST_RECIPIENT_KEY, toDigits10); } catch (err) {}
+            syncSmsRecipientClearBtn();
+            hideSmsRecentPopup(false);
+
             const text = inp.value.trim();
             const shouldTranslate = isSmsAiTranslateEnabled();
-            let toNum = recip ? recip.value.trim() : '8323908863';
-            if (!toNum) toNum = '8323908863';
 
             // Loading state on button
             if (btn) btn.disabled = true;
             if (btnText) btnText.textContent = "Sending...";
             if (btnIcon) btnIcon.innerHTML = `<svg class="animate-spin h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>`;
 
-            showNotification(`📡 Transmitting SMS to ${toNum}...`);
+            showNotification(`📡 Transmitting SMS to ${formattedTo}...`);
 
             try {
                 const response = await fetch("https://amestx-translator-869440210153.us-central1.run.app/sms/send", {
@@ -3159,7 +3560,7 @@
                         "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
-                        to: toNum,
+                        to: toDigits10,
                         from: activeLine.phone,
                         message: text,
                         translate: shouldTranslate
@@ -3173,31 +3574,20 @@
                 const data = await response.json();
 
                 if (data.success) {
-                    if (data.sid) displayedSmsIds.add(data.sid);
-                    const sidShort = data.sid ? ` (SID: ${data.sid.slice(-6)})` : '';
-                    const deliveryLabel = (shouldTranslate && data.translated !== false && data.translation)
-                        ? `Sent in Spanish via ${activeLine.friendly}${sidShort}`
-                        : `Direct SMS via ${activeLine.friendly}${sidShort}`;
-
-                    const bubble = document.createElement('div');
-                    bubble.className = "flex items-start gap-3 max-w-lg ml-auto flex-row-reverse animate-in fade-in slide-in-from-bottom-2";
-                    bubble.innerHTML = `
-                        <div class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
-                            AV
-                        </div>
-                        <div class="text-right">
-                            <div class="bg-blue-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-xs text-xs text-left leading-relaxed">
-                                <div>${escapeHtml(text)}</div>
-                            </div>
-                            <div class="text-[10px] text-slate-400 mt-1 font-mono">Just now &bull; ${deliveryLabel}</div>
-                        </div>
-                    `;
-                    if (stream) {
-                        stream.appendChild(bubble);
-                        stream.scrollTop = stream.scrollHeight;
-                    }
+                    const msgRecord = {
+                        id: data.sid || ('local_' + Date.now()),
+                        direction: 'outbound',
+                        from: data.from || activeLine.phone,
+                        to: toDigits10,
+                        body: text,
+                        translation: data.translation || '',
+                        translated: shouldTranslate && data.translated !== false && !!data.translation,
+                        timestamp: new Date().toISOString()
+                    };
+                    upsertSmsThreadMessage(toDigits10, msgRecord);
+                    renderSmsThreadForCurrentRecipient(false);
                     inp.value = '';
-                    showNotification(`✅ SMS delivered to ${toNum}`);
+                    showNotification(`✅ SMS delivered to ${formattedTo}`);
                 } else {
                     console.error("SMS Send Error:", data.error);
                     showNotification(`⚠️ SMS failed: ${data.error || 'Server rejected message'}`);
@@ -3212,51 +3602,40 @@
             }
         }
 
-        async function checkIncomingSms() {
+        async function checkIncomingSms(silentRefresh = false) {
             const recip = document.getElementById('smsRecipientInput');
             const stream = document.getElementById('smsChatStream');
             if (!recip || !stream) return;
-            const toNum = recip.value.trim();
-            if (!toNum) return;
+            const key10 = normalizeUsTenDigits(recip.value);
+            if (!key10 || key10.length < 10) return;
             try {
-                const res = await fetch(`https://amestx-translator-869440210153.us-central1.run.app/sms/history?phone=${encodeURIComponent(toNum)}`);
+                const res = await fetch(`https://amestx-translator-869440210153.us-central1.run.app/sms/history?phone=${encodeURIComponent(key10)}`);
                 if (!res.ok) return;
                 const data = await res.json();
                 if (data && data.messages && Array.isArray(data.messages)) {
+                    let addedAny = false;
+                    let latestInboundFrom = '';
                     data.messages.forEach(msg => {
-                        if (!displayedSmsIds.has(msg.id)) {
-                            displayedSmsIds.add(msg.id);
+                        const isNew = upsertSmsThreadMessage(key10, msg);
+                        if (isNew) {
+                            addedAny = true;
                             if (msg.direction === 'inbound') {
-                                const bubble = document.createElement('div');
-                                bubble.className = "flex items-start gap-3 max-w-lg animate-in fade-in slide-in-from-bottom-2";
-                                bubble.innerHTML = `
-                                    <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center flex-shrink-0">
-                                        CL
-                                    </div>
-                                    <div>
-                                        <div class="bg-white p-3.5 rounded-2xl rounded-tl-none shadow-xs border border-slate-200 text-xs text-slate-800 leading-relaxed">
-                                            <div>${escapeHtml(msg.body)}</div>
-                                            ${msg.translation ? `
-                                            <div class="mt-2 pt-2 border-t border-slate-100 text-[11px] text-purple-700 flex items-center gap-1 font-medium">
-                                                <span>🌐 AI Translation:</span>
-                                                <em>"${escapeHtml(msg.translation)}"</em>
-                                            </div>` : ''}
-                                        </div>
-                                        <div class="text-[10px] text-slate-400 mt-1 font-mono">Just now &bull; SMS received on ${formatPhoneNumber(msg.to || '+18445438844')}</div>
-                                    </div>
-                                `;
-                                stream.appendChild(bubble);
-                                stream.scrollTop = stream.scrollHeight;
-                                showNotification(`📩 New SMS reply from ${msg.from}`);
+                                latestInboundFrom = formatSmsPhoneHyphen(msg.from || key10);
                             }
                         }
                     });
+                    if (addedAny) {
+                        renderSmsThreadForCurrentRecipient(false);
+                        if (!silentRefresh && latestInboundFrom) {
+                            showNotification(`📩 New SMS reply from ${latestInboundFrom}`);
+                        }
+                    }
                 }
             } catch (e) {
                 // silent background poll
             }
         }
-        setInterval(checkIncomingSms, 8000);
+        setInterval(() => checkIncomingSms(false), 8000);
 
         function showNotification(msg) {
             const toast = document.getElementById('toastNotification');
