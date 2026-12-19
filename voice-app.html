@@ -109,7 +109,7 @@
                     <span class="hidden sm:inline-block text-[10px] uppercase font-bold tracking-wider bg-white/10 text-cyan-200 border border-cyan-400/30 px-1.5 py-0.5 rounded flex-shrink-0">App</span>
                 </div>
                 <span class="text-slate-500 hidden md:inline">|</span>
-                <span class="text-slate-300 hidden md:inline text-xs truncate">Dedicated Line: <strong class="text-white font-bold" id="topDedicatedLineNumber">(844) 826-3789</strong></span>
+                <span class="text-slate-300 hidden md:inline text-xs truncate">Dedicated Line: <strong class="text-white font-bold" id="topDedicatedLineNumber">(844) 543-8844</strong></span>
             </div>
 
             <!-- Right: Clean Compact Actions (Fits 360px+ with Zero Clipping) -->
@@ -915,7 +915,7 @@
                                 <span class="text-xs font-extrabold text-slate-900">SMS to:</span>
                                 <input id="smsRecipientInput" type="tel" value="8323908863" placeholder="Enter cell number..." class="font-mono text-sm font-bold text-blue-700 bg-slate-50 px-2 py-0.5 rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500">
                             </div>
-                            <div class="text-[11px] text-slate-500 font-medium">From Amestx Business Line: <strong class="text-slate-800" id="smsFromLineDisplay">(844) 826-3789</strong></div>
+                            <div class="text-[11px] text-slate-500 font-medium">From Amestx Business Line: <strong class="text-slate-800" id="smsFromLineDisplay">(844) 543-8844</strong></div>
                         </div>
                     </div>
 
@@ -3206,7 +3206,7 @@
                                                 <em>"${escapeHtml(msg.translation)}"</em>
                                             </div>` : ''}
                                         </div>
-                                        <div class="text-[10px] text-slate-400 mt-1 font-mono">Just now &bull; SMS received on (844) 826-3789</div>
+                                        <div class="text-[10px] text-slate-400 mt-1 font-mono">Just now &bull; SMS received on ${formatPhoneNumber(msg.to || '+18445438844')}</div>
                                     </div>
                                 `;
                                 stream.appendChild(bubble);

@@ -86,22 +86,39 @@ SPANISH_CHARS = set("áéíóúñÁÉÍÓÚÑ¿¡")
 SPANISH_KEYWORDS = {
     "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "en", "para", "por",
     "con", "sin", "sobre", "ya", "si", "no", "que", "como", "cuando", "donde", "quien",
-    "buenos", "buenas", "dias", "tardes", "noches", "hola", "amigo", "jefe", "patron",
+    "mi", "tu", "su", "dia", "fue", "bueno", "buena", "bien", "mal", "gracias", "hola",
+    "buenos", "buenas", "dias", "tardes", "noches", "amigo", "jefe", "patron", "muy",
+    "estoy", "estas", "esta", "todo", "nada", "aqui", "alli", "alla", "mañana", "manana",
+    "hoy", "ayer", "tengo", "puedo", "quiero", "ocupo", "necesito", "hora", "falta",
     "concreto", "cemento", "varilla", "camion", "trabajo", "estacion", "llegamos", "llego",
-    "vamos", "estamos", "aqui", "alli", "alla", "ocupo", "necesito", "hora", "falta",
-    "colado", "zanja", "tubo", "grava", "arena", "nivel", "rasante", "plano", "cuadrilla"
+    "vamos", "estamos", "colado", "zanja", "tubo", "grava", "arena", "nivel", "rasante", "plano", "cuadrilla"
 }
 
 def detect_language(text: str) -> str:
+    """Detects source language accurately using Google Translate auto-detect, with local keyword fallback."""
     if not text:
         return "es"
     if any(c in SPANISH_CHARS for c in text):
         return "es"
+    # Primary: real auto-detection (handles unaccented Spanish like 'mi dia fue bueno')
+    try:
+        encoded = urllib.parse.quote(text)
+        url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q={encoded}"
+        req = urllib.request.Request(url, headers={"User-Agent": "AmestxTranslator/3.0"})
+        with urllib.request.urlopen(req, timeout=4) as response:
+            data = json.loads(response.read().decode("utf-8"))
+            if isinstance(data, list) and len(data) > 2 and isinstance(data[2], str):
+                detected = data[2].lower().split("-")[0]
+                if detected == "en":
+                    return "en"
+                return "es" if detected == "es" else detected
+    except Exception as e:
+        logger.warning(f"Auto language detect fallback: {e}")
     words = re.findall(r'\b[a-zA-ZáéíóúñÁÉÍÓÚÑ]+\b', text.lower())
     if not words:
         return "es"
     spanish_hits = sum(1 for w in words if w in SPANISH_KEYWORDS)
-    if spanish_hits >= 2 or (spanish_hits / max(len(words), 1)) >= 0.20:
+    if spanish_hits >= 1 and (spanish_hits / max(len(words), 1)) >= 0.25:
         return "es"
     return "en"
 
@@ -1929,8 +1946,8 @@ async def telnyx_inbound_sms(request: Request):
         logger.info(f"Inbound Telnyx SMS from {clean_from} to {clean_to}: '{message_body}'")
 
         src_lang = detect_language(message_body)
-        if src_lang == "es":
-            translated_text = translate_text(message_body, "es", "en")
+        if src_lang != "en":
+            translated_text = translate_text(message_body, "auto", "en")
             reply_text = f"🇺🇸 English Translation:\n\"{translated_text}\""
         else:
             translated_text = translate_text(message_body, "en", "es")
