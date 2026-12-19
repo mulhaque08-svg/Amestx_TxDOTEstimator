@@ -1396,8 +1396,8 @@
                     fwdState.ai = srv.ai;
                     liveTranslatorEnabled = srv.ai;
                 }
-                if (srv.my_language) {
-                    const pairVal = srv.my_language.includes(':') ? srv.my_language : (srv.my_language === 'es' ? 'es:en' : (srv.my_language === 'auto' ? 'auto:es' : 'en:es'));
+                if (srv.my_language && !localStorage.getItem('amestx_voice_lang_pair')) {
+                    const pairVal = srv.my_language.includes(':') ? srv.my_language : (srv.my_language === 'es' ? 'es:en' : 'en:es');
                     setVoiceLanguagePair(pairVal, false);
                 }
 
@@ -2755,12 +2755,43 @@
         let directCallProcessor = null;
         let directCallSourceNode = null;
         let directCallMuteGain = null;
+        let directCallPlayGain = null;
+        let directCallStreamDest = null;
+        let directCallAudioEl = null;
         let directCallNextPlayTime = 0;
         let directCallMuted = false;
         let directCallRingInterval = null;
         let directCallRingNodes = [];
         let directCallPingInterval = null;
         let directCallCaptionHistory = [];
+
+        function getOrCreateDirectAudioElement() {
+            let el = document.getElementById('directCallAudioEl');
+            if (!el) {
+                el = document.createElement('audio');
+                el.id = 'directCallAudioEl';
+                el.autoplay = true;
+                el.playsInline = true;
+                el.setAttribute('playsinline', '');
+                el.setAttribute('webkit-playsinline', '');
+                el.volume = 1.0;
+                el.style.display = 'none';
+                document.body.appendChild(el);
+            }
+            el.muted = false;
+            el.volume = 1.0;
+            return el;
+        }
+
+        function ensureDirectAudioRunning() {
+            if (directCallAudioCtx && directCallAudioCtx.state !== 'closed' && directCallAudioCtx.state !== 'running') {
+                // Handles BOTH 'suspended' AND iOS Safari 'interrupted' state after getUserMedia!
+                directCallAudioCtx.resume().catch(() => {});
+            }
+            if (directCallAudioEl && directCallAudioEl.paused && directCallAudioEl.srcObject) {
+                directCallAudioEl.play().catch(() => {});
+            }
+        }
 
         function stopDirectRingbackTone() {
             if (directCallRingInterval) {
@@ -2777,16 +2808,18 @@
         function startDirectRingbackTone(ctx) {
             stopDirectRingbackTone();
             if (!ctx || !keypadTonesEnabled) return;
+            const outNode = directCallPlayGain || ctx.destination;
             const playBurst = () => {
                 if (!directCallActive || !ctx || ctx.state === 'closed') return;
+                ensureDirectAudioRunning();
                 try {
                     const now = ctx.currentTime;
                     const gain = ctx.createGain();
                     gain.gain.setValueAtTime(0.0001, now);
-                    gain.gain.linearRampToValueAtTime(0.09, now + 0.03);
-                    gain.gain.setValueAtTime(0.09, now + 1.85);
+                    gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+                    gain.gain.setValueAtTime(0.11, now + 1.85);
                     gain.gain.linearRampToValueAtTime(0.0001, now + 1.95);
-                    gain.connect(ctx.destination);
+                    gain.connect(outNode);
 
                     const osc1 = ctx.createOscillator();
                     const osc2 = ctx.createOscillator();
@@ -2839,9 +2872,7 @@
 
         function playDirectPcm24Chunk(arrayBuffer) {
             if (!directCallAudioCtx || directCallAudioCtx.state === 'closed' || isPhoneSpeakerMuted) return;
-            if (directCallAudioCtx.state === 'suspended') {
-                directCallAudioCtx.resume().catch(() => {});
-            }
+            ensureDirectAudioRunning();
             const int16 = new Int16Array(arrayBuffer);
             if (!int16.length) return;
             const float32 = new Float32Array(int16.length);
@@ -2853,7 +2884,7 @@
 
             const src = directCallAudioCtx.createBufferSource();
             src.buffer = audioBuf;
-            src.connect(directCallAudioCtx.destination);
+            src.connect(directCallPlayGain || directCallAudioCtx.destination);
 
             const now = directCallAudioCtx.currentTime;
             if (directCallNextPlayTime < now + 0.015) {
@@ -2898,6 +2929,18 @@
                 try { directCallMuteGain.disconnect(); } catch (e) {}
                 directCallMuteGain = null;
             }
+            if (directCallPlayGain) {
+                try { directCallPlayGain.disconnect(); } catch (e) {}
+                directCallPlayGain = null;
+            }
+            if (directCallAudioEl) {
+                try {
+                    directCallAudioEl.pause();
+                    directCallAudioEl.srcObject = null;
+                } catch (e) {}
+                directCallAudioEl = null;
+            }
+            directCallStreamDest = null;
             if (directCallMicStream) {
                 try { directCallMicStream.getTracks().forEach(t => t.stop()); } catch (e) {}
                 directCallMicStream = null;
@@ -2917,7 +2960,7 @@
         }
 
         async function startDirectBrowserCall(dialableNumber, rawNum, activeLine) {
-            // 1. Unlock iOS AudioContext + Mic inside the user's Call button tap gesture!
+            // 1. Unlock iOS AudioContext + <audio> output + Mic inside the user's Call button tap gesture!
             setPlayAndRecordAudioSession();
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
@@ -2926,18 +2969,39 @@
 
             let ctx = null;
             let micStream = null;
+            let playGain = null;
+            let streamDest = null;
+            let audioEl = null;
             try {
+                // Step 1 (SYNCHRONOUS inside the user's Call tap BEFORE any await!):
+                // Create AudioContext + <audio> MediaStream output while iOS user gesture is 100% active.
                 ctx = new AudioCtx();
-                if (ctx.state === 'suspended') {
-                    await ctx.resume();
+                ctx.onstatechange = () => {
+                    if (directCallActive && ctx && ctx.state !== 'running' && ctx.state !== 'closed') {
+                        ctx.resume().catch(() => {});
+                    }
+                };
+                playGain = ctx.createGain();
+                playGain.gain.value = 1.6;
+                if (typeof ctx.createMediaStreamDestination === 'function') {
+                    streamDest = ctx.createMediaStreamDestination();
+                    playGain.connect(streamDest);
+                    audioEl = getOrCreateDirectAudioElement();
+                    audioEl.srcObject = streamDest.stream;
+                    const p = audioEl.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => {
+                            try { playGain.connect(ctx.destination); } catch (e) {}
+                        });
+                    }
+                } else {
+                    playGain.connect(ctx.destination);
                 }
-                // Unlock iOS audio output synchronously inside user gesture
-                const silentBuf = ctx.createBuffer(1, 1, ctx.sampleRate);
-                const silentSrc = ctx.createBufferSource();
-                silentSrc.buffer = silentBuf;
-                silentSrc.connect(ctx.destination);
-                silentSrc.start(0);
+                if (ctx.state !== 'running') {
+                    ctx.resume().catch(() => {});
+                }
 
+                // Step 2: Request microphone (AirPods / iPhone mic with hardware echo cancellation)
                 micStream = await navigator.mediaDevices.getUserMedia({
                     audio: {
                         echoCancellation: true,
@@ -2946,8 +3010,18 @@
                         channelCount: 1
                     }
                 });
+
+                // Step 3 (CRITICAL iOS Recovery): Resume AudioContext + <audio> right after getUserMedia
+                // switches iOS audio route to play-and-record (recovers from iOS 'interrupted' state!)
+                if (ctx.state !== 'running') {
+                    await ctx.resume();
+                }
+                if (audioEl && audioEl.paused) {
+                    audioEl.play().catch(() => {});
+                }
             } catch (micErr) {
                 if (ctx) { try { ctx.close(); } catch (e) {} }
+                if (micStream) { try { micStream.getTracks().forEach(t => t.stop()); } catch (e) {} }
                 console.warn('Direct browser mic unavailable:', micErr);
                 return { supported: false, reason: 'mic_denied', error: micErr };
             }
@@ -2956,6 +3030,9 @@
             directCallMuted = false;
             directCallAudioCtx = ctx;
             directCallMicStream = micStream;
+            directCallPlayGain = playGain;
+            directCallStreamDest = streamDest;
+            directCallAudioEl = audioEl;
             directCallNextPlayTime = 0;
             directCallCaptionHistory = [];
 
